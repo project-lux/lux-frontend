@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - Added compression to the express server
 - Added Responsible Unit and Collection facets to Collection results ([#1033](https://github.com/project-lux/lux-frontend/issues/1033)).
 
+- Maintenance tasks for 11/9/2026 deployment ([#1071](https://github.com/project-lux/lux-frontend/issues/1071)).
 ### Fixed
 
 - Fixed the advanced search options scope ([#1125](https://github.com/project-lux/lux-frontend/issues/1125)).
