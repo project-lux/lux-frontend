@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Fixed the advanced search options scope ([#1125](https://github.com/project-lux/lux-frontend/issues/1125)).
 - Added eslint-plugin-react-hooks to the eslint config file ([#1092](https://github.com/project-lux/lux-frontend/issues/1092)).
+- Fixed useEffect instances with missing dependencies ([#1095](https://github.com/project-lux/lux-frontend/issues/1095)).
 
 ## v2.2.0 - 2026-11-23
 
