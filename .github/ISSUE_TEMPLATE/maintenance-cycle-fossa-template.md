@@ -14,15 +14,11 @@ A list of tasks to be completed for the maintenance cycle. The following steps s
 
 - [ ] Check FOSSA for new vulnerabilities and updates. Priority should be given to Critical and High vulnerabilities.
 - [ ] Determine which packages to update and list them
-~- [ ] List the ignored updates in the **Ignore** section of this ticket along with the reason for ignoring~
 - [ ] Organize additional maintenance tickets to be completed, if needed
 
 **Packages to Update:**
 
 - List of packages requiring an update
-
-~**Ignore:**~
-~- A list of tasks to be ignored. For example, a dependency that does not have a current fix (placeholder for future)~
 
 **Related Github Issues:**
 

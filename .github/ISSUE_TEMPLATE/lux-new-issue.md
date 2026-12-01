@@ -3,7 +3,7 @@ name: LUX New Issue
 about: When completed, an issue will be ready for development. If sections are NOT
   needed, then can be removed.
 title: ''
-labels: ''
+labels: important, maintenance
 assignees: ''
 
 ---
