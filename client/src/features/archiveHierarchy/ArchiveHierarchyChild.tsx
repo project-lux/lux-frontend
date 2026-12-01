@@ -56,32 +56,31 @@ const ArchiveHierarchyChild: React.FC<{
   )
 
   // set the collapsible container to open if the data being parsed is within the current hierarchy.
-  // This re-runs whenever data, isSuccess, pathname, or ancestors change (compared by reference, like effect dependencies).
+  // This re-runs only when the values it depends on change: the entity id, the request status, the pathname,
+  // or the ancestor ids. Ids are compared instead of objects because the ancestors array is rebuilt on every
+  // parent render and data can be refetched as a new object, which would otherwise reset the user's toggles.
   // It is done during render rather than in an effect to avoid an extra render with the wrong open state.
-  // prevDeps starts as null so it also runs on the first render, as the effect did on mount.
+  // prevDeps starts as null so it also runs on the first render.
+  const ancestorIdList = ancestors.map((ancestor) => ancestor.id)
+  const ancestorIds = ancestorIdList.join('|')
   const [prevDeps, setPrevDeps] = useState<{
-    data: typeof data
+    dataId: string | undefined
     isSuccess: boolean
     pathname: string
-    ancestors: typeof ancestors
+    ancestorIds: string
   } | null>(null)
 
   if (
     prevDeps === null ||
-    prevDeps.data !== data ||
+    prevDeps.dataId !== data?.id ||
     prevDeps.isSuccess !== isSuccess ||
     prevDeps.pathname !== pathname ||
-    prevDeps.ancestors !== ancestors
+    prevDeps.ancestorIds !== ancestorIds
   ) {
-    setPrevDeps({ data, isSuccess, pathname, ancestors })
+    setPrevDeps({ dataId: data?.id, isSuccess, pathname, ancestorIds })
     // set the dropdown to open if the entity is in the current hierarchy
     if (isSuccess && data && !currentUriInHierarchy(data.id, pathname)) {
-      setOpen(
-        isInHierarchy(
-          data.id,
-          ancestors.map((ancestor) => ancestor.id),
-        ),
-      )
+      setOpen(isInHierarchy(data.id, ancestorIdList))
     }
   }
 

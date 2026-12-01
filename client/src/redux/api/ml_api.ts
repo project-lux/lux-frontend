@@ -62,7 +62,7 @@ export const mlApi: any = createApi({
         }
       },
     }),
-    getItem: builder.query<any, IItemParams>({
+    getItem: builder.query<IEntity, IItemParams>({
       query: (itemUri) => {
         const { uri, profile } = itemUri
         let profileParam = ''

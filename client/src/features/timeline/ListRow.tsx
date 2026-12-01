@@ -33,9 +33,9 @@ const ListRow: React.FC<{
   data: ITimelinesTransformed
   year: string
   halLink: string
-  linkRefs: React.MutableRefObject<Array<HTMLAnchorElement | null>>
+  registerLink: (index: number, el: HTMLAnchorElement | null) => void
   linkIndex: number
-}> = ({ halLinkConfig, data, year, halLink, linkRefs, linkIndex }) => {
+}> = ({ halLinkConfig, data, year, halLink, registerLink, linkIndex }) => {
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,
   )
@@ -59,9 +59,7 @@ const ListRow: React.FC<{
             }}
             aria-label={`Show all ${totalItems} result${totalItems !== 1 ? 's' : ''} for ${label} in ${year}`}
             tabIndex={-1}
-            ref={(el) => {
-              linkRefs.current[linkIndex] = el
-            }}
+            ref={(el) => registerLink(linkIndex, el)}
             onClick={() =>
               pushClientEvent('Search Link', 'Selected', 'Timeline')
             }

@@ -47,21 +47,23 @@ const FacetedListAccordionItem: React.FC<IProps> = ({
     },
   )
 
-  // Store each page of results as it arrives. This runs during render whenever data or page changes,
+  // Store each page of results as it arrives. This runs during render whenever the response id or page changes,
   // rather than in an effect, so the new page is shown without an extra render.
+  // The response id is compared rather than the data object so that a refetch of the same request does not re-run it.
   // prevDeps starts as null so cached data is still stored on the first render.
+  const dataId = data?.id
   const [prevDeps, setPrevDeps] = useState<{
-    data: typeof data
+    dataId: string | undefined
     isSuccess: boolean
     page: number
   } | null>(null)
   if (
     prevDeps === null ||
-    prevDeps.data !== data ||
+    prevDeps.dataId !== dataId ||
     prevDeps.isSuccess !== isSuccess ||
     prevDeps.page !== page
   ) {
-    setPrevDeps({ data, isSuccess, page })
+    setPrevDeps({ dataId, isSuccess, page })
     const requestProperty = `call${page}`
     // While the next page is loading, data still holds the previous page, so check the page in data.id
     if (

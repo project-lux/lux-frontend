@@ -44,13 +44,14 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
   const [entities, setEntities] = useState([entity])
   const [prevEntity, setPrevEntity] = useState(entity)
 
-  // Reset done and entities when props.entity changes.
+  // Reset done and entities when props.entity changes to a different record.
   // Otherwise the state remains the same when the component is
   // refreshed under new react route.
+  // The ids are compared rather than the objects so that a refetch of the same record does not restart the lookup.
   // This is done during render rather than in an effect to avoid an extra render with stale state.
   // The reset values are also used for the rest of this render, so the parent lookup below does not
   // append to the previous entity's hierarchy.
-  const entityChanged = entity !== prevEntity
+  const entityChanged = entity.id !== prevEntity.id
   if (entityChanged) {
     setPrevEntity(entity)
     setDone(false)

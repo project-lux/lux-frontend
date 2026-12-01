@@ -123,23 +123,25 @@ const FacetAccordionItem: React.FC<IProps> = ({
     }
   }, [facetName, handleCallback, hasNoFacetValues])
 
-  // Store each page of facet values as it arrives. This runs during render whenever data, page, or
+  // Store each page of facet values as it arrives. This runs during render whenever the response id, page, or
   // facetName changes, rather than in an effect, so the new page is shown without an extra render.
+  // The response id is compared rather than the data object so that a refetch of the same request does not re-run it.
   // prevDeps starts as null so cached data is still stored on the first render.
+  const dataId = facetResults?.id
   const [prevDeps, setPrevDeps] = useState<{
-    data: typeof data
+    dataId: string | undefined
     isSuccess: boolean
     page: number
     facetName: string
   } | null>(null)
   if (
     prevDeps === null ||
-    prevDeps.data !== data ||
+    prevDeps.dataId !== dataId ||
     prevDeps.isSuccess !== isSuccess ||
     prevDeps.page !== page ||
     prevDeps.facetName !== facetName
   ) {
-    setPrevDeps({ data, isSuccess, page, facetName })
+    setPrevDeps({ dataId, isSuccess, page, facetName })
     const requestProperty = `call${page}`
     // While the next page is loading, data still holds the previous page, so check the page in the id
     if (isSuccess && data) {
