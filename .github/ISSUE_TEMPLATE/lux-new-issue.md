@@ -3,7 +3,7 @@ name: LUX New Issue
 about: When completed, an issue will be ready for development. If sections are NOT
   needed, then can be removed.
 title: ''
-labels: important, maintenance
+labels: ''
 assignees: ''
 
 ---
@@ -28,12 +28,13 @@ All of these check boxes must be reviewed and checked before promotion
 - [ ] Relationships (blocks/blocking/related)
 - [ ] Are new regression tests required for QA
 - [ ] Review comments & update description
+- [ ] Set Effort
  
 **UAT/LUX Examples:**
 
 - Example endpoints from LUX to use for development and testing, if applicable.
 
-**Related links/Bugherds/etc:**
+**Related External Links:**
 
 - These links can consist of resources, bugherds, etc.
 
