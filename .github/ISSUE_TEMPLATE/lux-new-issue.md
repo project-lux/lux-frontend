@@ -18,31 +18,22 @@ Describe the solution to the problem or the expected behavior.
 List of details required for the completion of the issue or requirements for the feature/bug. This can also include requirements that lie outside of the teams such as new design docs or clarification from an outside source.
 
 **Needed for promotion:**
-If an item on the list is not needed, it should be crossed off but not removed.
+All of these check boxes must be reviewed and checked before promotion
 
-- [ ] Wireframe/Mockup - Mike
-- [ ] Committee discussions - Sarah
-- [ ] Feasibility/Team discussion - Sarah
-- [ ] Backend requirements - TBD
-- [ ] Frontend requirements- TBD
-- [ ] Are new regression tests required for QA - Zach
-- [ ] Questions
-- List of questions for discussions. Answers should be documented within the issue.
-
+- [ ] Problem Description
+- [ ] Expected Behavior/Solution
+- [ ] Requirements
+- [ ] UAT Examples
+- [ ] Wireframe/Mockup
+- [ ] Relationships (blocks/blocking/related)
+- [ ] Are new regression tests required for QA
+- [ ] Review comments & update description
+ 
 **UAT/LUX Examples:**
 
 - Example endpoints from LUX to use for development and testing, if applicable.
 
-**Dependencies/Blocks:**
-
-- Blocked By: Issues that are blocking the completion of the current issue.
-- Blocking: Issues being blocked by the completion of the current issue.
-
-**Related Github Issues:**
-
-- Issues that contain similar work but are not blocking or being blocked by the current issue.
-
-**Related links:**
+**Related links/Bugherds/etc:**
 
 - These links can consist of resources, bugherds, etc.
 
