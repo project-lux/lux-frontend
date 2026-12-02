@@ -139,27 +139,14 @@ const SearchBox: React.FC<{
   )
   const dispatch = useAppDispatch()
 
-  let simpleQuery: string | null = null
   const { search } = useLocation()
   const queryString = new URLSearchParams(search)
-  simpleQuery = queryString.get('sq') || ''
+  const simpleQuery = queryString.get('sq') || ''
 
+  // Sync the search input with the query in the URL when the page loads or the query changes
   useEffect(() => {
-    if (simpleQuery !== null) {
-      dispatch(addSimpleSearchInput({ value: simpleQuery }))
-    }
+    dispatch(addSimpleSearchInput({ value: simpleQuery }))
   }, [dispatch, simpleQuery])
-
-  useEffect(() => {
-    // If on the results page, get the current search query
-    if (isResults) {
-      if (currentState.value === null) {
-        dispatch(addSimpleSearchInput({ value: simpleQuery }))
-      }
-    }
-    // currentState.value is intentionally excluded: re-running when the user clears the input would restore the old query.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch, isResults, simpleQuery])
 
   const disambiguationRef = useRef<HTMLDivElement>(null)
   const searchBoxRef = useRef<HTMLDivElement>(null)

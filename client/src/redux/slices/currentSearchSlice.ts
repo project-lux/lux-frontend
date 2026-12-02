@@ -1,6 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
 
+import { AI_ASSISTED_SEARCH_STORAGE_KEY } from '../../config/aiAssistedSearch/variables'
+
 export interface ICurrentSearchState {
   searchType: 'advanced' | 'simple'
   isAiSearch: boolean
@@ -9,9 +11,21 @@ export interface ICurrentSearchState {
   focusResultsHeader: boolean
 }
 
+// Read the user's saved AI-assisted search preference when the store is created, so the first render
+// already has the correct value instead of correcting it in an effect.
+const getStoredIsAiSearch = (): boolean => {
+  try {
+    const storedIsActive = localStorage.getItem(AI_ASSISTED_SEARCH_STORAGE_KEY)
+    return storedIsActive === null ? true : JSON.parse(storedIsActive) === true
+  } catch {
+    // Defaults to true when nothing is saved
+    return true
+  }
+}
+
 const initialState: ICurrentSearchState = {
   searchType: 'simple',
-  isAiSearch: true, // default to true
+  isAiSearch: getStoredIsAiSearch(),
   clearedAdvancedSearch: false,
   // set when the user selects an advanced search field so only the newly added input receives focus
   autoFocusNextInput: false,
