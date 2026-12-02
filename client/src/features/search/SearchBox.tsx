@@ -197,13 +197,7 @@ const SearchBox: React.FC<{
   }
 
   useEffect(() => {
-    if (inputRef.current !== null) {
-      inputRef.current.focus()
-    }
-
-    if (isSearchOpen) {
-      inputRef.current!.focus()
-    }
+    inputRef.current?.focus()
   }, [inputRef, isSearchOpen])
 
   useEffect(() => {
