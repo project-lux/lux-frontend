@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Col, Row, Form } from 'react-bootstrap'
 import { useNavigate, useLocation, useParams } from 'react-router'
 import { ErrorBoundary } from 'react-error-boundary'
@@ -60,7 +60,6 @@ const FormContainer: React.FC<IProps> = ({
   helpTextClassName,
 }) => {
   const [showAllRows, setShowAllRows] = useState<boolean>(true)
-  const formRef = useRef(null)
   const navigate = useNavigate()
   // tab can be undefined
   const { tab } = useParams<keyof ResultsTab>() as ResultsTab
@@ -233,7 +232,6 @@ const FormContainer: React.FC<IProps> = ({
                 >
                   <div
                     style={formStyle}
-                    ref={formRef}
                     id="advanced-search-form-content"
                     className="mt-3 mb-3 ps-2"
                   >

@@ -159,7 +159,6 @@ const SearchContainer: React.FC<IProps> = ({
         onSuccess: (translatedString) => {
           const newUrlParams = new URLSearchParams()
           let newTab = tab
-          inputRef.current!.value = ''
           setIsError(false)
           setIsSearchLoading(false)
           pushClientEvent(

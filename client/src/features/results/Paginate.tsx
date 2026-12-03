@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { Col, Form, InputGroup, Pagination, Row } from 'react-bootstrap'
 import { useNavigate, useLocation } from 'react-router'
 import styled from 'styled-components'
@@ -84,7 +84,6 @@ const Paginate: React.FC<IPagination> = ({
   isArchive = false,
   xxlGridSize = 8,
 }) => {
-  const inputRef = useRef<HTMLInputElement>(null)
   const [pageValue, setPageValue] = useState<number>(currentPage)
   const { width } = useWindowWidth()
 
@@ -226,7 +225,6 @@ const Paginate: React.FC<IPagination> = ({
                 }
                 min={1}
                 max={lastPage}
-                ref={inputRef}
                 value={pageValue.toString()}
                 aria-label="Go to specific page"
                 aria-describedby="page-input"
