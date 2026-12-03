@@ -24,14 +24,7 @@ const CustomLegend: React.FC<IProps> = ({
         className={`mt-3 ${isMobile ? '' : 'd-flex justify-content-center'}`}
       >
         {payload.map(
-          (
-            entry: {
-              value: string
-              color: string
-              dataKey: string
-            },
-            index: any,
-          ) => {
+          (entry: { value: string; color: string; dataKey: string }) => {
             const legendValue = entry.dataKey.split('.')[0]
             const isActive =
               activeLegend === null || activeLegend === legendValue
@@ -39,7 +32,8 @@ const CustomLegend: React.FC<IProps> = ({
 
             return (
               <button
-                key={`item-${index}`}
+                key={entry.dataKey}
+                id={`legend-${entry.dataKey}`}
                 type="button"
                 className="btn btn-link d-inline-flex align-items-center text-decoration-none p-0 mx-2"
                 aria-pressed={isSelected}
