@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 - Fixed eslint issues associated with eslint-plugin-react-hooks ([#1092](https://github.com/project-lux/lux-frontend/issues/1092)).
 - Fixed instances of useEffect causing duplicate renders ([#1096](https://github.com/project-lux/lux-frontend/issues/1096)).
 - Fixed instances of refs being used improperly ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
+- Fixed instances of indexes being used as array keys ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
 
 ## v2.2.0 - 2026-11-23
 

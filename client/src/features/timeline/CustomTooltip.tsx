@@ -74,13 +74,14 @@ const CustomTooltip: React.FC<IProps> = ({
         className="p-2"
       >
         {payload.length > 0 ? payload[0].payload.year : 'unknown year'}
-        {payload.map((obj: Record<string, any>, ind: number) => {
+        {payload.map((obj: Record<string, any>) => {
           const halLink = obj.dataKey.replace('.totalItems', '')
           const { tab } = halLinkConfig[halLink]
           const { searchParams } = obj.payload[halLink] as ITimelineCriteria
+          const rowKey = `${obj.payload.year}-${halLink}`
 
           return (
-            <Row key={ind}>
+            <Row key={rowKey}>
               <Col>
                 <TooltipLink
                   obj={obj}
