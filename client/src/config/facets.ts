@@ -508,10 +508,6 @@ export const facetSearchTerms: IFacetToSearchTermConfig = {
       searchTermName: 'isOnline',
       idFacet: false,
     },
-    setPartOfId: {
-      searchTermName: 'memberOf',
-      idFacet: true,
-    },
     setPublicationAgentId: {
       searchTermName: 'publishedBy',
       idFacet: true,

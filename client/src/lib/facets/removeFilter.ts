@@ -34,7 +34,7 @@ export const removeFacetFromQuery = (
       const searchObj = AND[i]
 
       for (const searchTerm of Object.keys(searchObj)) {
-        if (targetFacet === 'responsibleCollections') {
+        if (targetFacet === 'itemResponsibleCollections') {
           const searchObjKeys = Object.keys(searchObj)
           if (
             searchObjKeys.includes('memberOf') &&
@@ -42,7 +42,7 @@ export const removeFacetFromQuery = (
           ) {
             AND.splice(i, 1)
           }
-        } else if (targetFacet === 'responsibleUnits') {
+        } else if (targetFacet === 'itemResponsibleUnits') {
           if (searchObj.memberOf) {
             const { memberOf } = searchObj
             const memberOfKeys = Object.keys(memberOf)

@@ -43,8 +43,10 @@ describe('selectedFacets functions', () => {
         ],
       }
       const criteriaMapJson = {
-        responsibleUnits: new Set(['https://endpoint.yale.edu/data/test-id-3']),
-        responsibleCollections: new Set([
+        itemResponsibleUnits: new Set([
+          'https://endpoint.yale.edu/data/test-id-3',
+        ]),
+        itemResponsibleCollections: new Set([
           'https://endpoint.yale.edu/data/test-id-3',
         ]),
         itemTypeId: new Set(['https://endpoint.yale.edu/data/test-id-1']),
