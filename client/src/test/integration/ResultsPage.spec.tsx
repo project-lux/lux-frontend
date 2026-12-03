@@ -5,6 +5,8 @@ import { vi } from 'vitest'
 import { advancedSearch } from '../../config/advancedSearch/advancedSearch'
 import { AI_ASSISTED_SEARCH_STORAGE_KEY } from '../../config/aiAssistedSearch/variables'
 import config from '../../config/config'
+import { store } from '../../app/store'
+import { changeIsAiSearch } from '../../redux/slices/currentSearchSlice'
 import { translate } from '../../lib/util/translate'
 import { setMockLocation } from '../utils/mockUseLocation'
 import { setMockEstimatesQuery } from '../utils/mockUseGetEstimatesQuery'
@@ -121,6 +123,8 @@ describe('Results page shared components', () => {
 
       it('shows disambiguation for the current search after enabling AI-assisted search', async () => {
         localStorage.setItem(AI_ASSISTED_SEARCH_STORAGE_KEY, 'false')
+        // the store reads the saved preference when it is created, so update it directly as well
+        store.dispatch(changeIsAiSearch({ value: false }))
         vi.mocked(translate).mockImplementation(
           ({ query, onLoading, onSuccess }) => {
             expect(query).toBe('andy warhol')

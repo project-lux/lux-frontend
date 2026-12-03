@@ -139,25 +139,14 @@ const SearchBox: React.FC<{
   )
   const dispatch = useAppDispatch()
 
-  let simpleQuery: string | null = null
   const { search } = useLocation()
   const queryString = new URLSearchParams(search)
-  simpleQuery = queryString.get('sq') || ''
+  const simpleQuery = queryString.get('sq') || ''
 
+  // Sync the search input with the query in the URL when the page loads or the query changes
   useEffect(() => {
-    if (simpleQuery !== null) {
-      dispatch(addSimpleSearchInput({ value: simpleQuery }))
-    }
+    dispatch(addSimpleSearchInput({ value: simpleQuery }))
   }, [dispatch, simpleQuery])
-
-  useEffect(() => {
-    // If on the results page, get the current search query
-    if (isResults) {
-      if (currentState.value === null) {
-        dispatch(addSimpleSearchInput({ value: simpleQuery }))
-      }
-    }
-  }, [isResults, simpleQuery])
 
   const disambiguationRef = useRef<HTMLDivElement>(null)
   const searchBoxRef = useRef<HTMLDivElement>(null)
@@ -215,7 +204,7 @@ const SearchBox: React.FC<{
     if (isSearchOpen) {
       inputRef.current!.focus()
     }
-  }, [isSearchOpen])
+  }, [inputRef, isSearchOpen])
 
   useEffect(() => {
     if (aiDisambiguation.length === 0) {
@@ -234,7 +223,7 @@ const SearchBox: React.FC<{
 
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [aiDisambiguation])
+  }, [aiDisambiguation, setAiDisambiguation])
 
   const handleDisambiguationLinkSelection = (): void => {
     setAiDisambiguation([])
