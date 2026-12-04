@@ -14,7 +14,7 @@ import { IFacetsPagination } from '../../types/IFacets'
 import { getEstimates } from '../../lib/parse/search/searchResultParser'
 import StyledHr from '../../styles/shared/Hr'
 import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import Checklist from './Checklist'
 import FullDateInput from './FullDateInput'
@@ -60,10 +60,7 @@ const FacetAccordionItem: React.FC<IProps> = ({
   selectedFacets,
   handleCallback,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const [page, setPage] = useState<number>(1)
   const [facets, setFacets] = useState<IFacetsPagination>({

@@ -31,9 +31,12 @@ const StyledMapContainer = styled.div`
     min-height: 16rem;
     max-height: 600px;
 
-    @media (min-width: ${theme.breakpoints.md}px) and (max-width: ${theme
-        .breakpoints.lg}px) {
+    @media (min-width: ${theme.breakpoints.md}px) {
       width: 50%;
+    }
+
+    @media (min-width: ${theme.breakpoints.lg}px) {
+      width: 70%;
     }
 
     @media (min-width: ${theme.breakpoints.xl}px) {

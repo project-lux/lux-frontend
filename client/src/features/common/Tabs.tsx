@@ -1,8 +1,7 @@
 import React, { ReactElement, useState } from 'react'
 
 import StyledTabs from '../../styles/features/common/Tabs'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import TabButton from './TabButton'
 import MobileNavigation from './MobileNavigation'
@@ -15,12 +14,8 @@ interface ITabChildren {
 
 // Only used for the RelatedObjectsAndWorks component
 const Tabs: React.FC<ITabChildren> = ({ children }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
   const [selectedTab, setSelectedTab] = useState(0)
-
-  useResizeableWindow(setIsMobile)
 
   return (
     <StyledTabs>

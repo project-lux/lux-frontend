@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLocation } from 'react-router'
 import { Col } from 'react-bootstrap'
 
@@ -9,8 +9,7 @@ import StyledEntityEvent from '../../styles/shared/EntityEvent'
 import StyledDataRow from '../../styles/shared/DataRow'
 import StyledHr from '../../styles/shared/Hr'
 import { IEventInfo } from '../../types/derived-data/events'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import ProductionEventBody from './ProductionEventBody'
 
@@ -29,10 +28,7 @@ const ProductionEvent: React.FC<IProps> = ({
   expandColumns = false,
   stackKeyValuePairs = false,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const loc = useLocation()
   const { value: labelName, isReady: labelNameIsReady } = useApiText({

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Card, Col, Row } from 'react-bootstrap'
 
 import config from '../../config/config'
@@ -14,8 +14,7 @@ import { getNextConceptUris } from '../../lib/util/hierarchyHelpers'
 import PreviewImageOrIcon from '../common/PreviewImageOrIcon'
 import StyledSnippetTitle from '../../styles/features/results/SnippetTitle'
 import RecordLink from '../common/RecordLink'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
 import SnippetHeader from './SnippetHeader'
@@ -37,10 +36,7 @@ const ConceptSnippet: React.FC<IProps> = ({
   pageLength = DEFAULT_PAGE_LENGTH,
   titleOfTabbedContent,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const { data, isSuccess, isLoading } = useGetItemQuery({
     uri: stripYaleIdPrefix(uri),

@@ -25,7 +25,7 @@ const FooterBlocksSection = styled(Row)`
     margin: 0;
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: ${theme.breakpoints.lg}px) {
     div.block {
       max-width: 30%;
     }

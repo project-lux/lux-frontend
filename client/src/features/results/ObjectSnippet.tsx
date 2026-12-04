@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Card, Col, Row } from 'react-bootstrap'
 
 import { stripYaleIdPrefix } from '../../lib/parse/data/helper'
@@ -19,8 +19,7 @@ import {
   getNextSetUris,
   isEntityAnArchive,
 } from '../../lib/util/hierarchyHelpers'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import config from '../../config/config'
 import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
@@ -44,10 +43,7 @@ const ObjectSnippet: React.FC<ISearchData> = ({
   pageLength = DEFAULT_PAGE_LENGTH,
   titleOfTabbedContent,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const { data, isSuccess, isLoading, isError } = useGetItemQuery({
     uri: stripYaleIdPrefix(uri),

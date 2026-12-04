@@ -13,7 +13,7 @@ const UVContainer = styled(Row)`
     padding: 33% 50%; // trick to reserve space for absolutely positioned children with varying height
     background-color: ${theme.color.black};
 
-    @media (min-width: 1200px) {
+    @media (min-width: ${theme.breakpoints.xl}px) {
       padding: 0;
       height: 800px;
     }
@@ -26,7 +26,7 @@ const UVContainer = styled(Row)`
     width: 95%;
     height: 100%;
 
-    @media (min-width: 1200px) {
+    @media (min-width: ${theme.breakpoints.xl}px) {
       position: relative;
       height: 800px;
       margin: 0;

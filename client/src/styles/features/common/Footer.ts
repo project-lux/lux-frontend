@@ -6,7 +6,7 @@ const Footer = styled.div`
   background-color: ${theme.color.primary.darkBlue};
   height: 224px;
 
-  @media (min-width: 576px) {
+  @media (min-width: ${theme.breakpoints.sm}px) {
     height: 105px;
   }
 

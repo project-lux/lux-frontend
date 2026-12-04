@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Card, Col, Row } from 'react-bootstrap'
 
 import WorkParser from '../../lib/parse/data/WorkParser'
@@ -12,8 +12,7 @@ import TypeList from '../common/TypeList'
 import { stripYaleIdPrefix } from '../../lib/parse/data/helper'
 import { useGetItemQuery } from '../../redux/api/ml_api'
 import PreviewImageOrIcon from '../common/PreviewImageOrIcon'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
 import ProductionSnippet from './ProductionSnippet'
@@ -36,10 +35,7 @@ const WorksSnippet: React.FC<ISearchData> = ({
   pageLength = DEFAULT_PAGE_LENGTH,
   titleOfTabbedContent,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const { data, isSuccess, isLoading } = useGetItemQuery({
     uri: stripYaleIdPrefix(uri),

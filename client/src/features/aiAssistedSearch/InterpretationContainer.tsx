@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLocation, useParams } from 'react-router'
 import styled from 'styled-components'
 import { Accordion } from 'react-bootstrap'
@@ -10,7 +10,7 @@ import {
 import theme from '../../styles/theme'
 import LinkButton from '../../styles/features/advancedSearch/LinkButton'
 import { ResultsTab } from '../../types/ResultsTab'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
 import InterpretationRow from './InterpretationRow'
@@ -42,10 +42,7 @@ const InterpretationContainer: React.FC<IProps> = ({
   className,
   showRefineButton,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const { tab } = useParams<keyof ResultsTab>() as ResultsTab
   const { search } = useLocation()

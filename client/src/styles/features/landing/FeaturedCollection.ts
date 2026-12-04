@@ -14,7 +14,7 @@ const FeaturedCollection = styled(Col)`
     margin-bottom: 0px;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: ${theme.breakpoints.md}px) {
     margin-bottom: 0;
   }
 

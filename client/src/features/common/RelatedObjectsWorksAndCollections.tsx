@@ -1,11 +1,10 @@
-import React, { useState, type JSX } from 'react'
+import React, { type JSX } from 'react'
 import _, { isUndefined } from 'lodash'
 
 import { IHalLinks } from '../../types/IHalLinks'
 import StyledEntityPageSection from '../../styles/shared/EntityPageSection'
 import { transformStringForTestId } from '../../lib/parse/data/helper'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import ObjectsContainer from './ObjectsContainer'
 import Tabs from './Tabs'
@@ -63,11 +62,7 @@ const RelatedObjectsWorksAndCollections: React.FC<IRelated> = ({
   relationships,
   type,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   if (!isUndefined(links)) {
     const tabs = tabsChildren(links, relationships, isMobile)

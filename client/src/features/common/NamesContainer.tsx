@@ -1,4 +1,4 @@
-import React, { useState, type JSX } from 'react'
+import React, { type JSX } from 'react'
 import { useLocation } from 'react-router'
 
 import StyledHr from '../../styles/shared/Hr'
@@ -10,8 +10,7 @@ import {
 import { getColumnWidth } from '../../lib/util/ui'
 import { transformStringForTestId } from '../../lib/parse/data/helper'
 import { isObjectOrWork } from '../../lib/util/uri'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import TextLabel from './TextLabel'
 import TextValue from './TextValue'
@@ -35,14 +34,10 @@ const NamesContainer: React.FC<INames> = ({
   showHeader = false,
   expandableListHrClassName,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
   const [textValueWidth, textLabelWidth] = getColumnWidth(expandColumns)
 
   const { pathname } = useLocation()
-
-  useResizeableWindow(setIsMobile)
 
   const name = (namesData: Array<INoteContent>): JSX.Element[] =>
     namesData.map((nameData, ind) => {

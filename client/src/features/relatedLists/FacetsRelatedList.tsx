@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from 'react'
+import React from 'react'
 import { Row, Col } from 'react-bootstrap'
 
 import StyledHr from '../../styles/shared/Hr'
@@ -10,8 +10,7 @@ import {
 } from '../../lib/parse/search/halLinkHelper'
 import { IFacetsPagination } from '../../types/IFacets'
 import { IOrderedItems } from '../../types/ISearchResults'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import ListItem from './ListItem'
 
@@ -38,11 +37,7 @@ const FacetsRelatedList: React.FC<IProps> = ({
   setPage,
   setFacets,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const criteria = getCriteriaFromHalLink(url, 'facets')
   const scope = getResultTabFromHalLink(url)

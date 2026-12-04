@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation, useParams } from 'react-router'
 
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 import { sortBy, sortDirection } from '../../config/sortingOptions'
 import { getParamPrefix } from '../../lib/util/params'
@@ -15,11 +14,7 @@ import MobileRefine from './MobileRefine'
 let seq = 0
 
 const Sort: React.FC = () => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const navigate = useNavigate()
   const { pathname, search } = useLocation() as {

@@ -7,7 +7,7 @@ import ObjectParser from '../../lib/parse/data/ObjectParser'
 import WorksSnippet from '../results/WorksSnippet'
 import theme from '../../styles/theme'
 import LuxOverlay from '../common/LuxOverlay'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import StyledHr from '../../styles/shared/Hr'
 
 interface IApiText {
@@ -16,10 +16,7 @@ interface IApiText {
 }
 
 const Carries: React.FC<IApiText> = ({ entity, defaultLength = 5 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
   const [displayLength, setDisplayLength] = useState<number>(defaultLength)
 
   const object = new ObjectParser(entity)

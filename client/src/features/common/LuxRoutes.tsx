@@ -1,18 +1,17 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 
 import { getRouteNames } from '../../config/routerPages'
 import { pushClientPageEvent } from '../../lib/pushClientEvent'
 import { getTargetName } from '../../lib/util/uri'
 import { useGetItemQuery } from '../../redux/api/ml_api'
-import theme from '../../styles/theme'
 import CmsRoutingComponent from '../cms/CmsRoutingComponent'
 import ErrorPage from '../error/ErrorPage'
 import Header from '../header/Header'
 import Landing from '../landing/LandingPage'
 import ResultsPage from '../results/ResultsPage'
 import RoutingComponent from '../results/RoutingComponent'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import AdvancedSearchPage from '../advancedSearch/Page'
 
 import Footer from './Footer'
@@ -39,10 +38,7 @@ const LuxRoutes: React.FC = () => {
   const { pathname, search, key: locationKey } = useLocation()
   const prevUrlRef = useRef('')
   const lastTrackedLocationKey = useRef<string | null>(null)
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const routes = useMemo(() => getRouteNames(), [])
   // entity pages do not have a route name, so we need to check if the current pathname is in the route map
