@@ -2,6 +2,7 @@ import path from 'path'
 
 import cors from 'cors'
 import express from 'express'
+import compression from 'compression'
 
 import * as env from '../config/env.js'
 import * as log from '../lib/log.js'
@@ -34,6 +35,7 @@ class App {
     const { port } = this
     const exp = express()
     exp.use(cors())
+    exp.use(compression())
     exp.use(express.static('public'))
 
     exp.get('/health', (req: express.Request, res: express.Response) => {

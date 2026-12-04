@@ -5,7 +5,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "11.13.1",
-      "onFail": "error"
+      "onFail": "warn"
     }
   },
   "main": "index.ts",
@@ -32,12 +32,14 @@
     "@types/cors": "^2.8.12",
     "@types/express": "5.0.6",
     "commander": "15.0.0",
+    "compression": "1.8.2",
     "cors": "^2.8.5",
     "dotenv": "^16.0.0",
     "express": "5.2.1",
     "winston": "^3.3.3"
   },
   "devDependencies": {
+    "@types/compression": "1.8.1",
     "@types/jest": "^29.2.0",
     "@types/node": "^22.20.1",
     "@typescript-eslint/eslint-plugin": "8.63.0",

@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Added eslint-plugin-react-hooks to the eslint config file ([#1092](https://github.com/project-lux/lux-frontend/issues/1092)).
+- Added compression to the express server
 
 ### Fixed
 
