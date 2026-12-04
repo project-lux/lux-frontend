@@ -32,6 +32,7 @@ export const removeFacetFromQuery = (
 
     for (let i = AND.length - 1; i >= 0; i -= 1) {
       const searchObj = AND[i]
+      console.log(searchObj)
 
       for (const searchTerm of Object.keys(searchObj)) {
         if (targetFacet === 'itemResponsibleCollections') {
@@ -42,7 +43,10 @@ export const removeFacetFromQuery = (
           ) {
             AND.splice(i, 1)
           }
-        } else if (targetFacet === 'itemResponsibleUnits') {
+        } else if (
+          targetFacet === 'itemResponsibleUnits' ||
+          targetFacet === 'setResponsibleUnits'
+        ) {
           if (searchObj.memberOf) {
             const { memberOf } = searchObj
             const memberOfKeys = Object.keys(memberOf)
@@ -60,6 +64,17 @@ export const removeFacetFromQuery = (
                   }
                 }
               }
+            }
+          }
+        } else if (
+          targetFacet === 'itemResponsibleCollections' ||
+          targetFacet === 'setResponsibleCollections'
+        ) {
+          if (searchObj.memberOf) {
+            const { memberOf } = searchObj
+            const memberOfKeys = Object.keys(memberOf)
+            if (memberOfKeys.includes('id') && memberOf.id === targetValue) {
+              AND.splice(i, 1)
             }
           }
         } else if (searchTerm === targetSearchTerm) {

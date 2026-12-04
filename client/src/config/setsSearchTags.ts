@@ -16,5 +16,5 @@ export const setWithMemberOf: IHalLink = {
 export const setUnit: IHalLink = {
   title: 'Collection',
   halLinkName: 'lux:setUnit',
-  facetName: 'itemResponsibleUnits',
+  facetName: 'setResponsibleUnits',
 }
