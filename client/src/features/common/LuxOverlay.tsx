@@ -6,7 +6,7 @@ import sanitizeHtml from 'sanitize-html'
 
 import theme from '../../styles/theme'
 import EntityResultsDescription from '../cms/EntityResultsDescription'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
 export const StyledButton = styled(Button)`
@@ -28,9 +28,7 @@ export const StyledButton = styled(Button)`
 `
 
 const LuxOverlay: React.FC = () => {
-  const [showFullscreenModal, setShowFullscreenModal] = useState(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const showFullscreenModal = useIsMobile()
   const [show, setShow] = useState(false)
   const overlayText = 'Learn more about Objects and Works'
   const objectsWorksHelpText =
@@ -44,8 +42,6 @@ const LuxOverlay: React.FC = () => {
   const onClose = (): void => {
     setShow(false)
   }
-
-  useResizeableWindow(setShowFullscreenModal)
 
   return (
     <React.Fragment>

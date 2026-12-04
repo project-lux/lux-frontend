@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useNavigate, useLocation, useParams } from 'react-router'
 import sanitizeHtml from 'sanitize-html'
 import { Button, Col, Row } from 'react-bootstrap'
 import styled from 'styled-components'
 
 import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile, useMediaQuery } from '../../lib/hooks/useMediaQuery'
 import StyledResultsHeader from '../../styles/features/results/ResultsHeader'
 import StyledHr from '../../styles/shared/Hr'
 import { pushClientEvent } from '../../lib/pushClientEvent'
@@ -19,7 +19,6 @@ import {
   resultsHeaderOverlays,
   searchScope,
 } from '../../config/searchTypes'
-import { useWindowWidth } from '../../lib/hooks/useWindowWidth'
 import { ISearchResults } from '../../types/ISearchResults'
 import InterpretationContainer from '../aiAssistedSearch/InterpretationContainer'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
@@ -52,11 +51,9 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
   const label = advancedSearchTitles[tab] || ''
   const overlay = resultsHeaderOverlays[tab]
 
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  const { width } = useWindowWidth()
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
+  // true below the sm breakpoint (576px), where the options stack and the page length dropdown moves to its own row
+  const isSmall = !useMediaQuery(`(min-width: ${theme.breakpoints.sm}px)`)
 
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,
@@ -150,18 +147,18 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
           md={5}
           lg={5}
           xl={5}
-          className={`d-flex align-items-end justify-content-end resultsHeaderOptionsCol ${width < theme.breakpoints.sm ? 'px-0' : ''}`}
+          className={`d-flex align-items-end justify-content-end resultsHeaderOptionsCol ${isSmall ? 'px-0' : ''}`}
           data-testid="results-header-options"
         >
           <Row
-            className={`w-100 h-100 d-flex justify-content-end resultsHeaderOptionsRow ${width < theme.breakpoints.sm ? 'mx-0' : ''}`}
+            className={`w-100 h-100 d-flex justify-content-end resultsHeaderOptionsRow ${isSmall ? 'mx-0' : ''}`}
           >
             <Col
               xs={12}
               sm={12}
               md={6}
               lg={12}
-              className={`d-flex ${width < theme.breakpoints.sm ? 'w-100' : 'w-auto'} justify-content-end resultsHeaderSortingCol`}
+              className={`d-flex ${isSmall ? 'w-100' : 'w-auto'} justify-content-end resultsHeaderSortingCol`}
             >
               <div
                 className={`d-flex toggleViewButtonDiv ${isMobile ? 'w-100 order-2' : 'order-1'}`}
@@ -176,9 +173,8 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
                     backgroundColor: theme.color.lightGray,
                     color: theme.color.trueBlack,
                     border: theme.color.trueBlack,
-                    paddingTop: width < theme.breakpoints.md ? '1em' : '0.5em',
-                    paddingBottom:
-                      width < theme.breakpoints.md ? '1em' : '0.5em',
+                    paddingTop: isMobile ? '1em' : '0.5em',
+                    paddingBottom: isMobile ? '1em' : '0.5em',
                   }}
                   aria-label={
                     currentView === 'list'
@@ -205,11 +201,9 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
                 </Button>
               </div>
               <Sort />
-              {width >= theme.breakpoints.sm && (
-                <PageLengthDropdown className="ms-2 order-4" />
-              )}
+              {!isSmall && <PageLengthDropdown className="ms-2 order-4" />}
             </Col>
-            {width < theme.breakpoints.sm && (
+            {isSmall && (
               <Col xs={12} className="mt-2 resultsHeaderPageLengthCol">
                 <PageLengthDropdown className="w-100" />
               </Col>

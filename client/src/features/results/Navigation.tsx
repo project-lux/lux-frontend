@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from 'react'
+import React from 'react'
 import { useNavigate, useLocation, useParams } from 'react-router'
 import { Row, Col, Nav } from 'react-bootstrap'
 
@@ -25,8 +25,7 @@ import {
   getUrlState,
 } from '../../lib/util/params'
 import { getIcon } from '../../lib/advancedSearch/searchHelper'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { AI_REFINEMENT_PARAM } from '../../config/aiAssistedSearch/variables'
 
 interface INavigation {
@@ -42,9 +41,7 @@ const Navigation: React.FC<INavigation> = ({
   search,
   isSwitchToSimpleSearch,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
 
   const dispatch = useAppDispatch()
 
@@ -89,7 +86,6 @@ const Navigation: React.FC<INavigation> = ({
   )
 
   // Get width of window
-  useResizeableWindow(setIsMobile)
 
   // If performing a simple search, check if the current tab has results
   if (simpleSearch && !isError) {

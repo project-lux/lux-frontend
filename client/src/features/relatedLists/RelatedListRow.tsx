@@ -39,12 +39,18 @@ const StyledRow = styled(Row)`
 `
 
 const StyledDiv = styled.div`
-  @media (min-width: 992px) and (max-width: 1199px) {
+  display: none;
+
+  @media (min-width: ${theme.breakpoints.md}px) {
+    display: block;
+  }
+
+  @media (min-width: ${theme.breakpoints.lg}px) {
     display: none;
   }
 
-  @media (max-width: 767px) {
-    display: none;
+  @media (min-width: ${theme.breakpoints.xl}px) {
+    display: block;
   }
 `
 

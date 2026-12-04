@@ -5,7 +5,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import theme from '../../styles/theme'
 import { pushClientEvent } from '../../lib/pushClientEvent'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import AiToggleButton from '../aiAssistedSearch/AiToggleButton'
 import {
   AI_ASSISTED_SEARCH_STORAGE_KEY,
@@ -70,9 +70,7 @@ const SearchContainer: React.FC<IProps> = ({
   const [showModal, setShowModal] = useState<boolean>(false)
   const [isSearchLoading, setIsSearchLoading] = useState(false)
   const [isError, setIsError] = useState<boolean>(false)
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
   const [aiDisambiguation, setAiDisambiguation] =
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     useState<Array<any>>([])
@@ -145,8 +143,6 @@ const SearchContainer: React.FC<IProps> = ({
   const handleToggle = (): void => {
     setShowModal(true)
   }
-
-  useResizeableWindow(setIsMobile)
 
   const submitHandler = (event: React.FormEvent<HTMLFormElement>): void => {
     event.preventDefault()

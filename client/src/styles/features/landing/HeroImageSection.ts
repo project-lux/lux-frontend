@@ -62,7 +62,7 @@ const HeroImageSection = styled.div`
     }
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: ${theme.breakpoints.lg}px) {
     .hero-image-container {
       img {
         max-height: none;

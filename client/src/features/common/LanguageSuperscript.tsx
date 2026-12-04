@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 
 import StyledSup from '../../styles/features/common/Sup'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import RecordLink from './RecordLink'
 
@@ -18,11 +17,7 @@ const LanguageSuperscript: React.FC<IProps> = ({
   className = '',
 }) => {
   const [recordLinkHas404, setRecordLinkHas404] = useState<boolean>(false)
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   if (recordLinkHas404) {
     return null

@@ -52,12 +52,12 @@ const WhatIsLux = styled.div`
     }
   }
 
-  @media (min-width: 552px) {
+  @media (min-width: ${theme.breakpoints.sm}px) {
     max-width: 460px;
     margin-right: 0;
   }
 
-  @media (min-width: 992px) {
+  @media (min-width: ${theme.breakpoints.lg}px) {
     p {
       padding-top: 170px;
       font-size: 1.4em;
@@ -65,7 +65,7 @@ const WhatIsLux = styled.div`
     }
   }
 
-  @media (min-width: 1200px) {
+  @media (min-width: ${theme.breakpoints.xl}px) {
     p {
       padding-top: 176px;
       font-size: 2em;

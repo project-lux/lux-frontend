@@ -20,10 +20,10 @@ interface IToggleButtonProps {
 const StyledWrapper = styled.div`
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 
-  @media (max-width: ${theme.breakpoints.md}px) {
-    gap: 4px;
+  @media (min-width: ${theme.breakpoints.md}px) {
+    gap: 8px;
   }
 `
 

@@ -34,6 +34,29 @@ class ResizeObserverMock {
 
 vi.stubGlobal('ResizeObserver', ResizeObserverMock)
 
+// jsdom does not implement matchMedia. Evaluate min-width and max-width queries against
+// window.innerWidth so tests can set a viewport width; other queries do not match.
+vi.stubGlobal('matchMedia', (query: string): MediaQueryList => {
+  const width = window.innerWidth
+  const minWidth = /min-width:\s*([\d.]+)px/.exec(query)
+  const maxWidth = /max-width:\s*([\d.]+)px/.exec(query)
+  const matches =
+    (minWidth !== null || maxWidth !== null) &&
+    (minWidth === null || width >= Number(minWidth[1])) &&
+    (maxWidth === null || width <= Number(maxWidth[1]))
+
+  return {
+    matches,
+    media: query,
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  } as MediaQueryList
+})
+
 expect.extend(matchers)
 
 beforeEach(() => {

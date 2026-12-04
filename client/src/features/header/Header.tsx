@@ -39,13 +39,13 @@ const StyledSpan = styled.span`
   justify-content: start;
   width: 100%;
 
-  @media (min-width: ${theme.breakpoints.md}px) and (max-width: ${theme
-      .breakpoints.lg}px) {
+  @media (min-width: ${theme.breakpoints.md}px) {
     justify-content: space-between;
   }
 
   @media (min-width: ${theme.breakpoints.lg}px) {
     width: auto;
+    justify-content: start;
   }
 `
 

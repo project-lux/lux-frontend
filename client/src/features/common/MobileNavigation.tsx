@@ -1,9 +1,9 @@
-import React, { useCallback, useState } from 'react'
+import React, { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import styled from 'styled-components'
 import { isNull, isUndefined } from 'lodash'
 
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import theme from '../../styles/theme'
 
 import MobileTabButton from './MobileTabButton'
@@ -33,16 +33,12 @@ const MobileNavigation: React.FC<{
     setShow(!show)
   }
 
-  const handleModalStateOnWindowResize = useCallback(
-    (isMobile: boolean): void => {
-      if (!isMobile) {
-        setShow(false)
-      }
-    },
-    [],
-  )
-
-  useResizeableWindow(handleModalStateOnWindowResize)
+  // Close the modal when the viewport grows past the mobile breakpoint.
+  // This is done during render rather than in an effect to avoid an extra render.
+  const isMobile = useIsMobile()
+  if (show && !isMobile) {
+    setShow(false)
+  }
 
   return (
     <StyledDiv>

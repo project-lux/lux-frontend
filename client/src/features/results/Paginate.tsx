@@ -6,7 +6,7 @@ import { isUndefined } from 'lodash'
 
 import theme from '../../styles/theme'
 import PrimaryButton from '../../styles/shared/PrimaryButton'
-import { useWindowWidth } from '../../lib/hooks/useWindowWidth'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { DOTS } from '../../lib/util/paginationHelper'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 import { useAppDispatch } from '../../app/hooks'
@@ -85,7 +85,8 @@ const Paginate: React.FC<IPagination> = ({
   xxlGridSize = 8,
 }) => {
   const [pageValue, setPageValue] = useState<number>(currentPage)
-  const { width } = useWindowWidth()
+  // Mobile shows only Previous/Next, which is a different set of components, so this stays in JavaScript
+  const isMobile = useIsMobile()
 
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
@@ -148,7 +149,7 @@ const Paginate: React.FC<IPagination> = ({
         className="d-flex justify-content-center"
       >
         <StyledPagination data-testid="results-page-pagination">
-          {width < theme.breakpoints.md ? (
+          {isMobile ? (
             <React.Fragment>
               <Pagination.Prev
                 disabled={currentPage === 1}
