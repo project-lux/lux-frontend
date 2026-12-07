@@ -123,7 +123,7 @@ describe('removeFacet exported functions', () => {
     })
 
     it('returns a new object when removing a collection', () => {
-      const targetFacet = 'responsibleCollections'
+      const targetFacet = 'itemResponsibleCollections'
       const targetValue = 'https://endpoint.yale.edu/data/test-id-2'
       const facetQuery = {
         AND: [
@@ -190,7 +190,7 @@ describe('removeFacet exported functions', () => {
     })
 
     it('returns a new object when removing a unit', () => {
-      const targetFacet = 'responsibleUnits'
+      const targetFacet = 'itemResponsibleUnits'
       const targetValue = 'https://endpoint.yale.edu/data/test-id-3'
       const facetQuery = {
         AND: [
