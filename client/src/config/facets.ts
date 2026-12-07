@@ -208,8 +208,8 @@ export const facetNamesLists: IFacetNamesLists = {
     'setPublicationPlaceId',
     'setPublicationDate',
     'setCurationAgentId',
-    'setResponsibleCollections',
     'setResponsibleUnits',
+    'setResponsibleCollections',
   ],
   people: [
     'agentHasDigitalImage',
