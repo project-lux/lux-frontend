@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useLocation } from 'react-router'
 import styled from 'styled-components'
@@ -55,18 +55,34 @@ const ArchiveHierarchyChild: React.FC<{
     { skip: skipApiCalls },
   )
 
-  // set the collapsible container to open if the data being parsed is within the current hierarchy
-  useEffect(() => {
+  // set the collapsible container to open if the data being parsed is within the current hierarchy.
+  // This re-runs only when the values it depends on change: the entity id, the request status, the pathname,
+  // or the ancestor ids. Ids are compared instead of objects because the ancestors array is rebuilt on every
+  // parent render and data can be refetched as a new object, which would otherwise reset the user's toggles.
+  // It is done during render rather than in an effect to avoid an extra render with the wrong open state.
+  // prevDeps starts as null so it also runs on the first render.
+  const ancestorIdList = ancestors.map((ancestor) => ancestor.id)
+  const ancestorIds = ancestorIdList.join('|')
+  const [prevDeps, setPrevDeps] = useState<{
+    dataId: string | undefined
+    isSuccess: boolean
+    pathname: string
+    ancestorIds: string
+  } | null>(null)
+
+  if (
+    prevDeps === null ||
+    prevDeps.dataId !== data?.id ||
+    prevDeps.isSuccess !== isSuccess ||
+    prevDeps.pathname !== pathname ||
+    prevDeps.ancestorIds !== ancestorIds
+  ) {
+    setPrevDeps({ dataId: data?.id, isSuccess, pathname, ancestorIds })
     // set the dropdown to open if the entity is in the current hierarchy
     if (isSuccess && data && !currentUriInHierarchy(data.id, pathname)) {
-      setOpen(
-        isInHierarchy(
-          data.id,
-          ancestors.map((ancestor) => ancestor.id),
-        ),
-      )
+      setOpen(isInHierarchy(data.id, ancestorIdList))
     }
-  }, [data, isSuccess, pathname, ancestors])
+  }
 
   if (isSuccess && data) {
     const entity = new EntityParser(data)

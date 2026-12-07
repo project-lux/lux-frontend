@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import Button from 'react-bootstrap/Button'
 import { Modal } from 'react-bootstrap'
 import styled from 'styled-components'
@@ -32,7 +32,6 @@ const LuxOverlay: React.FC = () => {
     window.innerWidth < theme.breakpoints.md,
   )
   const [show, setShow] = useState(false)
-  const attribRef = useRef(null)
   const overlayText = 'Learn more about Objects and Works'
   const objectsWorksHelpText =
     EntityResultsDescription('objectsWorksHelp') || ''
@@ -51,7 +50,6 @@ const LuxOverlay: React.FC = () => {
   return (
     <React.Fragment>
       <StyledButton
-        ref={attribRef}
         variant="link"
         onClick={onClick}
         data-testid="image-attribution-overlay-button"

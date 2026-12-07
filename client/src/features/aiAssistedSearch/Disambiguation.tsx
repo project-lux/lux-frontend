@@ -122,8 +122,10 @@ const Disambiguation: React.FC<{
               urlParams.get(SEARCH_TYPE_PARAM) || 'advanced',
               urlParams.get(AI_REFINEMENT_PARAM) === 'true',
             )
+            const colKey = queryData.natural.split(' ').join('-')
+
             return (
-              <Col as="li" xs={12} key={ind} className="mb-2">
+              <Col as="li" xs={12} key={`${colKey}-${ind}`} className="mb-2">
                 <Row>
                   <Col xs={12} style={lineHeight}>
                     <Link

@@ -25,13 +25,13 @@ const Li: React.FC<IProps> = ({
   })
   const ref = useRef<HTMLAnchorElement>(null)
 
+  // Focus this link only when the list length changes and it is the link to focus,
+  // so later re-renders do not pull focus back to it
   useEffect(() => {
-    if (focusOnLiElement && ref !== null) {
-      if (ref.current && indexToFocus) {
-        ref.current.focus()
-      }
+    if (focusOnLiElement && indexToFocus) {
+      ref.current?.focus()
     }
-  })
+  }, [focusOnLiElement, indexToFocus])
 
   return (
     <li id={ind}>

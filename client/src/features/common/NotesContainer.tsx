@@ -1,6 +1,6 @@
 import React, { useState, type JSX } from 'react'
 
-import { getColumnWidth } from '../../lib/util/ui'
+import { getColumnWidth, getListItemKey } from '../../lib/util/ui'
 import StyledHr from '../../styles/shared/Hr'
 import {
   IContentWithLanguage,
@@ -39,7 +39,7 @@ const NotesContainer: React.FC<INotes> = ({
   const formatTextNote = (noteData: Array<INoteContent>): JSX.Element[] =>
     noteData.map((note, ind) => (
       <TextNote
-        key={ind}
+        key={getListItemKey(note.content, ind)}
         content={note.content}
         id={`${id}-${ind}`}
         language={note.language}
