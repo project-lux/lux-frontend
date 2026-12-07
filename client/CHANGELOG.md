@@ -1,15 +1,6 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
-## v1.76.2 - 2026-08-19
-
-### Added
-
-- Added Responsible Unit and Collection facets to Collection results ([#1033](https://github.com/project-lux/lux-frontend/issues/1033)).
-
-### Removed
-
-- Removed Part Of facet from Collection results ([#1033](https://github.com/project-lux/lux-frontend/issues/1033)).
 
 ## v2.3.0 - 2026-12-07
 
@@ -17,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Added eslint-plugin-react-hooks to the eslint config file ([#1092](https://github.com/project-lux/lux-frontend/issues/1092)).
 - Added compression to the express server
+- Added Responsible Unit and Collection facets to Collection results ([#1033](https://github.com/project-lux/lux-frontend/issues/1033)).
 
 ### Fixed
 
@@ -27,6 +19,10 @@ All notable changes to this project will be documented in this file.
 - Fixed instances of useEffect causing duplicate renders ([#1096](https://github.com/project-lux/lux-frontend/issues/1096)).
 - Fixed instances of refs being used improperly ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
 - Fixed instances of indexes being used as array keys ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
+
+### Removed
+
+- Removed Part Of facet from Collection results ([#1033](https://github.com/project-lux/lux-frontend/issues/1033)).
 
 ## v2.2.0 - 2026-11-23
 
