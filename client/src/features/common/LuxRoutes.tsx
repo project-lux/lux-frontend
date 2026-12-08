@@ -94,6 +94,9 @@ const LuxRoutes: React.FC = () => {
   return (
     <React.Fragment>
       <title>{targetName}</title>
+      {/* Zotero metadata support */}
+      <meta name="citation_title" content={targetName} />
+      <meta name="citation_public_url" content={window.location.href} />
       <RedirectOldProd />
       <Routes>
         <Route path="/view/results/*" element={<Header hideSearch />} />
