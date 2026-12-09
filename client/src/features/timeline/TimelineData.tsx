@@ -35,6 +35,11 @@ const StyledPanel = styled.div`
   border-radius: ${theme.border.radius};
   padding: 1rem;
 
+  /* Bootstrap's default border is too light to see; WCAG 1.4.11 needs 3:1 against the background */
+  .form-control:not(.is-invalid) {
+    border-color: ${theme.color.button};
+  }
+
   @media (min-width: ${theme.breakpoints.md}px) {
     flex: 0 0 240px;
   }
@@ -70,7 +75,7 @@ const TimelineData: React.FC<{
     yearsRange,
   )
 
-  // The filters live here so that the graph and the list share them
+  // The graph and the list filters
   const [startIndex, setStartIndex] = useState<number>(initialStart)
   const [endIndex, setEndIndex] = useState<number>(initialEnd)
   const [selectedRelationships, setSelectedRelationships] =
@@ -90,6 +95,8 @@ const TimelineData: React.FC<{
     handleIndexChange(initialStart, initialEnd)
     setSelectedRelationships(relationships)
     setResetCount((count) => count + 1)
+    // the reset button is about to be hidden, so move focus to the toggle rather than losing it
+    filtersToggleRef.current?.focus()
   }
 
   const handleCloseFilters = (): void => {

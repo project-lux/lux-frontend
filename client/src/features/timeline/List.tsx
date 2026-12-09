@@ -191,10 +191,12 @@ const List: React.FC<IProps> = ({
   }
 
   return (
-    // The links are normal tab stops. The arrow keys are an optional shortcut
-    // between them, so the handler sits on the wrapper and receives their key events.
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div onKeyDown={handleListKeyDown}>
+    <div
+      tabIndex={0}
+      role="listbox"
+      aria-label="Timeline list. Use up and down arrow keys to navigate between links."
+      onKeyDown={handleListKeyDown}
+    >
       <dl data-testid="timeline-list-container">
         {sortedYears.map((year) => (
           <StyledDiv key={year} className="mb-2">
@@ -240,6 +242,7 @@ const List: React.FC<IProps> = ({
           type="button"
           className="btn btn-link show-more ps-0 text-decoration-none"
           onClick={() => handleShowMore()}
+          tabIndex={-1}
         >
           Show More
         </button>
@@ -250,6 +253,7 @@ const List: React.FC<IProps> = ({
           type="button"
           className="btn btn-link show-less ps-0 text-decoration-none"
           onClick={() => handleShowLess()}
+          tabIndex={-1}
         >
           Show Less
         </button>

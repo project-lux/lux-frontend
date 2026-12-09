@@ -1,7 +1,7 @@
 import React, { RefObject } from 'react'
-import { Button } from 'react-bootstrap'
 
 import TimelineParser from '../../lib/parse/timeline/TimelineParser'
+import SecondaryButton from '../../styles/shared/SecondaryButton'
 
 interface IProps {
   panelId: string
@@ -42,7 +42,7 @@ const TimelineFilterToolbar: React.FC<IProps> = ({
 
   return (
     <div className="d-flex flex-wrap align-items-center column-gap-3 row-gap-1 mb-3">
-      <Button
+      <SecondaryButton
         ref={toggleRef}
         variant={filtersOpen ? 'primary' : 'outline-primary'}
         size="sm"
@@ -53,7 +53,17 @@ const TimelineFilterToolbar: React.FC<IProps> = ({
       >
         <i className="bi bi-funnel me-1" aria-hidden="true" />
         Filters
-      </Button>
+      </SecondaryButton>
+      {isFiltered && (
+        <SecondaryButton
+          variant="link"
+          className="text-decoration-none"
+          onClick={onReset}
+          data-testid="timeline-filter-reset-button"
+        >
+          Reset filters
+        </SecondaryButton>
+      )}
       <p role="status" className="mb-0" data-testid="timeline-filter-status">
         Showing {getYearLabel(years[startIndex])} to{' '}
         {getYearLabel(years[endIndex])}
@@ -61,16 +71,6 @@ const TimelineFilterToolbar: React.FC<IProps> = ({
           `, ${selectedRelationshipCount} of ${relationshipCount} relationships`}
         , {resultCount} result{resultCount !== 1 && 's'}
       </p>
-      {isFiltered && (
-        <Button
-          variant="link"
-          className="text-decoration-none p-0"
-          onClick={onReset}
-          data-testid="timeline-filter-reset-button"
-        >
-          Reset filters
-        </Button>
-      )}
     </div>
   )
 }

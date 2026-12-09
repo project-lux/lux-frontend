@@ -7,6 +7,15 @@ import { halLinkMapToLegendName } from '../../../config/timeline'
 
 import TimelineParser from './TimelineParser'
 
+/**
+ * Returns the relationships (HAL links) that have items in a year, leaving out
+ * the "total" and "criteria" keys. When selectedRelationships is given, only
+ * relationships in that selection are returned.
+ * @param {ITimelinesTransformed} data; the transformed timeline data
+ * @param {string} year; the year to get the relationships for
+ * @param {Array<string>} selectedRelationships; optional, the relationships selected in the filters. If omitted, every relationship in the year is returned
+ * @returns {Array<string>}
+ */
 export const getRenderedHalLinks = (
   data: ITimelinesTransformed,
   year: string,
@@ -20,6 +29,14 @@ export const getRenderedHalLinks = (
         selectedRelationships.includes(halLink)),
   )
 
+/**
+ * Gives every link in the timeline list a position, counting through the years
+ * in order, so the list can move keyboard focus between links.
+ * @param {Array<string>} years; the years shown in the list, in order
+ * @param {ITimelinesTransformed} data; the transformed timeline data
+ * @param {Array<string>} selectedRelationships; optional, the relationships selected in the filters. If omitted, every relationship is counted
+ * @returns {{ totalLinks: number, yearRows: Record<string, IYearRowIndexes> }}
+ */
 export const calculateRowIndexes = (
   years: Array<string>,
   data: ITimelinesTransformed,
@@ -53,9 +70,9 @@ export const calculateRowIndexes = (
 }
 
 /**
- * Returns the relationships present in the timeline data, in the same order
- * as the graph legend. Relationships without a legend name come last.
- * @param {ITimelinesTransformed} data the transformed timeline data
+ * Returns every relationship that has items anywhere in the timeline, in the
+ * same order as the graph legend. Relationships without a legend name come last.
+ * @param {ITimelinesTransformed} data; the transformed timeline data
  * @returns {Array<string>}
  */
 export const getTimelineRelationships = (
@@ -74,11 +91,11 @@ export const getTimelineRelationships = (
 }
 
 /**
- * Returns the number of items in a year for the selected relationships only.
- * @param {ITimelinesTransformed} data the transformed timeline data
- * @param {string} year the year to total
- * @param {Array<string>} selectedRelationships the relationships to include
- * @returns {number}
+ * Returns the number of items in a year, counting only the selected relationships.
+ * @param {ITimelinesTransformed} data; the transformed timeline data
+ * @param {string} year; the year to total
+ * @param {Array<string>} selectedRelationships; the relationships selected in the filters
+ * @returns {number} the item count for the year, or 0 if the year has no data
  */
 export const getFilteredYearTotal = (
   data: ITimelinesTransformed,
@@ -105,10 +122,11 @@ export const getFilteredYearTotal = (
 }
 
 /**
- * Adds or removes a relationship from the selection, keeping the legend order.
- * @param {Array<string>} relationships all relationships, in legend order
- * @param {Array<string>} selectedRelationships the current selection
- * @param {string} halLink the relationship to toggle
+ * Adds a relationship to the selection, or removes it if it is already selected.
+ * Does not change the arrays passed in.
+ * @param {Array<string>} relationships; every relationship in the timeline, in legend order
+ * @param {Array<string>} selectedRelationships; the relationships currently selected
+ * @param {string} halLink; the relationship to add or remove
  * @returns {Array<string>}
  */
 export const toggleRelationship = (
@@ -125,12 +143,13 @@ export const toggleRelationship = (
       )
 
 /**
- * Validates a year typed into a timeline filter input and converts it to an
- * index in the years array.
- * @param {string} value the text the user entered
- * @param {Array<string>} years every year in the timeline, in order
- * @param {'start' | 'end'} field which end of the range is being edited
- * @param {number} otherIndex the index of the other end of the range
+ * Checks a year typed into a timeline filter field and finds its position in
+ * the years array. The year must be a whole number, be in the timeline, and
+ * not cross the other end of the range.
+ * @param {string} value; the text the user entered
+ * @param {Array<string>} years; every year in the timeline, in order
+ * @param {'start' | 'end'} field; which end of the range is being edited
+ * @param {number} otherIndex; the index in years of the other end of the range
  * @returns {{ index: number, error: null } | { index: null, error: string }}
  */
 export const validateYearInput = (

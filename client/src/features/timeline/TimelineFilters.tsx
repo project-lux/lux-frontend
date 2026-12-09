@@ -1,5 +1,6 @@
 import React from 'react'
 import { CloseButton, Form } from 'react-bootstrap'
+import styled from 'styled-components'
 
 import theme from '../../styles/theme'
 import TimelineParser from '../../lib/parse/timeline/TimelineParser'
@@ -7,6 +8,19 @@ import { halLinkMapToLegendName } from '../../config/timeline'
 import { toggleRelationship } from '../../lib/parse/timeline/timelineGraphHelper'
 
 import TimelineYearInput from './TimelineYearInput'
+
+const StyledCheckbox = styled(Form.Check)<{ $relationshipColor?: string }>`
+  .form-check-input {
+    /* Required for alignment */
+    margin-top: 0.5rem;
+    border-color: ${(props) => props.$relationshipColor ?? theme.color.button};
+  }
+
+  .form-check-input:checked {
+    background-color: ${(props) =>
+      props.$relationshipColor ?? theme.color.button};
+  }
+`
 
 interface IProps {
   id: string
@@ -69,7 +83,6 @@ const TimelineFilters: React.FC<IProps> = ({
             index={startIndex}
             otherIndex={endIndex}
             hintId={hintId}
-            allowNegative={showEras}
             onCommit={(index) => onRangeChange(index, endIndex)}
           />
         </div>
@@ -81,7 +94,6 @@ const TimelineFilters: React.FC<IProps> = ({
           index={endIndex}
           otherIndex={startIndex}
           hintId={hintId}
-          allowNegative={showEras}
           onCommit={(index) => onRangeChange(startIndex, index)}
         />
       </fieldset>
@@ -94,7 +106,7 @@ const TimelineFilters: React.FC<IProps> = ({
               theme.color.graphs[label as keyof typeof theme.color.graphs]
                 ?.focused
             return (
-              <Form.Check
+              <StyledCheckbox
                 key={halLink}
                 type="checkbox"
                 id={`timeline-filter-${halLink}`}
@@ -108,18 +120,9 @@ const TimelineFilters: React.FC<IProps> = ({
                     ),
                   )
                 }
+                $relationshipColor={color}
                 data-testid={`timeline-filter-${halLink}`}
-                label={
-                  <React.Fragment>
-                    {/* the swatch matches the graph; the text label carries the meaning */}
-                    <i
-                      className="bi bi-square-fill me-1"
-                      style={{ color }}
-                      aria-hidden="true"
-                    />
-                    {label}
-                  </React.Fragment>
-                }
+                label={label}
               />
             )
           })}

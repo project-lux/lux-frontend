@@ -1,4 +1,4 @@
-import React, { KeyboardEvent, useState } from 'react'
+import React, { ChangeEvent, KeyboardEvent, useState } from 'react'
 import { Form } from 'react-bootstrap'
 
 import { validateYearInput } from '../../lib/parse/timeline/timelineGraphHelper'
@@ -11,7 +11,6 @@ interface IProps {
   index: number
   otherIndex: number
   hintId: string
-  allowNegative: boolean
   onCommit: (index: number) => void
 }
 
@@ -28,11 +27,12 @@ const TimelineYearInput: React.FC<IProps> = ({
   index,
   otherIndex,
   hintId,
-  allowNegative,
   onCommit,
 }) => {
   const [draft, setDraft] = useState<string>(years[index])
   const [error, setError] = useState<string | null>(null)
+  // number inputs report an empty value for text that is not a number, such as "abc"
+  const [badInput, setBadInput] = useState<boolean>(false)
 
   // Show the new year when the range changes elsewhere, such as from the Brush
   const [prevYear, setPrevYear] = useState<string>(years[index])
@@ -40,10 +40,17 @@ const TimelineYearInput: React.FC<IProps> = ({
     setPrevYear(years[index])
     setDraft(years[index])
     setError(null)
+    setBadInput(false)
   }
 
   const commit = (): void => {
-    const result = validateYearInput(draft, years, field, otherIndex)
+    // pass the non-numeric text on so it gets the "whole number" message rather than "Enter a year"
+    const result = validateYearInput(
+      badInput ? 'NaN' : draft,
+      years,
+      field,
+      otherIndex,
+    )
     if (result.error !== null) {
       setError(result.error)
       return
@@ -62,18 +69,24 @@ const TimelineYearInput: React.FC<IProps> = ({
     }
   }
 
+  const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
+    setDraft(event.target.value)
+    setBadInput(event.target.validity.badInput)
+  }
+
   const errorId = `${id}-error`
 
   return (
     <Form.Group controlId={id}>
       <Form.Label className="mb-1">{label}</Form.Label>
       <Form.Control
-        type="text"
-        // a numeric keypad on mobile has no minus key, so allow text when B.C.E. years exist
-        inputMode={allowNegative ? 'text' : 'numeric'}
+        type="number"
+        step={1}
+        min={years[0]}
+        max={years[years.length - 1]}
         autoComplete="off"
         value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={handleChange}
         onBlur={commit}
         onKeyDown={handleKeyDown}
         isInvalid={error !== null}
