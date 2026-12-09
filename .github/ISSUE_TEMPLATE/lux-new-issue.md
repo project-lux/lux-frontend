@@ -25,8 +25,10 @@ All of these check boxes must be reviewed and checked before promotion
 - [ ] Requirements
 - [ ] UAT Examples
 - [ ] Wireframe/Mockup
-- [ ] Relationships (blocks/blocking/related)
-- [ ] Are new regression tests required for QA
+- [ ] Add Relationships as needed (blocks/blocking/related)
+- [ ]  Review for New Regression tests/QA
+    - [ ] Decision: Yes and QA has been informed
+    - [ ] Decision: No
 - [ ] Review comments & update description
 - [ ] Set Effort
  
