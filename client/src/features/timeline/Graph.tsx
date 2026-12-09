@@ -11,6 +11,7 @@ import {
   ResponsiveContainer,
   Brush,
 } from 'recharts'
+import type { LegendPayload } from 'recharts'
 import { isNull } from 'lodash'
 
 import theme from '../../styles/theme'
@@ -36,6 +37,14 @@ interface IProps {
   endIndex: number
   selectedRelationships: Array<string>
   handleRelationshipsChange: (relationships: Array<string>) => void
+}
+
+const legendOrder = Array.from(halLinkMapToLegendName.keys())
+
+// Legend dataKeys look like "<halLink>.totalItems"; unknown relationships go last
+const getLegendOrder = (item: LegendPayload): number => {
+  const index = legendOrder.indexOf(String(item.dataKey).split('.')[0])
+  return index === -1 ? legendOrder.length : index
 }
 
 export interface IZoomState {
@@ -123,7 +132,7 @@ const Graph: React.FC<IProps> = ({
         ...barData,
       }
     })
-  }, [yearsArray, timelineData])
+  }, [yearsArray, timelineData, showEras])
 
   useResizeableWindow(setIsMobile)
 
@@ -176,8 +185,10 @@ const Graph: React.FC<IProps> = ({
           />
           <Legend
             layout={isMobile ? 'vertical' : 'horizontal'}
-            // keep the bar order so the legend matches the filter checkboxes
-            itemSorter={null}
+            // Use the halLinkMapToLegendName order, like the filter checkboxes. Without a sorter the
+            // legend follows the order bars mounted in, so a bar added after the first render
+            // (e.g. new data while the graph stays mounted) would be placed last.
+            itemSorter={getLegendOrder}
             content={
               <CustomLegend
                 payload={undefined}
@@ -215,7 +226,6 @@ const Graph: React.FC<IProps> = ({
                   }
                   name={label || halLinkKey}
                   yAxisId="total"
-                  // hidden series keep their legend entry so they can be shown again
                   hide={!selectedRelationships.includes(halLinkKey)}
                   shape={(p: any) => getShape(p)}
                 />

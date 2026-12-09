@@ -20,8 +20,9 @@ const CustomLegend: React.FC<IProps> = ({
 }) => {
   if (payload && payload.length > 0) {
     return (
+      // wrap onto more lines rather than overflowing the chart, which is narrower when the filter panel is open
       <div
-        className={`mt-3 ${isMobile ? '' : 'd-flex justify-content-center'}`}
+        className={`mt-3 ${isMobile ? '' : 'd-flex flex-wrap justify-content-center row-gap-1'}`}
       >
         {payload.map(
           (entry: { value: string; color: string; dataKey: string }) => {
@@ -46,7 +47,8 @@ const CustomLegend: React.FC<IProps> = ({
                 onKeyDown={() => handleOnHover(legendValue)}
                 style={{
                   color: 'black',
-                  opacity: isActive ? 1 : 0.45,
+                  // 0.55 keeps the faded text at 4.7:1 contrast, above the 4.5:1 WCAG AA minimum
+                  opacity: isActive ? 1 : 0.55,
                 }}
               >
                 {/* hidden series use an outline and strikethrough as well as fading, so the state is not shown by color alone */}

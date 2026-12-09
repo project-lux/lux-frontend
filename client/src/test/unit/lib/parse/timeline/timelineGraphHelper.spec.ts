@@ -255,6 +255,9 @@ describe('timelineGraphHelper', () => {
 
     it('accepts B.C.E. years and "-0"', () => {
       expect(validateYearInput('-2', eraYears, 'start', 3).index).toBe(0)
+    })
+
+    it('accepts -0', () => {
       expect(validateYearInput('-0', eraYears, 'start', 3).index).toBe(2)
     })
 
