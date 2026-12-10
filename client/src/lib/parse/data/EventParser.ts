@@ -216,7 +216,7 @@ export default class EventParser extends EntityParser {
 
     if (classifiedAs.length > 0) {
       // Default to the first classified_as term as the role
-      role = getClassifiedAs(classifiedAs)[0]
+      role = getClassifiedAs(classifiedAs)[0] || 'Unknown Role'
       // Only set the role if there is causedBy data
       if (causedBy.length > 0) {
         if (
