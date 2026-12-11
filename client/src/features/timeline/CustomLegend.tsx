@@ -4,31 +4,33 @@ import React from 'react'
 interface IProps {
   payload: any
   activeLegend: string | null
-  selectedLegend: string | null
+  selectedRelationships: Array<string>
   isMobile: boolean
-  handleOnClick: (value: string | null) => void
+  handleOnClick: (value: string) => void
   handleOnHover: (value: string | null) => void
 }
 
 const CustomLegend: React.FC<IProps> = ({
   payload,
   activeLegend,
-  selectedLegend,
+  selectedRelationships,
   isMobile,
   handleOnClick,
   handleOnHover,
 }) => {
   if (payload && payload.length > 0) {
     return (
+      // wrap onto more lines rather than overflowing the chart, which is narrower when the filter panel is open
       <div
-        className={`mt-3 ${isMobile ? '' : 'd-flex justify-content-center'}`}
+        className={`mt-3 ${isMobile ? '' : 'd-flex flex-wrap justify-content-center row-gap-1'}`}
       >
         {payload.map(
           (entry: { value: string; color: string; dataKey: string }) => {
             const legendValue = entry.dataKey.split('.')[0]
+            const isSelected = selectedRelationships.includes(legendValue)
             const isActive =
-              activeLegend === null || activeLegend === legendValue
-            const isSelected = selectedLegend === legendValue
+              isSelected &&
+              (activeLegend === null || activeLegend === legendValue)
 
             return (
               <button
@@ -45,15 +47,23 @@ const CustomLegend: React.FC<IProps> = ({
                 onKeyDown={() => handleOnHover(legendValue)}
                 style={{
                   color: 'black',
-                  fontWeight: isSelected ? '600' : '300',
-                  opacity: isActive ? 1 : 0.45,
+                  // 0.55 keeps the faded text at 4.7:1 contrast, above the 4.5:1 WCAG AA minimum
+                  opacity: isActive ? 1 : 0.55,
                 }}
               >
+                {/* hidden series use an outline and strikethrough as well as fading, so the state is not shown by color alone */}
                 <i
-                  className="bi bi-square-fill mx-2"
+                  className={`bi ${isSelected ? 'bi-square-fill' : 'bi-square'} mx-2`}
                   style={{ color: entry.color }}
+                  aria-hidden="true"
                 />
-                <span style={{ color: 'black', fontWeight: '300' }}>
+                <span
+                  style={{
+                    color: 'black',
+                    fontWeight: '300',
+                    textDecoration: isSelected ? 'none' : 'line-through',
+                  }}
+                >
                   {entry.value}
                 </span>
               </button>
