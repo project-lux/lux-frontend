@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useLocation } from 'react-router'
 
@@ -7,8 +7,7 @@ import { getSubjectHeadingObject } from '../../lib/parse/data/helper'
 import config from '../../config/config'
 import { useGetSearchRelationshipQuery } from '../../redux/api/ml_api'
 import SearchResultsLink from '../relatedLists/SearchResultsLink'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { scopeToTabTranslation } from '../../config/searchTypes'
 
 interface ILinkData {
@@ -36,10 +35,7 @@ const SubjectHeadingsList: React.FC<ILinkData> = ({ subjectHeadings }) => {
   })
   const searchResultsTab = scopeToTabTranslation[halLinkScope]
 
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const subjectHeadingsSearchCriteriaObjects = Array.isArray(subjectHeadings)
     ? subjectHeadings.map((link) => getSubjectHeadingObject(link))

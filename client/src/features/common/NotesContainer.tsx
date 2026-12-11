@@ -1,4 +1,4 @@
-import React, { useState, type JSX } from 'react'
+import React, { type JSX } from 'react'
 
 import { getColumnWidth, getListItemKey } from '../../lib/util/ui'
 import StyledHr from '../../styles/shared/Hr'
@@ -6,8 +6,7 @@ import {
   IContentWithLanguage,
   INoteContent,
 } from '../../types/IContentWithLanguage'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 
 import ExpandableList from './ExpandableList'
 import TextLabel from './TextLabel'
@@ -31,9 +30,7 @@ const NotesContainer: React.FC<INotes> = ({
   showPopover = false,
   hrClassName = '',
 }) => {
-  const [showHr, setShowHr] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const showHr = useIsMobile()
   const [textValueWidth, textLabelWidth] = getColumnWidth(expandColumns)
 
   const formatTextNote = (noteData: Array<INoteContent>): JSX.Element[] =>
@@ -48,8 +45,6 @@ const NotesContainer: React.FC<INotes> = ({
     ))
 
   const length = 20
-
-  useResizeableWindow(setShowHr)
 
   return (
     <React.Fragment>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 
 import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import StyledHr from '../../styles/shared/Hr'
 import { getListItemKey } from '../../lib/util/ui'
 
@@ -32,10 +32,7 @@ const ExpandableList: React.FC<IList> = ({
   hrClassName = 'expandableListMobileHr',
 }) => {
   const [displayLength, setDisplayLength] = useState(length)
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const numChildren = children.props.values.length
 

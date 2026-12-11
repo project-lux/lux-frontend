@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Col } from 'react-bootstrap'
 
 import IEntity from '../../types/data/IEntity'
@@ -7,15 +7,11 @@ import { carriedBy } from '../../config/worksSearchTags'
 import StyledEntityPageSection from '../../styles/shared/EntityPageSection'
 import ObjectsContainer from '../common/ObjectsContainer'
 import LuxOverlay from '../common/LuxOverlay'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
-import theme from '../../styles/theme'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import StyledHr from '../../styles/shared/Hr'
 
 const CarriedBy: React.FC<{ entity: IEntity }> = ({ entity }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const work = new WorkParser(entity)
   const workCarriedByQuery = work.getHalLink(carriedBy.halLinkName)

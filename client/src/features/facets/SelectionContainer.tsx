@@ -21,12 +21,15 @@ const StyledClearAllContainer = styled(Col)`
   display: flex;
   justify-content: start;
 
-  @media (min-width: ${theme.breakpoints.lg}px) {
+  @media (min-width: ${theme.breakpoints.sm}px) {
     justify-content: end;
   }
 
-  @media (min-width: ${theme.breakpoints.sm}px) and (max-width: ${theme
-      .breakpoints.md}px) {
+  @media (min-width: ${theme.breakpoints.md}px) {
+    justify-content: start;
+  }
+
+  @media (min-width: ${theme.breakpoints.lg}px) {
     justify-content: end;
   }
 `
@@ -42,12 +45,15 @@ const StyledClearAllButton = styled.button`
   padding: 0px 0px;
   text-decoration: none;
 
-  @media (min-width: ${theme.breakpoints.lg}px) {
+  @media (min-width: ${theme.breakpoints.sm}px) {
     text-align: right;
   }
 
-  @media (min-width: ${theme.breakpoints.sm}px) and (max-width: ${theme
-      .breakpoints.md}px) {
+  @media (min-width: ${theme.breakpoints.md}px) {
+    text-align: left;
+  }
+
+  @media (min-width: ${theme.breakpoints.lg}px) {
     text-align: right;
   }
 `

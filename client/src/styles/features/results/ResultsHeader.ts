@@ -8,9 +8,10 @@ const ResultsHeader = styled.h2`
   letter-spacing: 0;
   text-align: left;
   font-weight: 200;
+  display: none;
 
-  @media (max-width: ${theme.breakpoints.md}px) {
-    display: none;
+  @media (min-width: ${theme.breakpoints.md}px) {
+    display: block;
   }
 `
 export default ResultsHeader

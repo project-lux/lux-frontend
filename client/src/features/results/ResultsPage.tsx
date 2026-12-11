@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLocation, useParams } from 'react-router'
 import { Alert, Col } from 'react-bootstrap'
 import styled from 'styled-components'
@@ -10,7 +10,7 @@ import { ResultsTab } from '../../types/ResultsTab'
 import StyledEntityPageSection from '../../styles/shared/EntityPageSection'
 import { advancedSearchTitles } from '../../config/searchTypes'
 import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { SEARCH_TYPE_PARAM } from '../../config/aiAssistedSearch/variables'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 import { useAppSelector } from '../../app/hooks'
@@ -32,9 +32,7 @@ const title = 'Results Page'
 const ResultsPage: React.FC = () => {
   const { tab } = useParams<keyof ResultsTab>() as ResultsTab
   const paramPrefix = getParamPrefix(tab)
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
 
   const { search, state } = useLocation() as {
     pathname: string
@@ -104,7 +102,6 @@ const ResultsPage: React.FC = () => {
   )
 
   // Get width of window
-  useResizeableWindow(setIsMobile)
 
   return (
     <div data-testid="results-page">

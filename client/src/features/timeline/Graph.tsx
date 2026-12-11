@@ -20,7 +20,7 @@ import {
   ITimelineHalLinks,
 } from '../../types/ITimelines'
 import TimelineParser from '../../lib/parse/timeline/TimelineParser'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { halLinkMapToLegendName } from '../../config/timeline'
 
 import CustomTooltip from './CustomTooltip'
@@ -67,9 +67,7 @@ const Graph: React.FC<IProps> = ({
   startIndex,
   endIndex,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
   const [hoveredLegend, setHoveredLegend] = useState<string | null>(null)
   const [selectedLegend, setSelectedLegend] = useState<string | null>(null)
   // Get the relationships that are used in the timeline data to determine which relationships to show in the legend
@@ -105,8 +103,6 @@ const Graph: React.FC<IProps> = ({
       }
     })
   }, [yearsArray, timelineData])
-
-  useResizeableWindow(setIsMobile)
 
   const getShape = (props: any): ReactElement<any, any> => {
     const { fill, x, y, width, height } = props

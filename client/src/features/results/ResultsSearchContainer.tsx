@@ -1,14 +1,13 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useParams } from 'react-router'
 import { ErrorBoundary } from 'react-error-boundary'
 
-import theme from '../../styles/theme'
 import AdvancedSearchFormContainer from '../advancedSearch/FormContainer'
 import { ErrorFallback } from '../error/ErrorFallback'
 import SearchContainer from '../search/SearchContainer'
 import { ResultsTab } from '../../types/ResultsTab'
 import Header from '../advancedSearch/Header'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import RefinementContainer from '../aiAssistedSearch/RefinementContainer'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 import { useAppSelector } from '../../app/hooks'
@@ -32,10 +31,7 @@ const ResultsSearchContainer: React.FC<IProps> = ({
   isSwitchToSimpleSearch,
 }) => {
   const { tab } = useParams<keyof ResultsTab>() as ResultsTab
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,

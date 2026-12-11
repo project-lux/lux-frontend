@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useState } from 'react'
 import { Modal } from 'react-bootstrap'
 import { useLocation, useNavigate, useParams } from 'react-router'
 
@@ -16,7 +16,7 @@ import {
 } from '../../lib/parse/search/estimatesParser'
 import { resetHelpTextState } from '../../redux/slices/helpTextSlice'
 import { resetState } from '../../redux/slices/advancedSearchSlice'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { useGetEstimatesQuery } from '../../redux/api/ml_api'
 import {
   getFacetParamsForAdvancedSearchEstimatesRequest,
@@ -127,16 +127,12 @@ const MobileNavigation: React.FC<IProps> = ({
     )
   }
 
-  const handleModalStateOnWindowResize = useCallback(
-    (isMobile: boolean): void => {
-      if (!isMobile) {
-        setShow(false)
-      }
-    },
-    [],
-  )
-
-  useResizeableWindow(handleModalStateOnWindowResize)
+  // Close the modal when the viewport grows past the mobile breakpoint.
+  // This is done during render rather than in an effect to avoid an extra render.
+  const isMobile = useIsMobile()
+  if (show && !isMobile) {
+    setShow(false)
+  }
 
   const currentTabIcon = getIcon(searchScope[tab])
   return (

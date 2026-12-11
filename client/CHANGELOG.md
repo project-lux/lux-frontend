@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file.
 - Fixed instances of useEffect causing duplicate renders ([#1096](https://github.com/project-lux/lux-frontend/issues/1096)).
 - Fixed instances of refs being used improperly ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
 - Fixed instances of indexes being used as array keys ([#1097](https://github.com/project-lux/lux-frontend/issues/1097)).
+- Fixed inconsistent viewport width tracking ([#1099](https://github.com/project-lux/lux-frontend/issues/1099)).
 
 ### Removed
 

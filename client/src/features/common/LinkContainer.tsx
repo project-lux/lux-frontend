@@ -1,12 +1,11 @@
-import React, { useState, type JSX } from 'react'
+import React, { type JSX } from 'react'
 import { useLocation } from 'react-router'
 import { Col } from 'react-bootstrap'
 
 import { getColumnWidth } from '../../lib/util/ui'
 import StyledDataRow from '../../styles/shared/DataRow'
 import StyledHr from '../../styles/shared/Hr'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import { isObjectOrWork } from '../../lib/util/uri'
 
 import RecordLink from './RecordLink'
@@ -40,9 +39,7 @@ const LinkContainer: React.FC<ILinkData> = ({
   id = 'link-container',
   hrClassName = '',
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
+  const isMobile = useIsMobile()
   const { pathname } = useLocation()
   const [textValueWidth, textLabelWidth] = getColumnWidth(
     expandColumns || false,
@@ -57,8 +54,6 @@ const LinkContainer: React.FC<ILinkData> = ({
   if (length !== undefined) {
     expandableListLength = length
   }
-
-  useResizeableWindow(setIsMobile)
 
   const formatRecordLinks = (links: Array<string>): JSX.Element[] =>
     links.map((link, ind) => <RecordLink key={`${link}_${ind}`} url={link} />)

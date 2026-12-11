@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLocation } from 'react-router'
 import { Col, Row } from 'react-bootstrap'
 
@@ -6,8 +6,7 @@ import StyledHr from '../../styles/shared/Hr'
 import ExpandableList from '../common/ExpandableList'
 import TextValue from '../common/TextValue'
 import { isObjectOrWork } from '../../lib/util/uri'
-import theme from '../../styles/theme'
-import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
+import { useIsMobile } from '../../lib/hooks/useMediaQuery'
 import {
   scopeToTabTranslation,
   searchTypesToResultsTabs,
@@ -28,10 +27,7 @@ const AboutSubsection: React.FC<ILinkData> = ({
   type,
   expandColumns = false,
 }) => {
-  const [isMobile, setIsMobile] = useState<boolean>(
-    window.innerWidth < theme.breakpoints.md,
-  )
-  useResizeableWindow(setIsMobile)
+  const isMobile = useIsMobile()
 
   const { pathname } = useLocation()
   let halLinkScope = 'work'

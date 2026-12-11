@@ -115,7 +115,7 @@ const StyledNavLink = styled(NavLink)`
     }
   }
 
-  @media (min-width: 1469px) {
+  @media (min-width: ${theme.breakpoints.xxl}px) {
     font-size: 1.25em;
   }
 `
