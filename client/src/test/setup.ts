@@ -1,6 +1,9 @@
 import { expect, afterEach, beforeEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import * as matchers from '@testing-library/jest-dom/matchers'
+import { cloneDeep } from 'lodash'
+
+import config from '../config/config'
 
 import miscMocks from './integration/utils/miscMocks'
 import {
@@ -8,6 +11,7 @@ import {
   resetMockEstimatesQuery,
 } from './utils/mockUseGetEstimatesQuery'
 import { mockUseLocation, resetMockLocation } from './utils/mockUseLocation'
+import { advancedSearchConfig } from './data/advancedSearchConfig'
 
 // Mock useLocation from react-router. It does not need to return anything specific.
 vi.mock('react-router', async () => {
@@ -37,6 +41,7 @@ vi.stubGlobal('ResizeObserver', ResizeObserverMock)
 expect.extend(matchers)
 
 beforeEach(() => {
+  config.setAdvancedSearch(cloneDeep(advancedSearchConfig))
   resetMockEstimatesQuery()
   resetMockLocation()
   miscMocks()

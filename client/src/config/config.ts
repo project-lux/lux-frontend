@@ -1,11 +1,7 @@
-import { IAdvancedSearchConfigResponse } from '../types/IAdvancedSearchConfigResponse'
+import { IAdvancedSearchConfig } from '../types/config/IAdvancedSearchConfig'
 
 import * as localEnv from './localEnv'
 import { IServerConfig } from './IServerConfig'
-import {
-  advancedSearch,
-  IAdvancedSearchConfig,
-} from './advancedSearch/advancedSearch'
 import { IAat, defaultAats } from './aat'
 
 class Config {
@@ -16,8 +12,17 @@ class Config {
   aat: IAat = {}
 
   advancedSearch: IAdvancedSearchConfig = {
-    terms: undefined,
-    options: undefined,
+    terms: {},
+    options: {
+      keyword: {
+        allowed: [],
+        default: [],
+      },
+      exact: {
+        allowed: [],
+        default: [],
+      },
+    },
     stopWords: [],
   }
 
@@ -78,16 +83,8 @@ class Config {
     this.aat = { ...this.aat, ...data }
   }
 
-  setDefaultAdvancedSearchConfig(): void {
-    this.advancedSearch = advancedSearch()
-  }
-
-  setAdvancedSearch(data: IAdvancedSearchConfigResponse): void {
-    this.setDefaultAdvancedSearchConfig()
-    this.advancedSearch = {
-      ...this.advancedSearch,
-      ...data,
-    }
+  setAdvancedSearch(data: IAdvancedSearchConfig): void {
+    this.advancedSearch = data
   }
 }
 
@@ -95,5 +92,7 @@ const config = new Config()
 
 export const getDataApiBaseUrl = (): string => config.env.dataApiBaseUrl
 export const getCmsApiBaseUrl = (): string => config.env.cmsApiBaseUrl
+export const getAdvancedSearchConfig = (): IAdvancedSearchConfig =>
+  config.advancedSearch
 
 export default config

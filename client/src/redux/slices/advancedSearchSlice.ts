@@ -13,12 +13,12 @@ import {
   removeObjectFromState,
   addOptions,
 } from '../../lib/advancedSearch/stateManager'
-import { QueryOption } from '../../config/advancedSearch/options'
 import {
   getProperty,
   isGroup,
 } from '../../lib/advancedSearch/advancedSearchParser'
 import { getStateId } from '../../lib/advancedSearch/stateId'
+import { QueryOption } from '../../types/config/IAdvancedSearchConfig'
 
 export interface IAdvancedSearchState {
   [key: string]:

@@ -1,9 +1,6 @@
 import { vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 
-import { advancedSearch } from '../../../../config/advancedSearch/advancedSearch'
-import { QueryOption } from '../../../../config/advancedSearch/options'
-import config from '../../../../config/config'
 import {
   addChildHelper,
   addFieldSelectionHelper,
@@ -17,6 +14,7 @@ import {
   removeObjectFromState,
 } from '../../../../lib/advancedSearch/stateManager'
 import { IAdvancedSearchState } from '../../../../redux/slices/advancedSearchSlice'
+import { QueryOption } from '../../../../types/config/IAdvancedSearchConfig'
 
 vi.mock('../../../../lib/advancedSearch/stateId', () => ({
   __esModule: true,
@@ -24,8 +22,6 @@ vi.mock('../../../../lib/advancedSearch/stateId', () => ({
 }))
 
 describe('stateManager functions', () => {
-  config.advancedSearch = advancedSearch()
-
   describe('removeObjectFromState', () => {
     it('returns state with array containing one object if only one object in a group', () => {
       const mockChildOne: IAdvancedSearchState = {

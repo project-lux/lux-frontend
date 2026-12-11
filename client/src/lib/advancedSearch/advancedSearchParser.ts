@@ -372,22 +372,6 @@ export const filterAdvancedSearch = (scope: string | null, state: any): any => {
         scope,
         currentState[propertyToCheck],
       )
-      // }
-      // since the property is none of the following: null, array, numeric string, it must be a valid search term. Recurse with the new target scope for this search term
-      // else if (!Object.keys(text).includes(propertyToCheck)) {
-      //   let parentScope = scope
-      //   Object.keys(config.advancedSearch).map((entity) => {
-      //     if (
-      //       Object.keys(config.advancedSearch[entity]).includes(propertyToCheck)
-      //     ) {
-      //       parentScope = entity
-      //     }
-      //     return null
-      //   })
-      //   currentState[propertyToCheck] = filterAdvancedSearch(
-      //     getFieldToEntityRelationship(parentScope, propertyToCheck) || '',
-      //     currentState[propertyToCheck],
-      //   )
     } else {
       currentState[propertyToCheck] = filterAdvancedSearch(
         getFieldToEntityRelationship(scope, propertyToCheck) || '',

@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## v2.4.0 - Unreleased
 
+### Removed
+
+- Removed the advanced search config ([#1124](https://github.com/project-lux/lux-frontend/issues/1124)).
+
 ## v2.3.0 - 2026-12-07
 
 ### Added

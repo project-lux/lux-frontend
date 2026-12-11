@@ -1,10 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { JSX } from 'react'
 
-import {
-  QueryOption,
-  getAllowedSearchOptions,
-} from '../../config/advancedSearch/options'
+import { getAllowedSearchOptions } from '../../config/advancedSearch/options'
 import { useAppDispatch, useAppSelector } from '../../app/hooks'
 import {
   addBoost,
@@ -15,6 +12,7 @@ import {
   IAdvancedSearchState,
 } from '../../redux/slices/advancedSearchSlice'
 import { conditionals } from '../../config/advancedSearch/conditionals'
+import { QueryOption } from '../../types/config/IAdvancedSearchConfig'
 
 import DropdownCheckbox from './DropdownCheckbox'
 

@@ -2,9 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
 import { vi } from 'vitest'
 
-import { advancedSearch } from '../../config/advancedSearch/advancedSearch'
 import { AI_ASSISTED_SEARCH_STORAGE_KEY } from '../../config/aiAssistedSearch/variables'
-import config from '../../config/config'
 import { store } from '../../app/store'
 import { changeIsAiSearch } from '../../redux/slices/currentSearchSlice'
 import { translate } from '../../lib/util/translate'
@@ -54,7 +52,6 @@ vi.mock('../../lib/util/translate', async (importOriginal) => {
 })
 
 describe('Results page shared components', () => {
-  config.advancedSearch = advancedSearch()
   const page = '/view/results/objects'
 
   beforeEach(async () => {

@@ -3,7 +3,6 @@ import React from 'react'
 import * as ReactRouterDom from 'react-router'
 import { vi } from 'vitest'
 
-import { advancedSearch } from '../../config/advancedSearch/advancedSearch'
 import { nonSearchTermHelpText } from '../../config/advancedSearch/helpText'
 import config from '../../config/config'
 import { dimensions } from '../../config/advancedSearch/inputTypes'
@@ -17,8 +16,6 @@ vi.mock('../../lib/advancedSearch/stateId', () => ({
 }))
 
 describe('Advanced Search', () => {
-  config.advancedSearch = advancedSearch()
-
   const page = '/view/results/objects?q='
 
   beforeEach(async () => {

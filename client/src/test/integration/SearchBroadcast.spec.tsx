@@ -6,7 +6,6 @@ import { vi } from 'vitest'
 
 import App from '../../App'
 import { store as appStore } from '../../app/store'
-import { advancedSearch } from '../../config/advancedSearch/advancedSearch'
 import config from '../../config/config'
 import { mlApi } from '../../redux/api/ml_api'
 import {
@@ -58,7 +57,6 @@ function fakeWindow(): IFakeWindow {
 }
 
 describe('Search broadcasting', () => {
-  config.advancedSearch = advancedSearch()
   const page = '/view/results/objects'
   const search =
     'q=%7B"AND"%3A%5B%7B"text"%3A"andy"%2C"_lang"%3A"en"%7D%2C%7B"text"%3A"warhol"%2C"_lang"%3A"en"%7D%5D%7D&sq=andy+warhol&pageLength=20'

@@ -1,5 +1,3 @@
-import config from '../../../../config/config'
-import { advancedSearch } from '../../../../config/advancedSearch/advancedSearch'
 import {
   containsInput,
   filterAdvancedSearch,
@@ -152,8 +150,6 @@ describe('advancedSearchParser functions', () => {
   })
 
   describe('filterAdvancedSearch', () => {
-    config.advancedSearch = advancedSearch()
-
     it('removes invalid objects', () => {
       const mockState = {
         _stateId: 1,

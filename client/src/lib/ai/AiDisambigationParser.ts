@@ -1,7 +1,5 @@
 import { isUndefined } from 'lodash'
 
-import { advancedSearch } from '../../config/advancedSearch/advancedSearch'
-// import config from '../../config/config'
 import { IAdvancedSearchState } from '../../redux/slices/advancedSearchSlice'
 import IAiDisambiguation from '../../types/ai/IAiDisambiguation'
 import { getFieldToEntityRelationship } from '../advancedSearch/stateManager'
@@ -12,6 +10,7 @@ import {
   SEARCH_TYPE_PARAM,
 } from '../../config/aiAssistedSearch/variables'
 import { getPageLength } from '../util/params'
+import config from '../../config/config'
 
 export default class AiDisambigationParser {
   aiDisambiguation: Array<IAiDisambiguation>
@@ -136,7 +135,8 @@ export default class AiDisambigationParser {
     searchTerm: string,
     comparator?: string,
   ): string | null => {
-    const searchTermConfig = advancedSearch().terms[parentScope][searchTerm]
+    const searchTermConfig =
+      config.advancedSearch.terms[parentScope][searchTerm]
     if (!isUndefined(searchTermConfig)) {
       if (searchTermConfig.relation === 'date' && !isUndefined(comparator)) {
         return `${searchTermConfig.aiInterpretationLabel} ${comparators[comparator as string] || ''}`

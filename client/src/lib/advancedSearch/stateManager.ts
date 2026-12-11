@@ -5,11 +5,11 @@ import { conditionals } from '../../config/advancedSearch/conditionals'
 import {
   addRemoveConfig,
   getDefaultSearchOptions,
-  QueryOption,
 } from '../../config/advancedSearch/options'
 import config from '../../config/config'
 import { scopeToAriaLabel } from '../../config/searchTypes'
 import { IAdvancedSearchState } from '../../redux/slices/advancedSearchSlice'
+import { QueryOption } from '../../types/config/IAdvancedSearchConfig'
 
 import {
   getProperty,

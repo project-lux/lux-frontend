@@ -9,13 +9,13 @@ import { getDataApiBaseUrl } from '../../config/config'
 import { buildSearchRequestUrl } from '../../lib/parse/search/buildSearchUrl'
 import IEntity from '../../types/data/IEntity'
 import { replaceBaseUrl } from '../../lib/parse/data/helper'
-import { IAdvancedSearchConfigResponse } from '../../types/IAdvancedSearchConfigResponse'
 import { searchScope } from '../../config/searchTypes'
 import { getTimelines } from '../../lib/util/fetchTimeline'
 import { getCollections } from '../../lib/util/collectionHelper'
 import { getItems } from '../../lib/util/fetchItems'
 import { getEstimatesRequests } from '../../lib/parse/search/estimatesParser'
 import { getAncestors } from '../../lib/util/fetchArchiveAncestors'
+import { IAdvancedSearchConfig } from '../../types/config/IAdvancedSearchConfig'
 
 import { baseQuery } from './baseQuery'
 import { IStats } from './returnTypes'
@@ -122,14 +122,12 @@ export const mlApi: any = createApi({
         return getCollections(entity, aatClassification)
       },
     }),
-    getAdvancedSearchConfig: builder.query<IAdvancedSearchConfigResponse, void>(
-      {
-        query: () => ({
-          url: `api/advanced-search-config`,
-          method: 'GET',
-        }),
-      },
-    ),
+    getAdvancedSearchConfig: builder.query<IAdvancedSearchConfig, void>({
+      query: () => ({
+        url: `api/advanced-search-config`,
+        method: 'GET',
+      }),
+    }),
     getTranslateKeywordSearch: builder.query<
       ISearchResults | ISearchResultsError,
       {
