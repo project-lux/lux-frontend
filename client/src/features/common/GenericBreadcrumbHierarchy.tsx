@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type JSX } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 
 import config from '../../config/config'
@@ -26,6 +26,8 @@ interface IProps {
   isResultSnippet?: boolean
   snippetClassName?: string
   snippetLabel?: string
+  // only show the immediate parent, preceded by an ellipsis if it has ancestors of its own
+  showParentOnly?: boolean
 }
 
 // This component is used to display breadcrumb hierarchies. Currently used in result snippets and entity headers for Objects (when part of archives), Sets (when an archive), Concepts, and Places
@@ -39,6 +41,7 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
   isResultSnippet = false,
   snippetClassName = '',
   snippetLabel,
+  showParentOnly = false,
 }) => {
   const [done, setDone] = useState(false)
   const [entities, setEntities] = useState([entity])
@@ -51,8 +54,10 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
     setEntities([entity])
   }, [entity])
 
+  // When only the parent is shown, there is no need to go further up than it
+  const fetchLength = showParentOnly ? 0 : maxLength
   const uris = getNextEntityUri(entities[0])
-  const skip = uris.length > 0 ? false : true
+  const skip = uris.length === 0 || done
 
   const { data, isSuccess, isError, isLoading } = useGetItemsQuery(
     {
@@ -71,7 +76,7 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
     if (
       entityAsParent === null ||
       getNextEntityUri(entityAsParent).length === 0 ||
-      entities.length > maxLength
+      entities.length > fetchLength
     ) {
       setDone(true)
     }
@@ -86,29 +91,41 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
     const record = new EntityParser(entity)
     const entityName = record.getPrimaryName(config.aat.langen)
 
-    const links = entities
+    // the ancestors to link to, if we don't have a filter, or the filter is true
+    let ancestors = entities
       .slice(0, entities.length - 1)
-      .reduce<JSX.Element[]>((linkArr, currentEntity, currentIndex) => {
-        // if we don't have a filter, or the filter is true, then add the link to the array
-        if (linkFilter === undefined || linkFilter(currentEntity)) {
-          const key = `${currentEntity.id}-${currentIndex}`
-          linkArr.push(
-            <React.Fragment key={key}>
-              {linkArr.length !== 0 && ' > '}
-              <RecordLink
-                url={currentEntity.id ?? ''}
-                linkCategory="Breadcrumb"
-                ariaRoleDescription="breadcrumb"
-              />
-            </React.Fragment>,
-          )
-        }
-        // if the link filter is defined and false, do not add the link to the array
-        return linkArr
-      }, [])
+      .filter(
+        (currentEntity) =>
+          linkFilter === undefined || linkFilter(currentEntity),
+      )
 
-    if (links.length === 0) {
+    if (ancestors.length === 0) {
       return null // don't show the hierarchy is there's no parent
+    }
+
+    let hasHiddenAncestors = false
+    if (showParentOnly) {
+      hasHiddenAncestors =
+        ancestors.length > 1 || getNextEntityUri(entities[0]).length > 0
+      ancestors = ancestors.slice(-1)
+    }
+
+    const links = ancestors.map((currentEntity, currentIndex) => (
+      <React.Fragment key={`${currentEntity.id}-${currentIndex}`}>
+        {currentIndex !== 0 && ' > '}
+        <RecordLink
+          url={currentEntity.id ?? ''}
+          linkCategory="Breadcrumb"
+          ariaRoleDescription="breadcrumb"
+        />
+      </React.Fragment>
+    ))
+    if (hasHiddenAncestors) {
+      links.unshift(
+        <span key="hidden-ancestors" title="Higher levels not shown">
+          {'... > '}
+        </span>,
+      )
     }
 
     if (isResultSnippet) {

@@ -28,6 +28,8 @@ interface IProps {
   index?: number
   pageLength?: number
   titleOfTabbedContent?: string
+  // only show the immediate parent in Part Of
+  showParentOnly?: boolean
 }
 
 const PlaceSnippet: React.FC<IProps> = ({
@@ -37,6 +39,7 @@ const PlaceSnippet: React.FC<IProps> = ({
   index,
   pageLength = DEFAULT_PAGE_LENGTH,
   titleOfTabbedContent,
+  showParentOnly = false,
 }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
@@ -92,6 +95,7 @@ const PlaceSnippet: React.FC<IProps> = ({
             isResultSnippet
             snippetClassName="place-snippet-part-of"
             snippetLabel="Part Of"
+            showParentOnly={showParentOnly}
           />
         </StyledDl>
       </React.Fragment>

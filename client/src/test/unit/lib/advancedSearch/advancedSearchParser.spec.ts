@@ -46,6 +46,14 @@ describe('advancedSearchParser functions', () => {
     it('returns true', () => {
       expect(isTextInput('name')).toEqual(true)
     })
+
+    it('returns true for similar', () => {
+      expect(isTextInput('similar')).toEqual(true)
+    })
+
+    it('returns false for similarRecords', () => {
+      expect(isTextInput('similarRecords')).toEqual(false)
+    })
   })
 
   describe('isGroup', () => {

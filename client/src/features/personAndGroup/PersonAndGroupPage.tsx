@@ -20,6 +20,7 @@ import FeedbackButton from '../common/FeedbackButton'
 import ImageThumbnail from '../common/ImageThumbnail'
 import RelatedObjectsWorksAndCollections from '../common/RelatedObjectsWorksAndCollections'
 import TimelineContainer from '../timeline/TimelineContainer'
+import MoreLikeThis from '../common/MoreLikeThis'
 import IAgent from '../../types/data/IAgent'
 
 import About from './About'
@@ -57,6 +58,14 @@ const PersonAndGroupPage: React.FC<{ data: IAgent }> = ({ data }) => {
               key={`${data.id}-timeline`}
               halLinkConfig={timelines}
               providedHalLinks={agent.json._links}
+            />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <MoreLikeThis
+              key={`${data.id}-more-like-this`}
+              uri={data.id || ''}
+              links={data._links}
+              scope="agent"
             />
           </ErrorBoundary>
           <ErrorBoundary FallbackComponent={ErrorFallback}>

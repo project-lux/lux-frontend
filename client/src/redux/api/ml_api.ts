@@ -94,14 +94,18 @@ export const mlApi: any = createApi({
       {
         uri: string
         page?: string
+        pageLength?: number
       }
     >({
       query: (queryParams) => {
-        const { uri, page } = queryParams
+        const { uri, page, pageLength } = queryParams
         const halLink = replaceBaseUrl(uri)
         let pageParam = ''
         if (page !== undefined) {
           pageParam = `&page=${page}`
+        }
+        if (pageLength !== undefined) {
+          pageParam += `&pageLength=${pageLength}`
         }
         return {
           url: `${halLink}${pageParam}`,

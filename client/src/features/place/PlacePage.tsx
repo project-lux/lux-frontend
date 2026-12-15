@@ -33,6 +33,7 @@ import HierarchyContainer from '../hierarchy/HierarchyContainer'
 import IPlace from '../../types/data/IPlace'
 import IConcept from '../../types/data/IConcept'
 import TimelineContainer from '../timeline/TimelineContainer'
+import MoreLikeThis from '../common/MoreLikeThis'
 import config from '../../config/config'
 
 import About from './About'
@@ -91,6 +92,14 @@ const PlacePage: React.FC<{ data: IPlace }> = ({ data }) => {
             {/* {Object.keys(data._links).includes(locations.halLink) && (
                   <Locations halLink={data._links[locations.halLink]} />
                 )} */}
+            <ErrorBoundary FallbackComponent={ErrorFallback}>
+              <MoreLikeThis
+                key={`${place.json.id}-more-like-this`}
+                uri={data.id || ''}
+                links={data._links}
+                scope="place"
+              />
+            </ErrorBoundary>
             <ErrorBoundary FallbackComponent={ErrorFallback}>
               <AccordionContainer
                 searchTags={relatedAccordions}

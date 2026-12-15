@@ -16,6 +16,11 @@ export const text: any = {
     label: 'text',
     relation: 'text',
   },
+  // free-text vector similarity search
+  similar: {
+    label: 'are similar to',
+    relation: 'text',
+  },
   // references: 'references', <-- TODO: what should this do?
 }
 

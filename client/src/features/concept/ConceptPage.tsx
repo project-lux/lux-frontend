@@ -29,6 +29,7 @@ import {
 } from '../../lib/util/hierarchyHelpers'
 import HierarchyContainer from '../hierarchy/HierarchyContainer'
 import TimelineContainer from '../timeline/TimelineContainer'
+import MoreLikeThis from '../common/MoreLikeThis'
 import IConcept from '../../types/data/IConcept'
 import ImageThumbnail from '../common/ImageThumbnail'
 import config from '../../config/config'
@@ -76,6 +77,14 @@ const ConceptPage: React.FC<{ data: IConcept }> = ({ data }) => {
             {/* {Object.keys(data._links).includes(locations.halLinkName) && (
                   <Locations halLink={data._links[locations.halLinkName]} />
                 )} */}
+            <ErrorBoundary FallbackComponent={ErrorFallback}>
+              <MoreLikeThis
+                key={`${concept.json.id}-more-like-this`}
+                uri={data.id || ''}
+                links={data._links}
+                scope="concept"
+              />
+            </ErrorBoundary>
             <Row className="my-3">
               <Col xs={12}>
                 <AccordionContainer

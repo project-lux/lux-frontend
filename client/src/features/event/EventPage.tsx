@@ -21,6 +21,7 @@ import AccordionContainer from '../relatedLists/AccordionContainer'
 import ImageThumbnail from '../common/ImageThumbnail'
 import IEvent from '../../types/data/IEvent'
 import TimelineContainer from '../timeline/TimelineContainer'
+import MoreLikeThis from '../common/MoreLikeThis'
 
 import About from './About'
 
@@ -48,6 +49,14 @@ const EventPage: React.FC<{ data: IEvent }> = ({ data }) => {
               key={`${data.id}-timeline`}
               halLinkConfig={timelines}
               providedHalLinks={event.json._links}
+            />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <MoreLikeThis
+              key={`${data.id}-more-like-this`}
+              uri={data.id || ''}
+              links={data._links}
+              scope="event"
             />
           </ErrorBoundary>
           <ErrorBoundary FallbackComponent={ErrorFallback}>
