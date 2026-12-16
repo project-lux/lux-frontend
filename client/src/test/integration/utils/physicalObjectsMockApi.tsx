@@ -280,7 +280,7 @@ export default function physicalObjectsMockApi(): void {
 
   // mock the itemUnit HAL link
   nock(apiUrl)
-    .get('/api/facets/item?q=responsibleUnits')
+    .get('/api/facets/item?q=itemResponsibleUnits')
     .reply(200, JSON.stringify(facets), {
       'Access-Control-Allow-Origin': '*',
       'Content-type': 'application/json',

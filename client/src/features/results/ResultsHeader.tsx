@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate, useLocation, useParams } from 'react-router'
 import sanitizeHtml from 'sanitize-html'
 import { Button, Col, Row } from 'react-bootstrap'
@@ -37,9 +37,10 @@ const StyledDescriptiveText = styled.div`
 interface IResultsHeader {
   total: number
   resultsData?: ISearchResults
+  headingRef?: React.Ref<HTMLHeadingElement>
 }
 
-const ResultsHeader: React.FC<IResultsHeader> = ({ total }) => {
+const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
   const navigate = useNavigate()
   const { pathname, search } = useLocation() as {
     pathname: string
@@ -54,7 +55,6 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )
-  const [redirect, setRedirect] = useState<boolean>(false)
   const { width } = useWindowWidth()
   useResizeableWindow(setIsMobile)
 
@@ -62,12 +62,6 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total }) => {
     (searchState) => searchState.currentSearch as ICurrentSearchState,
   )
   const isAiSearch = asSearchState.isAiSearch
-
-  useEffect(() => {
-    if (redirect !== false) {
-      setRedirect(false)
-    }
-  }, [redirect])
 
   // set list vs grid view
   const currentView = queryString.has('view') ? queryString.get('view') : 'list'
@@ -107,6 +101,10 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total }) => {
           <StyledResultsHeader
             className="mb-0 resultsHeaderTitle"
             data-testid="results-header-title"
+            ref={headingRef}
+            // focusable by script (after an advanced search is submitted) but not a tab stop
+            tabIndex={-1}
+            aria-label={`Results header: ${total} ${label} results`}
           >
             {total} {label} results
           </StyledResultsHeader>

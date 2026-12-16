@@ -9,7 +9,7 @@ import { IHalLink } from '../types/IHalLink'
 export const collection: IHalLink = {
   title: 'Collection',
   halLinkName: 'lux:itemDepartment',
-  facetName: 'responsibleCollections',
+  facetName: 'itemResponsibleCollections',
 }
 
 // Used to request and display unit data

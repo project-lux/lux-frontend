@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Col, Row } from 'react-bootstrap'
 
 import config from '../../config/config'
@@ -45,19 +45,28 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
 }) => {
   const [done, setDone] = useState(false)
   const [entities, setEntities] = useState([entity])
+  const [prevEntity, setPrevEntity] = useState(entity)
 
-  useEffect(() => {
-    // Reset done and entities when props.entity changes.
-    // Otherwise the state remains the same when the component is
-    // refreshed under new react route.
+  // Reset done and entities when props.entity changes to a different record.
+  // Otherwise the state remains the same when the component is
+  // refreshed under new react route.
+  // The ids are compared rather than the objects so that a refetch of the same record does not restart the lookup.
+  // This is done during render rather than in an effect to avoid an extra render with stale state.
+  // The reset values are also used for the rest of this render, so the parent lookup below does not
+  // append to the previous entity's hierarchy.
+  const entityChanged = entity.id !== prevEntity.id
+  if (entityChanged) {
+    setPrevEntity(entity)
     setDone(false)
     setEntities([entity])
-  }, [entity])
+  }
+  const currentEntities = entityChanged ? [entity] : entities
+  const currentDone = entityChanged ? false : done
 
   // When only the parent is shown, there is no need to go further up than it
   const fetchLength = showParentOnly ? 0 : maxLength
-  const uris = getNextEntityUri(entities[0])
-  const skip = uris.length === 0 || done
+  const uris = getNextEntityUri(currentEntities[0])
+  const skip = uris.length === 0 || currentDone
 
   const { data, isSuccess, isError, isLoading } = useGetItemsQuery(
     {
@@ -70,30 +79,30 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
   )
 
   // Add the returned data to the current list of parents/entities and set done to true to stop retrieving items
-  if (isSuccess && !done) {
+  if (isSuccess && !currentDone) {
     const entityAsParent = getParentData(data, linkFilter)
     // Determine if the parent has ancestors
     if (
       entityAsParent === null ||
       getNextEntityUri(entityAsParent).length === 0 ||
-      entities.length > fetchLength
+      currentEntities.length > fetchLength
     ) {
       setDone(true)
     }
 
     if (entityAsParent !== null) {
-      setEntities([entityAsParent, ...entities])
+      setEntities([entityAsParent, ...currentEntities])
     }
   }
 
   // All ancestors have been retrieved
-  if (isSuccess || isError || done) {
+  if (isSuccess || isError || currentDone) {
     const record = new EntityParser(entity)
     const entityName = record.getPrimaryName(config.aat.langen)
 
     // the ancestors to link to, if we don't have a filter, or the filter is true
-    let ancestors = entities
-      .slice(0, entities.length - 1)
+    let ancestors = currentEntities
+      .slice(0, currentEntities.length - 1)
       .filter(
         (currentEntity) =>
           linkFilter === undefined || linkFilter(currentEntity),
@@ -106,7 +115,7 @@ const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
     let hasHiddenAncestors = false
     if (showParentOnly) {
       hasHiddenAncestors =
-        ancestors.length > 1 || getNextEntityUri(entities[0]).length > 0
+        ancestors.length > 1 || getNextEntityUri(currentEntities[0]).length > 0
       ancestors = ancestors.slice(-1)
     }
 

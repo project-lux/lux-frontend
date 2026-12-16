@@ -467,7 +467,7 @@ export const physicalObject: IObject = {
       href: `${config.env.dataApiBaseUrl}data/object/3ba2c43e-e63d-49ba-8cae-46e1af2ebe48`,
     },
     'lux:itemUnit': {
-      href: `${config.env.dataApiBaseUrl}api/facets/item?q=responsibleUnits`,
+      href: `${config.env.dataApiBaseUrl}api/facets/item?q=itemResponsibleUnits`,
       _estimate: 1,
     },
     'lux:itemDepartment': {

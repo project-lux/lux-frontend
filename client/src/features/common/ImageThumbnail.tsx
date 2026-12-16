@@ -83,7 +83,7 @@ const ImageThumbnail: React.FC<IProps> = ({ imageInfo, linkUrl, name }) => {
             {show && <i className="bi bi-x-circle close" />}
           </Button>
           <Overlay
-            target={attribRef.current}
+            target={attribRef}
             flip
             show={show}
             placement="right"

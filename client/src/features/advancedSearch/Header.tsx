@@ -8,10 +8,11 @@ import { ErrorFallback } from '../error/ErrorFallback'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 import ErrorMessage from '../search/ErrorMessage'
 import {
-  AI_ASSISTED_SEARCH_STORAGE_KEY,
   AI_REFINEMENT_PARAM,
   SEARCH_TYPE_PARAM,
 } from '../../config/aiAssistedSearch/variables'
+import { useAppSelector } from '../../app/hooks'
+import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 
 import CloseButton from './CloseButton'
 import AlertModal from './AlertModal'
@@ -21,10 +22,9 @@ import AlertModal from './AlertModal'
  * @returns
  */
 const Header: React.FC = () => {
-  const isAiSearch = useState<boolean>(() => {
-    const storedIsActive = localStorage.getItem(AI_ASSISTED_SEARCH_STORAGE_KEY)
-    return storedIsActive ? JSON.parse(storedIsActive) : false
-  })
+  const { isAiSearch } = useAppSelector(
+    (state) => state.currentSearch as ICurrentSearchState,
+  )
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const queryParams = new URLSearchParams(search)

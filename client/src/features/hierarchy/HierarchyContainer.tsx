@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { Col } from 'react-bootstrap'
 
 import StyledEntityPageSection from '../../styles/shared/EntityPageSection'
@@ -44,7 +44,6 @@ const HierarchyContainer: React.FC<IProps> = ({
   const currentState = useAppSelector(
     (hierarchyState) => hierarchyState.hierarchy as IHierarchy,
   )
-  const hierarchyRef = useRef<HTMLDivElement>(null)
   const halLinkConfig = halLink
   const childrenUri = getHalLink(entity._links, halLinkConfig)
   const parents = getParentUris(entity)
@@ -73,7 +72,6 @@ const HierarchyContainer: React.FC<IProps> = ({
     return (
       <StyledEntityPageSection
         className="hierarchyContainer row"
-        ref={hierarchyRef}
         data-testid="explore-the-hierarchy"
       >
         <Col xs={12}>

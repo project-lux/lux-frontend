@@ -3,7 +3,7 @@ import { useGetItemQuery } from '../../redux/api/ml_api'
 import { apiText, stripYaleIdPrefix } from '../parse/data/helper'
 
 interface IApiTextInput {
-  textOrUri: string // the text or uri to be transformed to text
+  textOrUri: string | null | undefined // the text or uri to be transformed to text
   pageUri: string // the uri of the current page
   filterByAatValue?: string // optional; the AAT to filter by
 }
@@ -19,8 +19,12 @@ export default function useApiText(input: IApiTextInput): IApiTextOutput {
     isReady: false,
   }
 
-  const containsBaseUrl = input.textOrUri.includes(getDataApiBaseUrl())
-  const uri = stripYaleIdPrefix(input.textOrUri)
+  // treat undefined like null so the rest of the hook only checks for null
+  const textOrUri = input.textOrUri ?? null
+
+  const containsBaseUrl =
+    textOrUri !== null && textOrUri.includes(getDataApiBaseUrl())
+  const uri = textOrUri !== null ? stripYaleIdPrefix(textOrUri) : ''
 
   const { data, isSuccess, isError } = useGetItemQuery(
     { uri, profile: 'results' },
@@ -34,7 +38,7 @@ export default function useApiText(input: IApiTextInput): IApiTextOutput {
   }
 
   if (!containsBaseUrl) {
-    result.value = input.textOrUri
+    result.value = textOrUri
   }
 
   if (isSuccess || isError || !containsBaseUrl) {
