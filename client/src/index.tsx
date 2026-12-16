@@ -3,8 +3,11 @@ import { createRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap/dist/js/bootstrap.bundle'
 import { Provider } from 'react-redux'
+import { ErrorBoundary } from 'react-error-boundary'
 
+import { logAppError } from './lib/util/error'
 import App from './App'
+import AppErrorFallback from './features/error/AppErrorFallback'
 import BrowserVerification from './features/common/BrowserVerification'
 import { store } from './app/store'
 import { installSearchBroadcastListener } from './lib/searchBroadcast'
@@ -19,10 +22,14 @@ const container = document.getElementById('root')
 const root = createRoot(container!)
 root.render(
   <React.StrictMode>
-    <Provider store={store}>
-      <BrowserVerification>
-        <App />
-      </BrowserVerification>
-    </Provider>
+    {/* Last-resort boundary, outside the store so it also catches errors from
+        BrowserVerification and the app's startup code */}
+    <ErrorBoundary FallbackComponent={AppErrorFallback} onError={logAppError}>
+      <Provider store={store}>
+        <BrowserVerification>
+          <App />
+        </BrowserVerification>
+      </Provider>
+    </ErrorBoundary>
   </React.StrictMode>,
 )
