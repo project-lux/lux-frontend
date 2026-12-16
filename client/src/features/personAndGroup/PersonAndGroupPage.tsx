@@ -67,28 +67,30 @@ const PersonAndGroupPage: React.FC<{ data: IAgent }> = ({ data }) => {
           </ErrorBoundary>
         </Col>
         <Col lg={4}>
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <StyledEntityPageSection className="row">
-              <Col xs={12}>
+          <StyledEntityPageSection className="row">
+            <Col xs={12}>
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 {images.length > 0 && (
                   <div style={{ height: '20rem' }}>
                     <ImageThumbnail imageInfo={images[0]} name={name} />
                   </div>
                 )}
                 <About data={data} />
-              </Col>
-            </StyledEntityPageSection>
-            <Row>
-              <Col xs={12}>
-                <FeedbackButton />
-              </Col>
-            </Row>
-            <StyledEntityPageSection className="row">
-              <Col xs={12} className="my-2">
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
+          <Row>
+            <Col xs={12}>
+              <FeedbackButton />
+            </Col>
+          </Row>
+          <StyledEntityPageSection className="row">
+            <Col xs={12} className="my-2">
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <DataSources entity={data} />
-              </Col>
-            </StyledEntityPageSection>
-          </ErrorBoundary>
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
         </Col>
       </StyledEntityBody>
     </React.Fragment>

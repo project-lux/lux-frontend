@@ -93,12 +93,12 @@ const ObjectsPage: React.FC<{ data: IObject | IDigitalObject }> = ({
               </ErrorBoundary>
             </Col>
             <Col lg={4}>
-              <ErrorBoundary FallbackComponent={ErrorFallback}>
-                <StyledEntityPageSection className="row">
+              <StyledEntityPageSection className="row">
+                <ErrorBoundary FallbackComponent={ErrorFallback}>
                   <HowDoISeeIt data={data} />
                   <CanIReuseIt entity={data} entityType="object" />
-                </StyledEntityPageSection>
-              </ErrorBoundary>
+                </ErrorBoundary>
+              </StyledEntityPageSection>
               <Row>
                 <Col xs={12}>
                   <FeedbackButton />
@@ -106,7 +106,9 @@ const ObjectsPage: React.FC<{ data: IObject | IDigitalObject }> = ({
               </Row>
               <StyledEntityPageSection className="row">
                 <Col xs={12} className="my-2">
-                  <DataSources entity={data} />
+                  <ErrorBoundary FallbackComponent={ErrorFallback}>
+                    <DataSources entity={data} />
+                  </ErrorBoundary>
                 </Col>
               </StyledEntityPageSection>
             </Col>

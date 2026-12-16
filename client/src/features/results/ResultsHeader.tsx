@@ -3,6 +3,7 @@ import { useNavigate, useLocation, useParams } from 'react-router'
 import sanitizeHtml from 'sanitize-html'
 import { Button, Col, Row } from 'react-bootstrap'
 import styled from 'styled-components'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import theme from '../../styles/theme'
 import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
@@ -25,6 +26,7 @@ import InterpretationContainer from '../aiAssistedSearch/InterpretationContainer
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 import { useAppSelector } from '../../app/hooks'
 import { AI_REFINEMENT_PARAM } from '../../config/aiAssistedSearch/variables'
+import { ErrorFallback } from '../error/ErrorFallback'
 
 import Sort from './Sort'
 import PageLengthDropdown from './PageLengthDropdown'
@@ -217,13 +219,15 @@ const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
           </Row>
         </Col>
         {isMobile && (
-          <MobileSelectedFacets
-            tab={tab}
-            scope={searchScope[tab]}
-            search={search}
-            selectedSortBy={sort}
-            selectedSortDirection={sortDirectionParamValue}
-          />
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <MobileSelectedFacets
+              tab={tab}
+              scope={searchScope[tab]}
+              search={search}
+              selectedSortBy={sort}
+              selectedSortDirection={sortDirectionParamValue}
+            />
+          </ErrorBoundary>
         )}
       </Row>
       {/* If the search is an AI assisted search and the user is NOT on a mobile device, show the interpretation container at this location */}
