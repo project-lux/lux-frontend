@@ -5,7 +5,6 @@ import { ErrorBoundary } from 'react-error-boundary'
 
 import {
   timeline,
-  // relatedTypes,
   objectsIncluded,
   relatedAccordions,
 } from '../../config/collectionsSearchTags'
@@ -18,7 +17,6 @@ import EntityHeader from '../common/EntityHeader'
 import FeedbackButton from '../common/FeedbackButton'
 import RelatedObjectsWorksAndCollections from '../common/RelatedObjectsWorksAndCollections'
 import TimelineContainer from '../timeline/TimelineContainer'
-// import WhatWeHave from '../common/WhatWeHave'
 import AccordionContainer from '../relatedLists/AccordionContainer'
 import { ErrorFallback } from '../error/ErrorFallback'
 
@@ -34,9 +32,11 @@ const CollectionPage: React.FC<IProps> = ({ data }) => {
 
   return (
     <React.Fragment>
-      <EntityHeader entity={data}>
-        <CollectionHierarchy entity={data} />
-      </EntityHeader>
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <EntityHeader entity={data}>
+          <CollectionHierarchy entity={data} />
+        </EntityHeader>
+      </ErrorBoundary>
       <StyledEntityBody>
         <Col lg={8}>
           <ErrorBoundary FallbackComponent={ErrorFallback}>
@@ -45,11 +45,15 @@ const CollectionPage: React.FC<IProps> = ({ data }) => {
               relationships={objectsIncluded}
               type="collection"
             />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
             <TimelineContainer
               key={`${data.id}-timeline`}
               halLinkConfig={timeline}
               providedHalLinks={collection.json._links}
             />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
             <AccordionContainer
               searchTags={relatedAccordions}
               providedHalLinks={collection.json._links}
@@ -57,27 +61,25 @@ const CollectionPage: React.FC<IProps> = ({ data }) => {
           </ErrorBoundary>
         </Col>
         <Col lg={4}>
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <StyledEntityPageSection className="row">
-              <Col xs={12}>
+          <StyledEntityPageSection className="row">
+            <Col xs={12}>
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <AboutCollection data={data} />
-              </Col>
-              {/* <WhatWeHave
-                configuredHalLinks={relatedTypes}
-                providedHalLinks={collection.json._links}
-              /> */}
-            </StyledEntityPageSection>
-            <Row>
-              <Col xs={12}>
-                <FeedbackButton />
-              </Col>
-            </Row>
-            <StyledEntityPageSection className="row">
-              <Col xs={12} className="my-2">
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
+          <Row>
+            <Col xs={12}>
+              <FeedbackButton />
+            </Col>
+          </Row>
+          <StyledEntityPageSection className="row">
+            <Col xs={12} className="my-2">
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <DataSources entity={data} />
-              </Col>
-            </StyledEntityPageSection>
-          </ErrorBoundary>
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
         </Col>
       </StyledEntityBody>
     </React.Fragment>

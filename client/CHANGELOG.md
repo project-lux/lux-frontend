@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## v2.4.0 - Unreleased
 
+### Added
+
 - Added top level error boundary as a last resort ([#1102](https://github.com/project-lux/lux-frontend/issues/1102)).
+
+### Fixed
+
+- Fixed existing error boundaries ([#1102](https://github.com/project-lux/lux-frontend/issues/1102)).
 
 ## v2.3.0 - 2026-12-07
 

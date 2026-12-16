@@ -1,5 +1,6 @@
 import React from 'react'
 import { useParams } from 'react-router'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import {
   aboutPageRouteToKey,
@@ -9,6 +10,7 @@ import {
 } from '../../config/cms'
 import ErrorPage from '../error/ErrorPage'
 import { aboutPagesMap, openAccessRouteMap } from '../../config/routerPages'
+import { ErrorFallback } from '../error/ErrorFallback'
 
 import ContentPage from './ContentPage'
 import FaqPage from './FaqPage'
@@ -22,28 +24,36 @@ const CmsRoutingComponent: React.FC = () => {
   // About pages with sidebar menu
   if (aboutPageRouteToKey.hasOwnProperty(key)) {
     return (
-      <ContentPage
-        pageKey={aboutPageRouteToKey[key]}
-        pages={aboutPagesMap}
-        testId="about-page"
-      />
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <ContentPage
+          pageKey={aboutPageRouteToKey[key]}
+          pages={aboutPagesMap}
+          testId="about-page"
+        />
+      </ErrorBoundary>
     )
   }
 
   // Open Access pages with sidebar menu
   if (openAccessPageRouteToKey.hasOwnProperty(key)) {
     return (
-      <ContentPage
-        pageKey={openAccessPageRouteToKey[key]}
-        pages={openAccessRouteMap}
-        testId="open-access-page"
-      />
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <ContentPage
+          pageKey={openAccessPageRouteToKey[key]}
+          pages={openAccessRouteMap}
+          testId="open-access-page"
+        />
+      </ErrorBoundary>
     )
   }
 
   // Terms of Use page without sidebar menu
   if (termsOfUseRouteToKey.hasOwnProperty(key)) {
-    return <TermsOfUsePage pageKey={termsOfUseRouteToKey[key]} />
+    return (
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <TermsOfUsePage pageKey={termsOfUseRouteToKey[key]} />
+      </ErrorBoundary>
+    )
   }
 
   if (faqPageRouteToKey.hasOwnProperty(key)) {

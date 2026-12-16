@@ -88,15 +88,12 @@ const PlacePage: React.FC<{ data: IPlace }> = ({ data }) => {
                 ) => Array<string>
               }
             />
-            {/* {Object.keys(data._links).includes(locations.halLink) && (
-                  <Locations halLink={data._links[locations.halLink]} />
-                )} */}
-            <ErrorBoundary FallbackComponent={ErrorFallback}>
-              <AccordionContainer
-                searchTags={relatedAccordions}
-                providedHalLinks={data._links}
-              />
-            </ErrorBoundary>
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <AccordionContainer
+              searchTags={relatedAccordions}
+              providedHalLinks={data._links}
+            />
           </ErrorBoundary>
         </Col>
         <Col lg={4}>
@@ -118,10 +115,6 @@ const PlacePage: React.FC<{ data: IPlace }> = ({ data }) => {
             <ErrorBoundary FallbackComponent={ErrorFallback}>
               <About entity={data} />
             </ErrorBoundary>
-            {/* <WhatWeHave
-                    configuredHalLinks={relatedTypes}
-                    providedHalLinks={data._links}
-                  /> */}
           </StyledEntityPageSection>
           <Row>
             <Col xs={12}>
