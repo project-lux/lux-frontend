@@ -90,21 +90,23 @@ const SetsPage: React.FC<{ data: ISet }> = ({ data }) => {
             </ErrorBoundary>
           </Col>
           <Col lg={4}>
-            <ErrorBoundary FallbackComponent={ErrorFallback}>
-              <StyledEntityPageSection className="row">
+            <StyledEntityPageSection className="row">
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <HowDoISeeIt data={data} />
-              </StyledEntityPageSection>
-              <Row>
-                <Col xs={12}>
-                  <FeedbackButton />
-                </Col>
-              </Row>
-              <StyledEntityPageSection className="row">
-                <Col xs={12} className="my-2">
+              </ErrorBoundary>
+            </StyledEntityPageSection>
+            <Row>
+              <Col xs={12}>
+                <FeedbackButton />
+              </Col>
+            </Row>
+            <StyledEntityPageSection className="row">
+              <Col xs={12} className="my-2">
+                <ErrorBoundary FallbackComponent={ErrorFallback}>
                   <DataSources entity={data} />
-                </Col>
-              </StyledEntityPageSection>
-            </ErrorBoundary>
+                </ErrorBoundary>
+              </Col>
+            </StyledEntityPageSection>
           </Col>
         </StyledEntityBody>
       </div>

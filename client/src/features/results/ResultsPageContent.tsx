@@ -1,6 +1,7 @@
 import React, { JSX, useEffect, useRef } from 'react'
 import { useLocation, useParams } from 'react-router'
 import { Col, Row } from 'react-bootstrap'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import { IOrderedItems } from '../../types/ISearchResults'
 import FacetContainer from '../facets/FacetContainer'
@@ -16,6 +17,7 @@ import {
   ICurrentSearchState,
   changeFocusResultsHeader,
 } from '../../redux/slices/currentSearchSlice'
+import { ErrorFallback } from '../error/ErrorFallback'
 
 import Paginate from './Paginate'
 import ResultsHeader from './ResultsHeader'
@@ -28,6 +30,24 @@ import SetSnippet from './SetSnippet'
 import PlaceSnippet from './PlaceSnippet'
 import ConceptSnippet from './ConceptSnippet'
 import EventSnippet from './EventSnippet'
+
+interface ISnippetProps {
+  uri: string
+  view: string
+  totalResults?: number
+  index?: number
+  pageLength?: number
+}
+
+const snippetsByTab: Record<string, React.FC<ISnippetProps>> = {
+  objects: ObjectSnippet,
+  works: WorksSnippet,
+  collections: SetSnippet,
+  people: PersonSnippet,
+  places: PlaceSnippet,
+  concepts: ConceptSnippet,
+  events: EventSnippet,
+}
 
 interface IProps {
   searchResponse: ISearchResponse
@@ -104,101 +124,36 @@ const ResultsPageContent: React.FC<IProps> = ({ searchResponse, isMobile }) => {
     return null
   }
 
-  const resultsList = (
-    results: Array<IOrderedItems>,
-  ): Array<JSX.Element | undefined> =>
-    results.map((result, ind) => {
-      switch (tab) {
-        case 'objects':
-          return (
-            <ObjectSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'works':
-          return (
-            <WorksSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'collections':
-          return (
-            <SetSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'people':
-          return (
-            <PersonSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'places':
-          return (
-            <PlaceSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'concepts':
-          return (
-            <ConceptSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-        case 'events':
-          return (
-            <EventSnippet
-              key={result.id}
-              uri={result.id}
-              view={view}
-              totalResults={estimate}
-              pageLength={pageLength}
-              index={ind + 1}
-            />
-          )
-      }
-    })
+  const resultsList = (results: Array<IOrderedItems>): Array<JSX.Element> => {
+    const Snippet = snippetsByTab[tab]
+    if (Snippet === undefined) {
+      return []
+    }
+    return results.map((result, ind) => (
+      <ErrorBoundary key={result.id} FallbackComponent={ErrorFallback}>
+        <Snippet
+          uri={result.id}
+          view={view}
+          totalResults={estimate}
+          pageLength={pageLength}
+          index={ind + 1}
+        />
+      </ErrorBoundary>
+    ))
+  }
 
   return (
     <StyledEntityResultsRow>
       {(isSuccess || isError) && (
         <Col xs={12}>
-          <ResultsHeader
-            key={sort}
-            total={estimate}
-            resultsData={data}
-            headingRef={headingRef}
-          />
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <ResultsHeader
+              key={sort}
+              total={estimate}
+              resultsData={data}
+              headingRef={headingRef}
+            />
+          </ErrorBoundary>
         </Col>
       )}
       <Col xs={12}>
@@ -224,11 +179,13 @@ const ResultsPageContent: React.FC<IProps> = ({ searchResponse, isMobile }) => {
                   </Row>
                 )}
                 {estimate >= pageLength && (
-                  <Paginate
-                    estimate={estimate}
-                    currentPage={parseInt(page!, 10)}
-                    pageSize={pageLength}
-                  />
+                  <ErrorBoundary FallbackComponent={ErrorFallback}>
+                    <Paginate
+                      estimate={estimate}
+                      currentPage={parseInt(page!, 10)}
+                      pageSize={pageLength}
+                    />
+                  </ErrorBoundary>
                 )}
               </React.Fragment>
             )}

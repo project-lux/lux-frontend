@@ -2,6 +2,7 @@ import React, { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { Accordion, Col, Form, InputGroup, Row } from 'react-bootstrap'
 import { useLocation, useParams } from 'react-router'
 import styled from 'styled-components'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import StyledSearchButton from '../../styles/features/aiAssistedSearch/SearchButton'
 import { translate } from '../../lib/util/translate'
@@ -15,6 +16,7 @@ import FormHeader from '../advancedSearch/FormHeader'
 import StyledHr from '../../styles/shared/Hr'
 import { SEARCH_TYPE_PARAM } from '../../config/aiAssistedSearch/variables'
 import { pushClientEvent } from '../../lib/pushClientEvent'
+import { ErrorFallback } from '../error/ErrorFallback'
 
 import Disambiguation from './Disambiguation'
 import InterpretationContainer from './InterpretationContainer'
@@ -144,163 +146,167 @@ const RefinementContainer: React.FC = () => {
 
   return (
     <Row className="ai-search-refinement-container mx-3 mb-3">
-      <StyledContainer
-        className="refinementSearchBody"
-        $asBodyBorderTopLeftRadius={tab === 'objects' ? '0px' : undefined}
-        data-testid="refine-search-container"
-      >
-        <FormHeader tab={tab} originalSearchString={originalSearchString} />
-        <StyledHr width="100%" />
-        <Col xs={12} className="mt-2">
-          <InterpretationContainer
-            className="refineSearchWithoutAiButton"
-            showRefineButton={false}
-          />
-        </Col>
-        <Col xs={12}>
-          <div
-            className="p-3 my-3"
-            style={{
-              borderColor: theme.color.black65,
-              borderWidth: '1px',
-              borderStyle: 'solid',
-              borderRadius: theme.border.radius,
-              backgroundColor: theme.color.lightBabyBlue,
-            }}
-          >
-            <Form className="d-flex align-items-end gap-2">
-              <Form.Group
-                className="mb-0 flex-grow-1"
-                controlId="formBasicEmail"
-              >
-                <Form.Label className="fw-bold" id="refine-search-label">
-                  {formLabel}
-                </Form.Label>
-                &nbsp;
-                <Form.Text
-                  style={{
-                    fontSize: '16px',
-                    color: theme.color.black,
-                    fontWeight: '300',
-                  }}
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <StyledContainer
+          className="refinementSearchBody"
+          $asBodyBorderTopLeftRadius={tab === 'objects' ? '0px' : undefined}
+          data-testid="refine-search-container"
+        >
+          <FormHeader tab={tab} originalSearchString={originalSearchString} />
+          <StyledHr width="100%" />
+          <Col xs={12} className="mt-2">
+            <InterpretationContainer
+              className="refineSearchWithoutAiButton"
+              showRefineButton={false}
+            />
+          </Col>
+          <Col xs={12}>
+            <div
+              className="p-3 my-3"
+              style={{
+                borderColor: theme.color.black65,
+                borderWidth: '1px',
+                borderStyle: 'solid',
+                borderRadius: theme.border.radius,
+                backgroundColor: theme.color.lightBabyBlue,
+              }}
+            >
+              <Form className="d-flex align-items-end gap-2">
+                <Form.Group
+                  className="mb-0 flex-grow-1"
+                  controlId="formBasicEmail"
                 >
-                  {formText}
-                </Form.Text>
-                <div className="position-relative mb-3">
-                  <InputGroup
-                    size="lg"
+                  <Form.Label className="fw-bold" id="refine-search-label">
+                    {formLabel}
+                  </Form.Label>
+                  &nbsp;
+                  <Form.Text
                     style={{
-                      zIndex: '1001',
-                      border: 'solid 1px #979797',
-                      borderRadius: '0.5rem',
+                      fontSize: '16px',
+                      color: theme.color.black,
+                      fontWeight: '300',
                     }}
                   >
-                    <InputGroup.Text
-                      id="refine-search-input-group-text"
-                      className="bg-white pe-0 text-muted"
-                    >
-                      <i className="bi bi-search" />
-                    </InputGroup.Text>
-                    <Form.Control
-                      ref={refinementInputRef}
-                      type="text"
-                      placeholder="Search LUX"
-                      value={newQuery}
+                    {formText}
+                  </Form.Text>
+                  <div className="position-relative mb-3">
+                    <InputGroup
+                      size="lg"
                       style={{
-                        borderLeftStyle: 'none',
+                        zIndex: '1001',
+                        border: 'solid 1px #979797',
+                        borderRadius: '0.5rem',
                       }}
-                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                      onChange={(e: ChangeEvent<any>) =>
-                        setNewQuery(e.target.value)
-                      }
-                      aria-describedby="refine-search-label"
-                      data-testid={
-                        isNewAdvancedSearch
-                          ? 'ai-assisted-search-input'
-                          : 'refine-search-input'
-                      }
-                    />
-                    {newQuery !== '' && (
-                      <button
-                        type="button"
-                        className="btn clearButton bg-white"
-                        aria-label="clear search input"
-                        onClick={() => setNewQuery('')}
+                    >
+                      <InputGroup.Text
+                        id="refine-search-input-group-text"
+                        className="bg-white pe-0 text-muted"
+                      >
+                        <i className="bi bi-search" />
+                      </InputGroup.Text>
+                      <Form.Control
+                        ref={refinementInputRef}
+                        type="text"
+                        placeholder="Search LUX"
+                        value={newQuery}
+                        style={{
+                          borderLeftStyle: 'none',
+                        }}
+                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                        onChange={(e: ChangeEvent<any>) =>
+                          setNewQuery(e.target.value)
+                        }
+                        aria-describedby="refine-search-label"
                         data-testid={
                           isNewAdvancedSearch
-                            ? 'ai-assisted-search-clear-button'
-                            : 'refine-search-clear-button'
+                            ? 'ai-assisted-search-input'
+                            : 'refine-search-input'
                         }
-                      >
-                        <i className="bi bi-x-lg" />
-                      </button>
-                    )}
-                  </InputGroup>
-                  {aiDisambiguation.length > 0 && (
-                    <div ref={disambiguationRef}>
-                      <Disambiguation
-                        aiDisambiguation={aiDisambiguation}
-                        className="refinementDisambiguation"
-                        resetDisambiguation={handleDisambiguationLinkSelection}
-                        // generateNewSuggestions={handleAiSearchSubmit}
                       />
-                    </div>
-                  )}
-                </div>
-              </Form.Group>
-              <StyledSearchButton
-                variant="primary"
-                type="submit"
-                className="mb-3 p-2"
-                onClick={(e) => handleAiSearchSubmit(e)}
-                data-testid={
-                  isNewAdvancedSearch
-                    ? 'ai-assisted-search-submit-button'
-                    : 'refine-search-submit-button'
-                }
-              >
-                <i
-                  className="bi bi-stars"
-                  style={{ color: theme.color.primary.blue }}
-                />
-                Search&nbsp;{isLoading && <LoadingSpinner size="sm" />}
-              </StyledSearchButton>
-            </Form>
-          </div>
-        </Col>
-        <Col xs={12}>
-          <Accordion
-            className="bg-light"
-            defaultActiveKey={isAccordionExpanded ? '0' : null}
-            onSelect={(eventKey) => handleAccordionSelect(eventKey)}
-            data-testid="query-builder-accordion"
-          >
-            <Accordion.Item
-              eventKey="0"
-              style={{ borderColor: theme.color.black65 }}
-            >
-              <StyledAccordionHeader className="d-flex align-items-center">
-                {accordionLabel}&nbsp;
-                <p className="mb-0">
-                  Use fields and conditions to build a more precise search.
-                </p>
-                <span
-                  className="ms-auto me-2"
-                  style={{ color: theme.color.link }}
+                      {newQuery !== '' && (
+                        <button
+                          type="button"
+                          className="btn clearButton bg-white"
+                          aria-label="clear search input"
+                          onClick={() => setNewQuery('')}
+                          data-testid={
+                            isNewAdvancedSearch
+                              ? 'ai-assisted-search-clear-button'
+                              : 'refine-search-clear-button'
+                          }
+                        >
+                          <i className="bi bi-x-lg" />
+                        </button>
+                      )}
+                    </InputGroup>
+                    {aiDisambiguation.length > 0 && (
+                      <div ref={disambiguationRef}>
+                        <Disambiguation
+                          aiDisambiguation={aiDisambiguation}
+                          className="refinementDisambiguation"
+                          resetDisambiguation={
+                            handleDisambiguationLinkSelection
+                          }
+                          // generateNewSuggestions={handleAiSearchSubmit}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </Form.Group>
+                <StyledSearchButton
+                  variant="primary"
+                  type="submit"
+                  className="mb-3 p-2"
+                  onClick={(e) => handleAiSearchSubmit(e)}
+                  data-testid={
+                    isNewAdvancedSearch
+                      ? 'ai-assisted-search-submit-button'
+                      : 'refine-search-submit-button'
+                  }
                 >
-                  {isAccordionExpanded ? 'Collapse' : 'Expand'}
-                </span>
-              </StyledAccordionHeader>
-              <Accordion.Body>
-                <AdvancedSearchFormContainer
-                  formClassName="refinementAdvancedSearchContainer"
-                  helpTextClassName="refinementHelpText"
-                />
-              </Accordion.Body>
-            </Accordion.Item>
-          </Accordion>
-        </Col>
-      </StyledContainer>
+                  <i
+                    className="bi bi-stars"
+                    style={{ color: theme.color.primary.blue }}
+                  />
+                  Search&nbsp;{isLoading && <LoadingSpinner size="sm" />}
+                </StyledSearchButton>
+              </Form>
+            </div>
+          </Col>
+          <Col xs={12}>
+            <Accordion
+              className="bg-light"
+              defaultActiveKey={isAccordionExpanded ? '0' : null}
+              onSelect={(eventKey) => handleAccordionSelect(eventKey)}
+              data-testid="query-builder-accordion"
+            >
+              <Accordion.Item
+                eventKey="0"
+                style={{ borderColor: theme.color.black65 }}
+              >
+                <StyledAccordionHeader className="d-flex align-items-center">
+                  {accordionLabel}&nbsp;
+                  <p className="mb-0">
+                    Use fields and conditions to build a more precise search.
+                  </p>
+                  <span
+                    className="ms-auto me-2"
+                    style={{ color: theme.color.link }}
+                  >
+                    {isAccordionExpanded ? 'Collapse' : 'Expand'}
+                  </span>
+                </StyledAccordionHeader>
+                <Accordion.Body>
+                  <AdvancedSearchFormContainer
+                    formClassName="refinementAdvancedSearchContainer"
+                    helpTextClassName="refinementHelpText"
+                  />
+                </Accordion.Body>
+              </Accordion.Item>
+            </Accordion>
+          </Col>
+        </StyledContainer>
+      </ErrorBoundary>
     </Row>
   )
 }

@@ -1,6 +1,7 @@
 import React, { type JSX } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { useLocation } from 'react-router'
+import { ErrorBoundary } from 'react-error-boundary'
 
 import { FaqGroupKey, faqGroupLabels } from '../../config/cms'
 import { IFaq, IFaqGroup } from '../../lib/parse/cms/Faqs'
@@ -13,6 +14,7 @@ import {
   StyledFaqGroupSection,
 } from '../../styles/features/cms/FaqPage'
 import AdvancedSearchTermsGroupElems from '../advancedSearchConfig/AdvancedSearchConfig'
+import { ErrorFallback } from '../error/ErrorFallback'
 
 import FaqSideBar from './FaqSideBar'
 
@@ -127,15 +129,19 @@ const FaqPage: React.FC<IProps> = ({ groupKeys }) => {
       </StyledFaqPageHeader>
       <Row className="mx-0 pt-4">
         <Col xs={12} sm={12} md={12} lg={3} className="side-column">
-          <FaqSideBar />
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <FaqSideBar />
+          </ErrorBoundary>
         </Col>
         <Col xs={12} sm={12} md={12} lg={9} className="d-xl-flex faq-body">
           <div className="main-column flex-fill">
-            {pathname.includes('advanced-search-terms') ? (
-              <AdvancedSearchTermsGroupElems />
-            ) : (
-              groups
-            )}
+            <ErrorBoundary FallbackComponent={ErrorFallback}>
+              {pathname.includes('advanced-search-terms') ? (
+                <AdvancedSearchTermsGroupElems />
+              ) : (
+                groups
+              )}
+            </ErrorBoundary>
           </div>
         </Col>
       </Row>
