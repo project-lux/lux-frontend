@@ -1,11 +1,11 @@
-import React, { JSX, useEffect, useRef } from 'react'
+import React, { JSX, useEffect, useRef, useState } from 'react'
 import { useLocation, useParams } from 'react-router'
 import { Col, Row } from 'react-bootstrap'
 
 import { IOrderedItems } from '../../types/ISearchResults'
 import FacetContainer from '../facets/FacetContainer'
 import { ISearchResponse } from '../../types/ISearchResponse'
-import { getPageLength } from '../../lib/util/params'
+import { getPageLength, getParamPrefix } from '../../lib/util/params'
 import PageLoading from '../common/PageLoading'
 import { getEstimates } from '../../lib/parse/search/searchResultParser'
 import { ResultsTab } from '../../types/ResultsTab'
@@ -87,6 +87,18 @@ const ResultsPageContent: React.FC<IProps> = ({ searchResponse, isMobile }) => {
     })
     return () => window.cancelAnimationFrame(frame)
   }, [focusResultsHeader, hasSettled, dispatch])
+
+  // The facets wait for the search to finish. Otherwise their requests are sent first (the search hook is in
+  // ResultsPage, and React runs a child's effects before its parent's), a dozen of them, and they compete
+  // with the search for the middle tier and QLever, so the facets filled in before any result appeared.
+  // Keyed on what the facet requests depend on (the query and its selected facets), so a new page or sort
+  // order, which refetches the search but not the facets, leaves them where they are.
+  const facetsKey = `${tab}|${urlParams.get('q')}|${urlParams.get(`${getParamPrefix(tab)}f`)}`
+  const [facetsReadyFor, setFacetsReadyFor] = useState<string | null>(null)
+  if (hasSettled && facetsReadyFor !== facetsKey) {
+    setFacetsReadyFor(facetsKey)
+  }
+  const showFacets = facetsReadyFor === facetsKey
 
   let errorMessage: string | null = null
 
@@ -211,7 +223,7 @@ const ResultsPageContent: React.FC<IProps> = ({ searchResponse, isMobile }) => {
               lg={3}
               className="desktop-facets-col"
             >
-              <FacetContainer />
+              {showFacets && <FacetContainer />}
             </StyledResultsCol>
           )}
           <Col xs={12} sm={12} md={9} lg={9} xl={9} xxl={9}>
