@@ -7,6 +7,15 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Added top level error boundary as a last resort ([#1102](https://github.com/project-lux/lux-frontend/issues/1102)).
+- Added top level error boundary as a last resort ([#1102](https://github.com/project-lux/lux-frontend/issues/1102)).
+
+### Fixed
+
+- Fixed existing error boundaries ([#1102](https://github.com/project-lux/lux-frontend/issues/1102)).
+
+### Changed
+
+- Changed useApiText error handling of input values ([#1133](https://github.com/project-lux/lux-frontend/issues/1133)).
 
 ### Fixed
 
