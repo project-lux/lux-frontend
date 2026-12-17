@@ -10,12 +10,12 @@ import LuxOverlay from '../common/LuxOverlay'
 import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import StyledHr from '../../styles/shared/Hr'
 
-interface IApiText {
+interface ICarriesProps {
   entity: IEntity
   defaultLength?: number
 }
 
-const Carries: React.FC<IApiText> = ({ entity, defaultLength = 5 }) => {
+const Carries: React.FC<ICarriesProps> = ({ entity, defaultLength = 5 }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )

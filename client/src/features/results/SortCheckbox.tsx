@@ -2,7 +2,7 @@ import React from 'react'
 
 import StyledCheckbox from '../../styles/features/facets/Checkbox'
 
-interface IProps {
+interface ISortCheckboxProps {
   value: string
   option: string
   name: 'By' | 'Direction'
@@ -10,7 +10,7 @@ interface IProps {
   selected?: string
 }
 
-const SortCheckbox: React.FC<IProps> = ({
+const SortCheckbox: React.FC<ISortCheckboxProps> = ({
   value,
   option,
   name,

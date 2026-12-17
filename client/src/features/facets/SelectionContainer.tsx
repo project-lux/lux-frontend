@@ -52,13 +52,13 @@ const StyledClearAllButton = styled.button`
   }
 `
 
-interface IProps {
+interface ISelectionContainerProps {
   facetQuery: ICriteria | null
   scope: string
   selectedFacets: Map<string, Set<string>> | null
 }
 
-const SelectionContainer: React.FC<IProps> = ({
+const SelectionContainer: React.FC<ISelectionContainerProps> = ({
   facetQuery,
   scope,
   selectedFacets,

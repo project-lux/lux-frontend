@@ -2,12 +2,12 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface IEntityPageSectionProps {
   $borderTopLeftRadius?: string
   $borderTopRightRadius?: string
 }
 
-const EntityPageSection = styled.div<IProps>`
+const EntityPageSection = styled.div<IEntityPageSectionProps>`
   background: ${theme.color.white};
   box-shadow: 1px 1px 5px ${theme.color.black20};
   border-top-left-radius: ${(props) =>

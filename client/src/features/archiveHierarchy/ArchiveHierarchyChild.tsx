@@ -32,6 +32,13 @@ const StyledCol = styled(Col)`
   }
 `
 
+interface IArchiveHierarchyChildProps {
+  child: string
+  skipApiCalls: boolean
+  ancestors: Array<{ id: string; childrenHalLink: string | null }>
+  currentEntity: IEntity
+}
+
 /**
  * Renders the child within the hierarchy
  * @param {string} child the child entity being processed
@@ -40,12 +47,12 @@ const StyledCol = styled(Col)`
  * @param {IEntity} currentEntity the currently view entity data
  * @returns {JSX.Element}
  */
-const ArchiveHierarchyChild: React.FC<{
-  child: string
-  skipApiCalls: boolean
-  ancestors: Array<{ id: string; childrenHalLink: string | null }>
-  currentEntity: IEntity
-}> = ({ child, skipApiCalls, ancestors, currentEntity }) => {
+const ArchiveHierarchyChild: React.FC<IArchiveHierarchyChildProps> = ({
+  child,
+  skipApiCalls,
+  ancestors,
+  currentEntity,
+}) => {
   const [open, setOpen] = useState<boolean>(false)
   const { pathname } = useLocation()
 

@@ -31,12 +31,12 @@ const StyledButton = styled.button`
   padding: 0px;
 `
 
-interface ISelected {
+interface IMobileSortSelectionProps {
   selectedSort: string
   selectedDirection: string
 }
 
-const MobileSortSelection: React.FC<ISelected> = ({
+const MobileSortSelection: React.FC<IMobileSortSelectionProps> = ({
   selectedSort,
   selectedDirection,
 }) => {

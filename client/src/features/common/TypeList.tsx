@@ -6,11 +6,11 @@ import StyledDd from '../../styles/shared/DescriptionDetail'
 
 import RecordLink from './RecordLink'
 
-interface IProps {
+interface ITypeListProps {
   types: string[]
 }
 
-const TypeList: React.FC<IProps> = ({ types }) => (
+const TypeList: React.FC<ITypeListProps> = ({ types }) => (
   <Row>
     <Col>
       <StyledDt data-testid="types-label">Categorized As</StyledDt>

@@ -16,7 +16,7 @@ import { AI_REFINEMENT_PARAM } from '../../config/aiAssistedSearch/variables'
 
 import Navigation from './Navigation'
 
-interface IProps {
+interface IResultsSearchContainerProps {
   isAdvancedSearch: boolean
   urlParams: URLSearchParams
   queryString: string
@@ -24,7 +24,7 @@ interface IProps {
   isSwitchToSimpleSearch: boolean
 }
 
-const ResultsSearchContainer: React.FC<IProps> = ({
+const ResultsSearchContainer: React.FC<IResultsSearchContainerProps> = ({
   isAdvancedSearch,
   urlParams,
   queryString,

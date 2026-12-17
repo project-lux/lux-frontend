@@ -48,13 +48,21 @@ const StyledDiv = styled.div`
   }
 `
 
-const RelatedListRow: React.FC<{
+interface IRelatedListRowProps {
   activeAccordion: boolean
   uri: string
   results: IRelatedListResults
   index: number
   title: string
-}> = ({ activeAccordion, uri, results, index, title }) => {
+}
+
+const RelatedListRow: React.FC<IRelatedListRowProps> = ({
+  activeAccordion,
+  uri,
+  results,
+  index,
+  title,
+}) => {
   const { pathname } = useLocation()
   const pageScope = pathname.replace('/view/', '').split('/')
   const isDevEnvironment = pathname.includes('lux-front-dev')

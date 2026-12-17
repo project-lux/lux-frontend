@@ -9,12 +9,12 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 
 import WhatIsLux from './WhatIsLux'
 
-interface IProps {
+interface IHeroImageSectionProps {
   data: ICmsResponse
   unit: UnitCode
 }
 
-const HeroImageSection: React.FC<IProps> = ({ data, unit }) => {
+const HeroImageSection: React.FC<IHeroImageSectionProps> = ({ data, unit }) => {
   // Pick the random hero image once so it stays the same across re-renders
   const [imageData] = useState(() => {
     const parser = new CmsResponseParser(data)

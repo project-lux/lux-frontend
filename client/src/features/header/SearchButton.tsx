@@ -18,10 +18,15 @@ const SearchImg = styled.img`
   float: left;
 `
 
-const SearchButton: React.FC<{
+interface ISearchButtonProps {
   displaySearch: boolean
   setIsSearchOpen: (isSearchOpen: boolean) => void
-}> = ({ displaySearch, setIsSearchOpen }) => (
+}
+
+const SearchButton: React.FC<ISearchButtonProps> = ({
+  displaySearch,
+  setIsSearchOpen,
+}) => (
   <StyledButton
     type="button"
     aria-label={displaySearch ? 'Close Search' : 'Open Search'}

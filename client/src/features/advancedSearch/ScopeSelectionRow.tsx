@@ -27,7 +27,11 @@ import { ResultsTab } from '../../types/ResultsTab'
 
 import DescriptiveText from './DescriptiveText'
 
-const StyledRow = styled(Row)<{ showConnectingLine: boolean }>`
+interface IStyledRowProps {
+  showConnectingLine: boolean
+}
+
+const StyledRow = styled(Row)<IStyledRowProps>`
   ${({ showConnectingLine }) =>
     showConnectingLine &&
     `

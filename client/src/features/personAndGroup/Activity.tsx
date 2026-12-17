@@ -6,15 +6,21 @@ import RecordLink from '../common/RecordLink'
 import StyledDataRow from '../../styles/shared/DataRow'
 import { ErrorFallback } from '../error/ErrorFallback'
 
-interface IEntity {
-  data: Array<Record<string, string>>
-}
-
-const ActivityColumn: React.FC<{
+interface IActivityColumnProps {
   type: string
   dates: string
   location: string
-}> = ({ type, dates, location }) => (
+}
+
+interface IActivityProps {
+  data: Array<Record<string, string>>
+}
+
+const ActivityColumn: React.FC<IActivityColumnProps> = ({
+  type,
+  dates,
+  location,
+}) => (
   <Col xs={12} className="d-inline-flex">
     <dd>
       {type !== '' && <RecordLink url={type} />}
@@ -32,7 +38,7 @@ const ActivityColumn: React.FC<{
   </Col>
 )
 
-const Activity: React.FC<IEntity> = ({ data }) => (
+const Activity: React.FC<IActivityProps> = ({ data }) => (
   <StyledDataRow
     className="row"
     id="group-activity"

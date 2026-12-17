@@ -11,7 +11,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 
 import RelatedListRow from './RelatedListRow'
 
-interface IProps {
+interface IRelatedListProps {
   activeAccordion: boolean
   results: IRelatedListResults
   halLinkUrl: string
@@ -22,7 +22,7 @@ interface IProps {
   }
 }
 
-const RelatedList: React.FC<IProps> = ({
+const RelatedList: React.FC<IRelatedListProps> = ({
   activeAccordion,
   results,
   halLinkUrl,

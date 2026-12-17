@@ -9,11 +9,11 @@ import WebPages from '../common/WebPages'
 import StyledHr from '../../styles/shared/Hr'
 import StyledH2 from '../../styles/shared/H2'
 
-interface IProps {
+interface IAboutProps {
   entity: IPlace
 }
 
-const About: React.FC<IProps> = ({ entity }) => {
+const About: React.FC<IAboutProps> = ({ entity }) => {
   const place = new PlaceParser(entity)
   const aboutData = place.getAboutData()
 

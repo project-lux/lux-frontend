@@ -28,14 +28,23 @@ const HoverableRow = styled(Row)`
   }
 `
 
-const ListRow: React.FC<{
+interface IListRowProps {
   halLinkConfig: ITimelineHalLinks
   data: ITimelinesTransformed
   year: string
   halLink: string
   registerLink: (index: number, el: HTMLAnchorElement | null) => void
   linkIndex: number
-}> = ({ halLinkConfig, data, year, halLink, registerLink, linkIndex }) => {
+}
+
+const ListRow: React.FC<IListRowProps> = ({
+  halLinkConfig,
+  data,
+  year,
+  halLink,
+  registerLink,
+  linkIndex,
+}) => {
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,
   )

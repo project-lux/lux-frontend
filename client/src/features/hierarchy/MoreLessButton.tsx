@@ -7,12 +7,12 @@ import {
   addShowMore,
 } from '../../redux/slices/hierarchySlice'
 
-interface IProps {
+interface IMoreLessButtonProps {
   parentsArrayLength: number
   displayLength: number
 }
 
-const MoreLessButton: React.FC<IProps> = ({
+const MoreLessButton: React.FC<IMoreLessButtonProps> = ({
   parentsArrayLength,
   displayLength,
 }) => {

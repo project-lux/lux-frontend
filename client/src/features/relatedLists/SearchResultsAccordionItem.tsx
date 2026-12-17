@@ -9,7 +9,7 @@ import StyledAccordionButton from '../../styles/features/relatedLists/AccordionB
 
 import SearchResultRelatedList from './SearchResultRelatedList'
 
-interface IProps {
+interface ISearchResultsAccordionItemProps {
   searchTermConfig: IHalLink
   halLinkFromData: string
   index: number
@@ -22,11 +22,9 @@ interface IProps {
  * @param {number} index the array index of the current HAL link
  * @returns {JSX.Element}
  */
-const SearchResultsAccordionItem: React.FC<IProps> = ({
-  searchTermConfig,
-  halLinkFromData,
-  index,
-}) => {
+const SearchResultsAccordionItem: React.FC<
+  ISearchResultsAccordionItemProps
+> = ({ searchTermConfig, halLinkFromData, index }) => {
   const [activeAccordion, setActiveAccordion] = useState(false)
   const { title, halLinkName, tab } = searchTermConfig
   const searchTerm = halLinkName.replace('lux:', '')

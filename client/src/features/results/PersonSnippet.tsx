@@ -21,7 +21,7 @@ import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
 import SnippetHeader from './SnippetHeader'
 
-interface ISearchData {
+interface IPersonSnippetProps {
   uri: string
   view: string
   totalResults?: number
@@ -30,7 +30,7 @@ interface ISearchData {
   titleOfTabbedContent?: string
 }
 
-const PersonSnippet: React.FC<ISearchData> = ({
+const PersonSnippet: React.FC<IPersonSnippetProps> = ({
   uri,
   view,
   totalResults,

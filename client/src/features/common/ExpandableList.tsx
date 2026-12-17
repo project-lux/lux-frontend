@@ -7,7 +7,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import StyledHr from '../../styles/shared/Hr'
 import { getListItemKey } from '../../lib/util/ui'
 
-interface IList {
+interface IExpandableListProps {
   children: any
   length?: number
   className?: string
@@ -24,7 +24,7 @@ interface IList {
  * @param {string} itemSpacing optional; determines the margins between child elements
  * @returns {JSX.Element}
  */
-const ExpandableList: React.FC<IList> = ({
+const ExpandableList: React.FC<IExpandableListProps> = ({
   children,
   length = 20,
   className = 'col-md-9',

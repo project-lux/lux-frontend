@@ -28,7 +28,7 @@ import { toggleRelationship } from '../../lib/parse/timeline/timelineGraphHelper
 import CustomTooltip from './CustomTooltip'
 import CustomLegend from './CustomLegend'
 
-interface IProps {
+interface IGraphProps {
   timelineData: ITimelinesTransformed
   halLinkConfig: ITimelineHalLinks
   yearsArray: Array<string>
@@ -71,7 +71,7 @@ export const getInitialState = (
   animation: true,
 })
 
-const Graph: React.FC<IProps> = ({
+const Graph: React.FC<IGraphProps> = ({
   timelineData,
   halLinkConfig,
   yearsArray,

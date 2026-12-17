@@ -16,7 +16,7 @@ import { formatHalLink } from '../../lib/parse/search/queryParser'
 
 import ArchiveHierarchyChild from './ArchiveHierarchyChild'
 
-interface IProps {
+interface IArchiveHierarchyContainerProps {
   entityData: {
     entity: IEntity
     currentPageWithinParentResultsHalLink: null | string
@@ -26,7 +26,7 @@ interface IProps {
   halLinkTitle?: string
 }
 
-const ArchiveHierarchyContainer: React.FC<IProps> = ({
+const ArchiveHierarchyContainer: React.FC<IArchiveHierarchyContainerProps> = ({
   entityData,
   objectsWithImagesHalLink,
   currentEntityIsArchive = false,

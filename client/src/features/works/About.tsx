@@ -21,11 +21,11 @@ import StyledH2 from '../../styles/shared/H2'
 import DetailedLinkContainer from './DetailedLinkContainer'
 import AboutSubsection from './AboutSubsection'
 
-interface IObject {
+interface IAboutProps {
   entity: IEntity
 }
 
-const About: React.FC<IObject> = ({ entity }) => {
+const About: React.FC<IAboutProps> = ({ entity }) => {
   const work = new WorkParser(entity)
   const aboutData = work.getAboutData()
 

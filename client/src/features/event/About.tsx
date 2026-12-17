@@ -18,11 +18,11 @@ import StyledHr from '../../styles/shared/Hr'
 import ClassContainer from '../common/ClassContainer'
 import StyledH2 from '../../styles/shared/H2'
 
-interface IProps {
+interface IAboutProps {
   entity: IEntity
 }
 
-const About: React.FC<IProps> = ({ entity }) => {
+const About: React.FC<IAboutProps> = ({ entity }) => {
   const event = new EventParser(entity)
   const aboutData = event.getAboutData()
 
@@ -121,7 +121,7 @@ const About: React.FC<IProps> = ({ entity }) => {
           <React.Fragment>
             <StyledHr width="100%" className="eventIdentifiersHr" />
             <h3>Identifiers</h3>
-            <IdentifiersList identifiers={identifiers} expandIdentiferColumn />
+            <IdentifiersList identifiers={identifiers} expandIdentifierColumn />
           </React.Fragment>
         )}
         {webPages.length > 0 && (

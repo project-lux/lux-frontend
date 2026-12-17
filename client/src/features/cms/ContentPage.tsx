@@ -10,7 +10,7 @@ import StyledEntityPageSection from '../../styles/shared/EntityPageSection'
 
 import ContentPageSideBar from './ContentPageSideBar'
 
-interface IProps {
+interface IContentPageProps {
   pageKey: PageKey
   pages: Map<string, string>
   testId: string
@@ -21,7 +21,11 @@ interface IProps {
  * @param {PageKey} pageKey the name of the page used for retrieving the CMS data
  * @returns {JSX.Element}
  */
-const ContentPage: React.FC<IProps> = ({ pageKey, pages, testId }) => {
+const ContentPage: React.FC<IContentPageProps> = ({
+  pageKey,
+  pages,
+  testId,
+}) => {
   const result = useGetPageQuery({ pageKey })
   let title = ''
   let body = ''

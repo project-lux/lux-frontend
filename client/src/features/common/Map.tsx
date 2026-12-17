@@ -19,13 +19,13 @@ const defaultIcon = new L.Icon({
   shadowUrl: defaultMarkerShadow,
 })
 
-interface IProps {
+interface IMapProps {
   config: IMapInput
   className: string
   mapContainerClassName?: string
 }
 
-const Map: React.FC<IProps> = ({
+const Map: React.FC<IMapProps> = ({
   config,
   className,
   mapContainerClassName,

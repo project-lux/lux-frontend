@@ -27,7 +27,7 @@ import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 import ProductionSnippet from './ProductionSnippet'
 import SnippetHeader from './SnippetHeader'
 
-interface ISearchData {
+interface IObjectSnippetProps {
   uri: string
   view: string
   totalResults?: number
@@ -36,7 +36,7 @@ interface ISearchData {
   titleOfTabbedContent?: string
 }
 
-const ObjectSnippet: React.FC<ISearchData> = ({
+const ObjectSnippet: React.FC<IObjectSnippetProps> = ({
   uri,
   view,
   totalResults,

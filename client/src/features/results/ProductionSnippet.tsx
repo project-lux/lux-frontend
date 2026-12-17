@@ -5,7 +5,7 @@ import StyledDt from '../../styles/shared/DescriptionTerm'
 import StyledDd from '../../styles/shared/DescriptionDetail'
 import RecordLink from '../common/RecordLink'
 
-interface IProducedBy {
+interface IProductionSnippetProps {
   agents: Array<string>
   date: string | null
   label: string
@@ -13,7 +13,7 @@ interface IProducedBy {
   locationLabel?: string
 }
 
-const ProductionSnippet: React.FC<IProducedBy> = ({
+const ProductionSnippet: React.FC<IProductionSnippetProps> = ({
   agents,
   date,
   label,

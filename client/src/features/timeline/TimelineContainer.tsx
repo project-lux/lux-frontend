@@ -17,6 +17,11 @@ import Hr from '../../styles/shared/Hr'
 
 import TimelineData from './TimelineData'
 
+interface ITimelineContainerProps {
+  halLinkConfig: ITimelineHalLinks
+  providedHalLinks: any
+}
+
 const StyledButtonCol = styled(Col)`
   justify-content: flex-start;
 
@@ -43,10 +48,10 @@ const getHalLinks = (
   return filteredHalLinks
 }
 
-const TimelineContainer: React.FC<{
-  halLinkConfig: ITimelineHalLinks
-  providedHalLinks: any
-}> = ({ halLinkConfig, providedHalLinks }) => {
+const TimelineContainer: React.FC<ITimelineContainerProps> = ({
+  halLinkConfig,
+  providedHalLinks,
+}) => {
   const links = getHalLinks(halLinkConfig, providedHalLinks)
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
   const timelineRef = useRef<HTMLDivElement>(null)

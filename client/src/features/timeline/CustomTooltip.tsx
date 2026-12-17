@@ -13,19 +13,19 @@ import theme from '../../styles/theme'
 import { useAppSelector } from '../../app/hooks'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 
-interface IProps {
+interface ICustomTooltipProps {
   active: boolean
   payload: any
   halLinkConfig: ITimelineHalLinks
 }
 
-interface ILinkProps {
+interface ITooltipLinkProps {
   obj: Record<string, any>
   tab: string
   searchQ: string
 }
 
-const TooltipLink: React.FC<ILinkProps> = ({ obj, tab, searchQ }) => {
+const TooltipLink: React.FC<ITooltipLinkProps> = ({ obj, tab, searchQ }) => {
   const [underline, setUnderline] = useState<boolean>(false)
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,
@@ -57,7 +57,7 @@ const TooltipLink: React.FC<ILinkProps> = ({ obj, tab, searchQ }) => {
   )
 }
 
-const CustomTooltip: React.FC<IProps> = ({
+const CustomTooltip: React.FC<ICustomTooltipProps> = ({
   active,
   payload,
   halLinkConfig,

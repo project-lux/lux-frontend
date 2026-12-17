@@ -9,7 +9,13 @@ import RecordLink from '../common/RecordLink'
 
 import SearchResultsLink from './SearchResultsLink'
 
-interface IProps {
+interface IQueryRelationsListRowProps {
+  activeAccordion: boolean
+  uri: string
+  index: number
+}
+
+interface ISearchResultRelatedListProps {
   activeAccordion: boolean
   url: string
   data: ISearchResults
@@ -17,11 +23,11 @@ interface IProps {
   scope?: string
 }
 
-const QueryRelationsListRow: React.FC<{
-  activeAccordion: boolean
-  uri: string
-  index: number
-}> = ({ activeAccordion, uri, index }) => {
+const QueryRelationsListRow: React.FC<IQueryRelationsListRowProps> = ({
+  activeAccordion,
+  uri,
+  index,
+}) => {
   const [recordLinkHas404, setRecordLinkHas404] = useState<boolean>(false)
 
   if (recordLinkHas404) {
@@ -48,7 +54,7 @@ const QueryRelationsListRow: React.FC<{
   )
 }
 
-const SearchResultRelatedList: React.FC<IProps> = ({
+const SearchResultRelatedList: React.FC<ISearchResultRelatedListProps> = ({
   activeAccordion,
   url,
   scope,

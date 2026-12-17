@@ -109,7 +109,7 @@ const StyledSearchBox = styled.div`
   }
 `
 
-const SearchBox: React.FC<{
+interface ISearchBoxProps {
   id: string
   submitForm: (event: React.FormEvent<HTMLFormElement>) => void
   isSearchLoading: boolean
@@ -120,7 +120,9 @@ const SearchBox: React.FC<{
   isResults?: boolean
   setIsError: (x: boolean) => void
   isSearchOpen?: boolean
-}> = ({
+}
+
+const SearchBox: React.FC<ISearchBoxProps> = ({
   id,
   submitForm,
   isSearchLoading,

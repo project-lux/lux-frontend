@@ -22,7 +22,7 @@ const StyledCheckbox = styled(Form.Check)<{ $relationshipColor?: string }>`
   }
 `
 
-interface IProps {
+interface ITimelineFiltersProps {
   id: string
   years: Array<string>
   startIndex: number
@@ -38,7 +38,7 @@ interface IProps {
  * The timeline's filter panel, shared by the graph and list views. Provides
  * keyboard and touch alternatives to the graph's Brush.
  */
-const TimelineFilters: React.FC<IProps> = ({
+const TimelineFilters: React.FC<ITimelineFiltersProps> = ({
   id,
   years,
   startIndex,

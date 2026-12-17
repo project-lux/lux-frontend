@@ -2,12 +2,12 @@ import styled from 'styled-components'
 
 import theme from '../../theme'
 
-interface IProps {
+interface IStyledTextValueProps {
   $displayType: string
   $itemSpacing: string
 }
 
-export const StyledTextValue = styled.div<IProps>`
+export const StyledTextValue = styled.div<IStyledTextValueProps>`
   dd {
     display: ${(props) => props.$displayType};
     overflow-wrap: break-word;

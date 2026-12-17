@@ -3,7 +3,7 @@ import React, { RefObject } from 'react'
 import TimelineParser from '../../lib/parse/timeline/TimelineParser'
 import SecondaryButton from '../../styles/shared/SecondaryButton'
 
-interface IProps {
+interface ITimelineFilterToolbarProps {
   panelId: string
   filtersOpen: boolean
   toggleRef: RefObject<HTMLButtonElement | null>
@@ -22,7 +22,7 @@ interface IProps {
  * Stays visible while the filter panel is hidden, so the active filters are
  * always shown and announced in both the graph and list views.
  */
-const TimelineFilterToolbar: React.FC<IProps> = ({
+const TimelineFilterToolbar: React.FC<ITimelineFilterToolbarProps> = ({
   panelId,
   filtersOpen,
   toggleRef,

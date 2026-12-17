@@ -3,12 +3,12 @@ import styled from 'styled-components'
 
 import theme from '../../theme'
 
-interface IProps {
+interface IStyledContainerProps {
   $asBodyBorderTopLeftRadius?: string
   $helpTextBorderTopRightRadius?: string
 }
 
-export const StyledContainer = styled(Col)<IProps>`
+export const StyledContainer = styled(Col)<IStyledContainerProps>`
   padding-top: 1rem;
   padding-bottom: 1rem;
   height: auto;

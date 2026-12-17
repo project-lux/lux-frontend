@@ -23,7 +23,7 @@ import {
 import { useAppSelector } from '../../app/hooks'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 
-interface IProps {
+interface IListItemProps {
   activeAccordion: boolean
   uri: string
   count: number
@@ -45,7 +45,7 @@ const StyledRow = styled(Row)`
   }
 `
 
-const ListItem: React.FC<IProps> = ({
+const ListItem: React.FC<IListItemProps> = ({
   activeAccordion,
   uri,
   count,

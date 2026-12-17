@@ -12,7 +12,7 @@ import {
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 import { useAppSelector } from '../../app/hooks'
 
-interface ILinkParams {
+interface IRelatedListSearchLinkProps {
   scope: string
   criteria: IAdvancedSearchState
   id: string
@@ -21,7 +21,7 @@ interface ILinkParams {
   label?: string
 }
 
-const RelatedListSearchLink: React.FC<ILinkParams> = ({
+const RelatedListSearchLink: React.FC<IRelatedListSearchLinkProps> = ({
   scope,
   criteria,
   id,

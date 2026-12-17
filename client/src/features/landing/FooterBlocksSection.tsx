@@ -7,11 +7,11 @@ import { LandingPageParser } from '../../lib/parse/cms/LandingPageParser'
 import StyledFooterBlocksSection from '../../styles/features/landing/FooterBlocksSection'
 import StyledHr from '../../styles/shared/Hr'
 
-interface IProps {
+interface IFooterBlocksSectionProps {
   data: ICmsResponse
 }
 
-const FooterBlocksSection: React.FC<IProps> = ({ data }) => {
+const FooterBlocksSection: React.FC<IFooterBlocksSectionProps> = ({ data }) => {
   const parser = new CmsResponseParser(data)
   const content = parser.getLandingPage()
   const landingPageParser = new LandingPageParser(content)

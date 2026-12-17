@@ -8,10 +8,14 @@ import TextValue from './TextValue'
 import ExpandableList from './ExpandableList'
 import TextLabel from './TextLabel'
 
+interface IWebPagesProps {
+  webPages: Array<string>
+}
+
 /**
  * @param {Array<string>} webPages IEntity representing a LUX document
  */
-const WebPages: React.FC<{ webPages: Array<string> }> = ({ webPages }) => {
+const WebPages: React.FC<IWebPagesProps> = ({ webPages }) => {
   if (webPages.length > 0) {
     return (
       <React.Fragment>

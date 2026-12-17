@@ -7,7 +7,7 @@ import theme from '../../styles/theme'
 import SecondaryButton from '../../styles/shared/SecondaryButton'
 import LoadingSpinner from '../common/LoadingSpinner'
 
-interface IProps {
+interface IMobileTabButtonProps {
   estimate: number | string
   icon: string
   tab: string
@@ -18,7 +18,7 @@ interface IProps {
   isCurrentTab?: boolean
 }
 
-const MobileTabButton: React.FC<IProps> = ({
+const MobileTabButton: React.FC<IMobileTabButtonProps> = ({
   estimate,
   icon,
   tab,

@@ -6,12 +6,12 @@ import EntityParser from '../../lib/parse/data/EntityParser'
 import config from '../../config/config'
 import RecordLink from '../common/RecordLink'
 
-interface ILinkData {
+interface IDetailedLinkProps {
   uri: string
 }
 
 // Show an expandable list of links with a label in the left column
-const DetailedLink: React.FC<ILinkData> = ({ uri }) => {
+const DetailedLink: React.FC<IDetailedLinkProps> = ({ uri }) => {
   const { data, isSuccess, isLoading, isError } = useGetItemQuery({
     uri: stripYaleIdPrefix(uri),
     profile: 'results',

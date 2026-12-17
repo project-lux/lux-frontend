@@ -14,12 +14,16 @@ import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
 import ArchiveHierarchyChild from './ArchiveHierarchyChild'
 
-const ArchiveHierarchyChildrenContainer: React.FC<{
+interface IArchiveHierarchyChildrenContainerProps {
   skipApiCalls?: boolean
   ancestors: Array<{ id: string; childrenHalLink: string | null }>
   objectOrSetMemberOfSet: string
   currentEntity: IEntity
-}> = ({
+}
+
+const ArchiveHierarchyChildrenContainer: React.FC<
+  IArchiveHierarchyChildrenContainerProps
+> = ({
   skipApiCalls = false,
   ancestors,
   objectOrSetMemberOfSet,

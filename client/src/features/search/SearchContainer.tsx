@@ -31,7 +31,7 @@ import SearchBox from './SearchBox'
 import ErrorMessage from './ErrorMessage'
 import AdvancedSearchLink from './AdvancedSearchLink'
 
-interface IProps {
+interface ISearchContainerProps {
   className: string
   id: string
   bgColor: string
@@ -46,7 +46,7 @@ interface IProps {
 
 export const MAX_WORDS = 100
 
-const SearchContainer: React.FC<IProps> = ({
+const SearchContainer: React.FC<ISearchContainerProps> = ({
   className,
   id,
   bgColor,

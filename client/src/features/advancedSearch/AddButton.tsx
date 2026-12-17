@@ -5,7 +5,7 @@ import { addNewGroupChild } from '../../redux/slices/advancedSearchSlice'
 import { addSelectedHelpText } from '../../redux/slices/helpTextSlice'
 import StyledAddButton from '../../styles/features/advancedSearch/AddButton'
 
-interface IAddButton {
+interface IAddButtonProps {
   stateId: string
   ariaLabel: string
 }
@@ -16,7 +16,7 @@ interface IAddButton {
  * @param {string} ariaLabel string to be used for aria-label value of the button
  * @returns {JSX.Element}
  */
-const AddButton: React.FC<IAddButton> = ({ stateId, ariaLabel }) => {
+const AddButton: React.FC<IAddButtonProps> = ({ stateId, ariaLabel }) => {
   const dispatch = useAppDispatch()
   const handleAddRow = (): void => {
     dispatch(addSelectedHelpText({ value: 'fieldSelectRow' }))

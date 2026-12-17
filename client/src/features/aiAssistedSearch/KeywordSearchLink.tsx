@@ -6,12 +6,12 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 import { scopeToTabTranslation } from '../../config/searchTypes'
 import AiDisambigationParser from '../../lib/ai/AiDisambigationParser'
 
-interface IProps {
+interface IKeywordSearchLinkProps {
   keywordSearchFromDisambiguation: IAiDisambiguation
   resetDisambiguation: () => void
 }
 
-const KeywordSearchLink: React.FC<IProps> = ({
+const KeywordSearchLink: React.FC<IKeywordSearchLinkProps> = ({
   keywordSearchFromDisambiguation,
   resetDisambiguation,
 }) => {

@@ -2,11 +2,7 @@ import styled from 'styled-components'
 
 import theme from '../../theme'
 
-interface IProps {
-  border?: string
-}
-
-const ResultsIconSvg = styled.object<IProps>`
+const ResultsIconSvg = styled.object`
   position: relative;
   border-radius: 1px;
   padding: 3px;

@@ -10,7 +10,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import ObjectsContainer from './ObjectsContainer'
 import Tabs from './Tabs'
 
-interface IRelated {
+interface IRelatedObjectsWorksAndCollectionsProps {
   links: Record<string, { href: string }> | undefined
   relationships: IHalLinks
   type: string
@@ -58,11 +58,9 @@ const tabsChildren = (
     })
     .filter((entry) => entry !== null) as Array<JSX.Element>
 
-const RelatedObjectsWorksAndCollections: React.FC<IRelated> = ({
-  links,
-  relationships,
-  type,
-}) => {
+const RelatedObjectsWorksAndCollections: React.FC<
+  IRelatedObjectsWorksAndCollectionsProps
+> = ({ links, relationships, type }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )

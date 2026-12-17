@@ -25,7 +25,7 @@ import MonthDropdown from '../dates/MonthDropdown'
 import AdvancedSearchDropdown from './Dropdown'
 import DescriptiveText from './DescriptiveText'
 
-interface IDateInput {
+interface IDateInputProps {
   label: string
   currentValue: string
   field: string
@@ -44,7 +44,7 @@ interface IDateInput {
  * @param {string} ariaLabel label for aria-label for the AdvancedSearchDropdown
  * @returns {JSX.Element}
  */
-const DateInput: React.FC<IDateInput> = ({
+const DateInput: React.FC<IDateInputProps> = ({
   label,
   currentValue,
   field,
@@ -85,7 +85,7 @@ const DateInput: React.FC<IDateInput> = ({
   }
 
   const comparatorsId = `comparators-options-${stateId}`
-  const rangeId = `comparators-options-${stateId}`
+  const rangeId = `range-options-${stateId}`
 
   return (
     <div
@@ -132,7 +132,7 @@ const DateInput: React.FC<IDateInput> = ({
           dropdownHeaderText="Select a date"
           ariaLabel="Select a date"
           selected={isDayOrMonthToLuxNumberAsString(day)}
-          id="month-selection"
+          id="day-selection"
         />
         <label htmlFor="year-input" hidden>
           Year

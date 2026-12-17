@@ -10,6 +10,10 @@ import config from '../../config/config'
 
 import UV from './UV'
 
+interface IWikiDataImageViewerProps {
+  entity: IEntity
+}
+
 /**
  * Extracts the WikiMedia Commons image from the LUX document by looking
  * for a digital access point URI that follows the WikiMedia pattern,
@@ -19,7 +23,9 @@ import UV from './UV'
  * server.
  * @param {entity: IEntity} - an IEntity representing a LUX document
  */
-const WikiDataImageViewer: React.FC<{ entity: IEntity }> = ({ entity }) => {
+const WikiDataImageViewer: React.FC<IWikiDataImageViewerProps> = ({
+  entity,
+}) => {
   const element = new EntityParser(entity)
   const imageReps = element.getImages()
 

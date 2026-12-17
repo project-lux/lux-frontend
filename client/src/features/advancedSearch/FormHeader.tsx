@@ -37,18 +37,26 @@ const StyledH3 = styled.h3`
   line-height: 24px;
   font-weight: 500;
 `
+
+interface IFormHeaderProps {
+  handleResetForm?: () => void
+  tab: string
+  currentSearchScope?: string
+  originalSearchString: string | null
+}
+
 /**
  * The header to be displayed for the advanced search.
  * @param {string} tab the scope of the parent object
  * @param {string | null} originalSearchString the original search string entered by the user
  * @returns {JSX.Element}
  */
-const FormHeader: React.FC<{
-  handleResetForm?: () => void
-  tab: string
-  currentSearchScope?: string
-  originalSearchString: string | null
-}> = ({ tab, originalSearchString, handleResetForm, currentSearchScope }) => {
+const FormHeader: React.FC<IFormHeaderProps> = ({
+  tab,
+  originalSearchString,
+  handleResetForm,
+  currentSearchScope,
+}) => {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const { pathname, search } = useLocation()

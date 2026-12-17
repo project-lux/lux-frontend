@@ -29,14 +29,14 @@ import theme from '../../styles/theme'
 import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import { AI_REFINEMENT_PARAM } from '../../config/aiAssistedSearch/variables'
 
-interface INavigation {
+interface INavigationProps {
   urlParams: URLSearchParams
   criteria: any
   search: string
   isSwitchToSimpleSearch: boolean
 }
 
-const Navigation: React.FC<INavigation> = ({
+const Navigation: React.FC<INavigationProps> = ({
   urlParams,
   criteria,
   search,

@@ -10,7 +10,7 @@ import { StyledInput } from '../../styles/features/advancedSearch/Input'
 
 import AdvancedSearchDropdown from './Dropdown'
 
-interface IRangeInput {
+interface IRangeInputProps {
   label: string
   currentValue: string
   field: string
@@ -29,7 +29,7 @@ interface IRangeInput {
  * @param {string} ariaLabel label for aria-label for the AdvancedSearchDropdown
  * @returns {JSX.Element}
  */
-const RangeInput: React.FC<IRangeInput> = ({
+const RangeInput: React.FC<IRangeInputProps> = ({
   label,
   currentValue,
   field,

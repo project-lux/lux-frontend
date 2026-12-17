@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react'
 
-interface IProps {
+interface ICustomLegendProps {
   payload: any
   activeLegend: string | null
   selectedRelationships: Array<string>
@@ -10,7 +10,7 @@ interface IProps {
   handleOnHover: (value: string | null) => void
 }
 
-const CustomLegend: React.FC<IProps> = ({
+const CustomLegend: React.FC<ICustomLegendProps> = ({
   payload,
   activeLegend,
   selectedRelationships,

@@ -4,14 +4,14 @@ import StyledDataRow from '../../styles/shared/DataRow'
 
 import TextLabel from './TextLabel'
 
-interface IContainer {
+interface ITextContainerProps {
   children: JSX.Element | Array<JSX.Element>
   label?: string | undefined
   additionalClassName?: string
   textLabelClassName?: string
 }
 
-const TextContainer: React.FC<IContainer> = ({
+const TextContainer: React.FC<ITextContainerProps> = ({
   label,
   children,
   additionalClassName = '',

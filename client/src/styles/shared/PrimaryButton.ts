@@ -3,12 +3,12 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface IPrimaryButtonProps {
   padding?: string
   borderRadius?: string
 }
 
-const PrimaryButton = styled(Button)<IProps>`
+const PrimaryButton = styled(Button)<IPrimaryButtonProps>`
   background-color: ${theme.color.primary.teal};
   color: ${theme.color.white};
   border-radius: ${({ borderRadius }) => borderRadius || '10px'};

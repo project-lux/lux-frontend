@@ -10,7 +10,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 import EntityParser from '../../lib/parse/data/EntityParser'
 import config from '../../config/config'
 
-interface IProps {
+interface ISnippetHeaderProps {
   data: any
   snippetData: JSX.Element
   className: string
@@ -19,7 +19,7 @@ interface IProps {
   titleOfTabbedContent?: string
 }
 
-const SnippetHeader: React.FC<IProps> = ({
+const SnippetHeader: React.FC<ISnippetHeaderProps> = ({
   data,
   snippetData,
   className,

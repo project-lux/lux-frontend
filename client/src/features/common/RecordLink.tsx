@@ -9,7 +9,7 @@ import config from '../../config/config'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 import theme from '../../styles/theme'
 
-interface ISearchData {
+interface IRecordLinkProps {
   url: string
   linkCategory?: string
   returns404?: (x: boolean) => void
@@ -37,7 +37,7 @@ const StyledLink = styled(Link)`
   }
 `
 
-const RecordLink: React.FC<ISearchData> = ({
+const RecordLink: React.FC<IRecordLinkProps> = ({
   url,
   linkCategory,
   returns404,

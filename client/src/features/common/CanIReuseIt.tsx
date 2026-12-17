@@ -13,12 +13,12 @@ import TextNote from './TextNote'
 import Tooltip from './Tooltip'
 import InternalLink from './InternalLink'
 
-interface IProps {
+interface ICanIReuseItProps {
   entity: IEntity
   entityType: 'object' | 'work'
 }
 
-const CanIReuseIt: React.FC<IProps> = ({ entity, entityType }) => {
+const CanIReuseIt: React.FC<ICanIReuseItProps> = ({ entity, entityType }) => {
   // get work specific data
   let subjectTo: Array<{ url: string; text: string }> = []
   if (entityType === 'work') {

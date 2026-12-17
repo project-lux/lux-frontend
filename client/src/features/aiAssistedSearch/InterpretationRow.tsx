@@ -7,12 +7,18 @@ import { searchScope } from '../../config/searchTypes'
 import useApiText from '../../lib/hooks/useApiText'
 import { getLuxDataPrefix, getLuxProdDataPrefix } from '../../lib/util/prefix'
 
-interface IProps {
+interface IInterpretationValueProps {
+  value: string
+}
+
+interface IInterpretationRowProps {
   disambiguation: IAiDisambiguation
   currentTab?: string
 }
 
-const InterpretationValue: React.FC<{ value: string }> = ({ value }) => {
+const InterpretationValue: React.FC<IInterpretationValueProps> = ({
+  value,
+}) => {
   const location = useLocation()
   const updatedUri = value.replace(getLuxProdDataPrefix(), getLuxDataPrefix())
   const { value: interpretedValue, isReady } = useApiText({
@@ -26,7 +32,7 @@ const InterpretationValue: React.FC<{ value: string }> = ({ value }) => {
   return null
 }
 
-const InterpretationRow: React.FC<IProps> = ({
+const InterpretationRow: React.FC<IInterpretationRowProps> = ({
   disambiguation,
   currentTab,
 }) => {

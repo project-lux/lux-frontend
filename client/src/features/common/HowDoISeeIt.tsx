@@ -22,11 +22,11 @@ import ExternalLink from './ExternalLink'
 import NotesContainer from './NotesContainer'
 import LinkContainer from './LinkContainer'
 
-interface IProps {
+interface IHowDoISeeItProps {
   data: IEntity
 }
 
-const HowDoISeeIt: React.FC<IProps> = ({ data }) => {
+const HowDoISeeIt: React.FC<IHowDoISeeItProps> = ({ data }) => {
   const entity = new EntityParser(data)
   const accessStatement = entity.getAccessStatement()
   const links = [...entity.getAllSiteLinks(), ...entity.getHowDoISeeItLinks()]

@@ -10,7 +10,7 @@ import StyledAccordionButton from '../../styles/features/relatedLists/AccordionB
 
 import RelatedList from './RelatedList'
 
-interface IProps {
+interface IRelatedListAccordionItemProps {
   searchTermConfig: IHalLink
   halLinkFromData: string
   index: number
@@ -23,7 +23,7 @@ interface IProps {
  * @param {number} index the array index of the current HAL link
  * @returns {JSX.Element}
  */
-const RelatedListAccordionItem: React.FC<IProps> = ({
+const RelatedListAccordionItem: React.FC<IRelatedListAccordionItemProps> = ({
   searchTermConfig,
   halLinkFromData,
   index,

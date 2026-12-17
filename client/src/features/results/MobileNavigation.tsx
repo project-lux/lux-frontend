@@ -27,7 +27,7 @@ import { AI_REFINEMENT_PARAM } from '../../config/aiAssistedSearch/variables'
 
 import MobileTabButton from './MobileTabButton'
 
-interface IProps {
+interface IMobileNavigationProps {
   isSimpleSearch: boolean
   urlParams: URLSearchParams
   queryString: string
@@ -37,7 +37,7 @@ interface IProps {
   isSwitchToSimpleSearch: boolean
 }
 
-const MobileNavigation: React.FC<IProps> = ({
+const MobileNavigation: React.FC<IMobileNavigationProps> = ({
   urlParams,
   criteria,
   search,

@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Changed useApiText error handling of input values ([#1133](https://github.com/project-lux/lux-frontend/issues/1133)).
+- Changed the naming of types ([#1110](https://github.com/project-lux/lux-frontend/issues/1110)).
 
 ## v2.3.0 - 2026-12-07
 

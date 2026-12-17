@@ -3,12 +3,12 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface ICollapseButtonProps {
   $borderRadius?: string
   $marginTop?: string
 }
 
-const CollapseButton = styled(Button)<IProps>`
+const CollapseButton = styled(Button)<ICollapseButtonProps>`
   border: 1px solid ${theme.color.black};
   border-radius: ${(props) =>
     props.$borderRadius ? props.$borderRadius : '5px'};

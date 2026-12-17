@@ -6,15 +6,14 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 
 import TabButton from './TabButton'
 import MobileNavigation from './MobileNavigation'
-// import MobileNavigation from './MobileNavigation'
 
-interface ITabChildren {
+interface ITabsProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   children: Array<ReactElement<any> | null>
 }
 
 // Only used for the RelatedObjectsAndWorks component
-const Tabs: React.FC<ITabChildren> = ({ children }) => {
+const Tabs: React.FC<ITabsProps> = ({ children }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )

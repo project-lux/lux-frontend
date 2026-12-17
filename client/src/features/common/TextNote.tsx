@@ -6,7 +6,7 @@ import theme from '../../styles/theme'
 
 import LanguageSuperscript from './LanguageSuperscript'
 
-interface ITextNote {
+interface ITextNoteProps {
   content: string
   id: string
   language?: string
@@ -46,7 +46,7 @@ const StyledHtmlDiv = styled.div`
   }
 `
 
-const TextNote: React.FC<ITextNote> = ({
+const TextNote: React.FC<ITextNoteProps> = ({
   content,
   id,
   language,

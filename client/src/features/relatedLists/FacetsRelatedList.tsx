@@ -15,7 +15,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 
 import ListItem from './ListItem'
 
-interface IProps {
+interface IFacetsRelatedListProps {
   activeAccordion: boolean
   url: string
   searchTerm: string
@@ -27,7 +27,7 @@ interface IProps {
   setFacets: (x: IFacetsPagination) => void
 }
 
-const FacetsRelatedList: React.FC<IProps> = ({
+const FacetsRelatedList: React.FC<IFacetsRelatedListProps> = ({
   activeAccordion,
   url,
   searchTerm,

@@ -14,7 +14,7 @@ import { IHierarchy } from '../../redux/slices/hierarchySlice'
 import ListContainer from './ListContainer'
 import MoreLessButton from './MoreLessButton'
 
-interface IProps {
+interface IHierarchyContainerProps {
   entity: IPlace | IConcept
   halLink: IHalLink
   getParentUris: (entity: IPlace | IConcept) => Array<string>
@@ -36,7 +36,7 @@ const getHalLink = (
   return null
 }
 
-const HierarchyContainer: React.FC<IProps> = ({
+const HierarchyContainer: React.FC<IHierarchyContainerProps> = ({
   entity,
   halLink,
   getParentUris,

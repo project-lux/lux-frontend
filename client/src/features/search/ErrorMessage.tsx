@@ -1,9 +1,11 @@
 import React from 'react'
 import { Alert, Col, Row } from 'react-bootstrap'
 
-const ErrorMessgae: React.FC<{
+interface IErrorMessageProps {
   onClose: (close: boolean) => void
-}> = ({ onClose }) => (
+}
+
+const ErrorMessage: React.FC<IErrorMessageProps> = ({ onClose }) => (
   <Row className="d-flex justify-content-center">
     <Col xs={12} className="w-75">
       <Alert
@@ -19,4 +21,4 @@ const ErrorMessgae: React.FC<{
   </Row>
 )
 
-export default ErrorMessgae
+export default ErrorMessage

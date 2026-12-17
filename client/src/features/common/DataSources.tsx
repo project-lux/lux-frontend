@@ -11,7 +11,7 @@ import TextValue from './TextValue'
 import TextLabel from './TextLabel'
 import InternalLink from './InternalLink'
 
-interface IProps {
+interface IDataSourcesProps {
   entity: IEntity
 }
 
@@ -20,7 +20,7 @@ interface IProps {
  * @param {IEntity} entity the current entity
  * @returns {JSX.Element}
  */
-const DataSources: React.FC<IProps> = ({ entity }) => {
+const DataSources: React.FC<IDataSourcesProps> = ({ entity }) => {
   const element = new EntityParser(entity)
   const dataSources = element.getDataSources()
 

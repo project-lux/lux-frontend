@@ -6,8 +6,6 @@ import { ErrorBoundary } from 'react-error-boundary'
 import {
   relatedAccordions,
   timeline,
-  // relatedItems,
-  // locations,
   relatedObjectsAndWorks,
   hierarchyChildren,
 } from '../../config/conceptSearchTags'
@@ -19,8 +17,6 @@ import EntityHeader from '../common/EntityHeader'
 import FeedbackButton from '../common/FeedbackButton'
 import { ErrorFallback } from '../error/ErrorFallback'
 import RelatedObjectsWorksAndCollections from '../common/RelatedObjectsWorksAndCollections'
-// import Locations from '../common/Locations'
-// import WhatWeHave from '../common/WhatWeHave'
 import ConceptParser from '../../lib/parse/data/ConceptParser'
 import GenericBreadcrumbHierarchy from '../common/GenericBreadcrumbHierarchy'
 import {
@@ -35,7 +31,11 @@ import config from '../../config/config'
 
 import About from './About'
 
-const ConceptPage: React.FC<{ data: IConcept }> = ({ data }) => {
+interface IConceptPageProps {
+  data: IConcept
+}
+
+const ConceptPage: React.FC<IConceptPageProps> = ({ data }) => {
   const concept = new ConceptParser(data)
   const images = concept.getImages()
   const name = concept.getPrimaryName(config.aat.primaryName)
@@ -73,9 +73,6 @@ const ConceptPage: React.FC<{ data: IConcept }> = ({ data }) => {
               halLinkConfig={timeline}
               providedHalLinks={data._links}
             />
-            {/* {Object.keys(data._links).includes(locations.halLinkName) && (
-                  <Locations halLink={data._links[locations.halLinkName]} />
-                )} */}
             <Row className="my-3">
               <Col xs={12}>
                 <AccordionContainer

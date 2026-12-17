@@ -1,6 +1,6 @@
 import React from 'react'
 
-interface IDatesData {
+interface IDatesProps {
   start: string
   end: string
 }
@@ -11,7 +11,7 @@ interface IDatesData {
  * @param {string} end the end year
  * @returns {JSX.Element}
  */
-const Dates: React.FC<IDatesData> = ({ start, end }) => (
+const Dates: React.FC<IDatesProps> = ({ start, end }) => (
   <React.Fragment>
     {(start !== '' || end !== '') && (
       <span data-testid="start-end-dates">

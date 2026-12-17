@@ -10,7 +10,7 @@ import theme from '../../styles/theme'
 import { stripYaleIdPrefix } from '../../lib/parse/data/helper'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
-interface IProps {
+interface IImageThumbnailProps {
   imageInfo: IImages
   name: string
   linkUrl?: string
@@ -27,7 +27,11 @@ const popperConfig = {
   ],
 }
 
-const ImageThumbnail: React.FC<IProps> = ({ imageInfo, linkUrl, name }) => {
+const ImageThumbnail: React.FC<IImageThumbnailProps> = ({
+  imageInfo,
+  linkUrl,
+  name,
+}) => {
   const [show, setShow] = useState(false)
   const attribRef = useRef(null)
 

@@ -3,7 +3,7 @@ import { Form } from 'react-bootstrap'
 
 import { validateYearInput } from '../../lib/parse/timeline/timelineGraphHelper'
 
-interface IProps {
+interface ITimelineYearInputProps {
   id: string
   label: string
   field: 'start' | 'end'
@@ -19,7 +19,7 @@ interface IProps {
  * user presses Enter or leaves the field, so partially typed years are not
  * applied while typing. Invalid values are kept so they can be corrected.
  */
-const TimelineYearInput: React.FC<IProps> = ({
+const TimelineYearInput: React.FC<ITimelineYearInputProps> = ({
   id,
   label,
   field,

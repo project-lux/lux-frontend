@@ -16,7 +16,7 @@ import RemoveButton from './RemoveButton'
 import TextInput from './TextInput'
 import DescriptiveText from './DescriptiveText'
 
-interface IFieldSelectRow {
+interface IFieldSelectRowProps {
   stateId: string
   scope: string
   state: Record<string, any>
@@ -31,13 +31,15 @@ interface IFieldSelectRow {
  * Contains the components for selecting advanced search fields or entering a name string
  * @param {string} stateId current object's id
  * @param {string} scope the scope of the parent object
- * @param {boolean} state the current nested object within the advanced search state
- * @param {() => void} parentStateId id of the current nested object's parent object
- * @param {number} childInd optional; the array index of the object within a group
+ * @param {Record<string, any>} state the current nested object within the advanced search state
+ * @param {string} parentStateId id of the current nested object's parent object
+ * @param {string} rowBgColor background color of the row
+ * @param {('bg-white' | 'bg-light')} parentBgColor optional; background color of the parent row
+ * @param {number | undefined} childInd optional; the array index of the object within a group
  * @param {Array<Record<string, any>> | undefined} siblings optional; array containing the list of children in a group
  * @returns {JSX.Element}
  */
-const FieldSelectRow: React.FC<IFieldSelectRow> = ({
+const FieldSelectRow: React.FC<IFieldSelectRowProps> = ({
   stateId,
   scope,
   state,

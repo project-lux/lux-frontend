@@ -18,6 +18,13 @@ import Graph from './Graph'
 import TimelineFilters from './TimelineFilters'
 import TimelineFilterToolbar from './TimelineFilterToolbar'
 
+interface ITimelineDataProps {
+  display: string
+  sortedKeys: Array<string>
+  transformedData: ITimelinesTransformed | null
+  halLinkConfig: ITimelineHalLinks
+}
+
 // The filter panel sits beside the view on wider screens and above it on narrow ones
 const StyledLayout = styled.div`
   display: flex;
@@ -52,12 +59,12 @@ const StyledView = styled.div`
 
 const filtersPanelId = 'timeline-filters-panel'
 
-const TimelineData: React.FC<{
-  display: string
-  sortedKeys: Array<string>
-  transformedData: ITimelinesTransformed | null
-  halLinkConfig: ITimelineHalLinks
-}> = ({ display, sortedKeys, transformedData, halLinkConfig }) => {
+const TimelineData: React.FC<ITimelineDataProps> = ({
+  display,
+  sortedKeys,
+  transformedData,
+  halLinkConfig,
+}) => {
   // Add additional years that were not returned with the data.
   // Memoized so that changing the Brush range does not pass the graph a new array.
   const yearsRange = useMemo(

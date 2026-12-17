@@ -4,7 +4,7 @@ import TextValue from '../common/TextValue'
 import TextContainer from '../common/TextContainer'
 import LinkContainer from '../common/LinkContainer'
 
-interface IDatesData {
+interface IDatesProps {
   date: string
   place: string
   dateLabel: string
@@ -12,7 +12,7 @@ interface IDatesData {
   id: string
 }
 
-const Dates: React.FC<IDatesData> = ({
+const Dates: React.FC<IDatesProps> = ({
   date,
   place,
   dateLabel,

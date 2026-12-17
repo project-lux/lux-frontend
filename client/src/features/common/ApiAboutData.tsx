@@ -8,14 +8,14 @@ import { IOrderedItems } from '../../types/ISearchResults'
 
 import LinkContainer from './LinkContainer'
 
-interface IProps {
+interface IApiAboutDataProps {
   providedLinks: ILinks
   configuredLink: IHalLink
   expandColumns?: boolean
   itemSpacing?: 'double' | 'single'
 }
 
-const ApiAboutData: React.FC<IProps> = ({
+const ApiAboutData: React.FC<IApiAboutDataProps> = ({
   providedLinks,
   configuredLink,
   expandColumns = false,

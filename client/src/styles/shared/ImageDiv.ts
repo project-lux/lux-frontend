@@ -2,12 +2,12 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface IStyledImageDivProps {
   width?: string
   height?: string
 }
 
-const StyledImageDiv = styled.div<IProps>`
+const StyledImageDiv = styled.div<IStyledImageDivProps>`
   position: relative;
   width: ${(props) => props.width || '72px'};
   height: ${(props) => props.height || '72px'};

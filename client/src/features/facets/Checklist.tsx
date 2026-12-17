@@ -7,7 +7,7 @@ import { addLastSelectedFacet } from '../../redux/slices/facetsSlice'
 
 import Checkbox from './Checkbox'
 
-interface IFacets {
+interface IChecklistProps {
   criteria: ICriteria
   facetValues: IFacetsPagination
   facetSection: string
@@ -20,7 +20,7 @@ interface IFacets {
   setFacets: (x: IFacetsPagination) => void
 }
 
-const Checklist: React.FC<IFacets> = ({
+const Checklist: React.FC<IChecklistProps> = ({
   criteria,
   facetValues,
   facetSection,

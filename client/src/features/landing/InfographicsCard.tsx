@@ -1,14 +1,14 @@
 import React from 'react'
 import { Col, Row } from 'react-bootstrap'
 
-interface IProps {
+interface IInfographicsCardProps {
   icon: string
   number: number
   label: string
   dataTestId: string
 }
 
-const InfographicsCard: React.FC<IProps> = ({
+const InfographicsCard: React.FC<IInfographicsCardProps> = ({
   icon,
   number,
   label,

@@ -6,7 +6,7 @@ import TextContainer from '../common/TextContainer'
 import TextValue from '../common/TextValue'
 import StyledHr from '../../styles/shared/Hr'
 
-interface IProps {
+interface IClassContainerProps {
   label: string
   entityClass: string
   hrClassName: string
@@ -16,7 +16,7 @@ interface IProps {
   headerTitle?: string
 }
 
-const ClassContainer: React.FC<IProps> = ({
+const ClassContainer: React.FC<IClassContainerProps> = ({
   label,
   entityClass,
   hrClassName,

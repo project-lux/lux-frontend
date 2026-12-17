@@ -14,7 +14,7 @@ import ExpandableList from './ExpandableList'
 import TextValue from './TextValue'
 import TextLabel from './TextLabel'
 
-interface ILinkData {
+interface ILinkContainerProps {
   content?: Array<string>
   label?: string
   expandColumns?: boolean
@@ -28,7 +28,7 @@ interface ILinkData {
 }
 
 // Show an expandable list of links with a label in the left column
-const LinkContainer: React.FC<ILinkData> = ({
+const LinkContainer: React.FC<ILinkContainerProps> = ({
   content,
   label,
   additionalClassName,

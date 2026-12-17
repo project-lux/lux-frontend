@@ -7,7 +7,7 @@ import { processHtml } from '../../lib/parse/cms/helper'
 import { useGetPageQuery } from '../../redux/api/cmsApi'
 import StyledTermsOfUsePage from '../../styles/features/cms/TermsOfUsePage'
 
-interface IProps {
+interface ITermsOfUsePageProps {
   pageKey: PageKey
 }
 
@@ -16,7 +16,7 @@ interface IProps {
  * @param {PageKey} pageKey the name of the page used for retrieving the CMS data
  * @returns {JSX.Element}
  */
-const TermsOfUsePage: React.FC<IProps> = ({ pageKey }) => {
+const TermsOfUsePage: React.FC<ITermsOfUsePageProps> = ({ pageKey }) => {
   const result = useGetPageQuery({ pageKey })
   let title = ''
   let body = ''

@@ -1,12 +1,10 @@
 import styled from 'styled-components'
 
-interface IProps {
+interface IConnectedDivProps {
   display: string
-  transformX?: string
-  transformY?: string
 }
 
-const ConnectedDiv = styled.div<IProps>`
+const ConnectedDiv = styled.div<IConnectedDivProps>`
   position: relative;
 
   &:first-child {

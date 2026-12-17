@@ -1,10 +1,10 @@
 import styled from 'styled-components'
 
-interface IProps {
+interface ISupProps {
   className?: string
 }
 
-const Sup = styled.sup<IProps>`
+const Sup = styled.sup<ISupProps>`
   ${(props) => (props.className === 'contentHtml' ? 'top: 0.75em' : '')};
 `
 

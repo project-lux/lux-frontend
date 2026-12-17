@@ -38,12 +38,12 @@ import DescriptiveText from './DescriptiveText'
 //   padding-left: 2rem;
 // `
 
-interface IProps {
+interface IStyledFormGroupProps {
   display: string
   content: string
 }
 
-const StyledFormGroup = styled(FormGroup)<IProps>`
+const StyledFormGroup = styled(FormGroup)<IStyledFormGroupProps>`
   &:after {
     border: 0.5px solid #8095e8;
     left: 0;
@@ -80,7 +80,7 @@ const StyledFormGroup = styled(FormGroup)<IProps>`
   }
 `
 
-interface IRelationshipRow {
+interface IRelationshipRowProps {
   stateId: string
   selectedKey: string
   state: IAdvancedSearchState
@@ -106,7 +106,7 @@ interface IRelationshipRow {
  * @param {boolean} hasYoungerSiblings the background color of the child container
  * @returns {JSX.Element}
  */
-const RelationshipRow: React.FC<IRelationshipRow> = ({
+const RelationshipRow: React.FC<IRelationshipRowProps> = ({
   state,
   stateId,
   selectedKey,

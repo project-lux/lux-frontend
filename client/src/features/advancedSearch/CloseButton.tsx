@@ -2,18 +2,18 @@ import React from 'react'
 
 import LinkButton from '../../styles/features/advancedSearch/LinkButton'
 
-interface ICloseButton {
+interface ICloseButtonProps {
   setShowModal?: (x: boolean) => void
 }
 
 /**
  * Button to switch between advanced search and simple search.
- * @param {(x: boolean) => void} setIsError callback function to set error message on the current search form
- * @param {boolean} isAiSearch boolean to determine if user has AI assisted search enabled
  * @param {(x: boolean) => void} setShowModal optional; only used when switching to simple search, set AlertModal showModal value
  * @returns {JSX.Element}
  */
-const CloseButton: React.FC<ICloseButton> = ({ setShowModal = () => null }) => {
+const CloseButton: React.FC<ICloseButtonProps> = ({
+  setShowModal = () => null,
+}) => {
   const handleSwitchToSimpleSearch = (): void => {
     setShowModal(true)
   }

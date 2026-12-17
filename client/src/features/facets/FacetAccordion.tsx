@@ -20,7 +20,7 @@ const StyledDiv = styled.div`
   }
 `
 
-interface IProps {
+interface IFacetAccordionProps {
   criteria: ICriteria
   requestedFacets: Array<string>
   facetQuery: ICriteria
@@ -28,7 +28,7 @@ interface IProps {
   selectedFacets: Map<string, Set<string>> | null
 }
 
-const FacetAccordion: React.FC<IProps> = ({
+const FacetAccordion: React.FC<IFacetAccordionProps> = ({
   criteria,
   requestedFacets,
   facetQuery,

@@ -98,7 +98,7 @@ const createGroupElems = (faqGroups: IFaqGroup[]): JSX.Element[] =>
     )
   })
 
-interface IProps {
+interface IFaqPageProps {
   groupKeys: FaqGroupKey[]
 }
 
@@ -109,7 +109,7 @@ const title = 'Frequently Asked Questions'
  * @param {FaqGroupKey[]} groupKeys list of nested routes in the FAQ page
  * @returns {JSX.Element}
  */
-const FaqPage: React.FC<IProps> = ({ groupKeys }) => {
+const FaqPage: React.FC<IFaqPageProps> = ({ groupKeys }) => {
   const result = useGetFaqQuery()
   let groups: JSX.Element[] = []
   const { pathname } = useLocation()

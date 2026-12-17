@@ -37,7 +37,11 @@ import config from '../../config/config'
 
 import About from './About'
 
-const PlacePage: React.FC<{ data: IPlace }> = ({ data }) => {
+interface IPlacePageProps {
+  data: IPlace
+}
+
+const PlacePage: React.FC<IPlacePageProps> = ({ data }) => {
   const place = new EntityParser(data)
   const images = place.getImages()
   const name = place.getPrimaryName(config.aat.primaryName)
