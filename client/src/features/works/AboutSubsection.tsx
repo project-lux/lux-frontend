@@ -16,14 +16,14 @@ import { capitalizeLabels } from '../../lib/parse/data/helper'
 
 import SubjectHeadingsList from './SubjectHeadingsList'
 
-interface ILinkData {
+interface IAboutSubsectionProps {
   content: Array<Array<string> | string>
   type: string
   expandColumns?: boolean
 }
 
 // Show an expandable list of links with a label in the left column
-const AboutSubsection: React.FC<ILinkData> = ({
+const AboutSubsection: React.FC<IAboutSubsectionProps> = ({
   content,
   type,
   expandColumns = false,

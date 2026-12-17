@@ -8,11 +8,13 @@ import StyledDropdown from '../../styles/shared/Dropdown'
 
 const pageLengthOptions = [20, 60, 100]
 
-interface IPageLengthDropdown {
+interface IPageLengthDropdownProps {
   className?: string
 }
 
-const PageLengthDropdown: React.FC<IPageLengthDropdown> = ({ className }) => {
+const PageLengthDropdown: React.FC<IPageLengthDropdownProps> = ({
+  className,
+}) => {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const queryString = new URLSearchParams(search)

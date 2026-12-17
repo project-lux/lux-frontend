@@ -3,7 +3,7 @@ import Dropdown from 'react-bootstrap/Dropdown'
 
 import StyledDropdown from '../../styles/shared/Dropdown'
 
-interface IDropdown {
+interface ISortDropdownProps {
   options: Record<string, string>
   handleChange: (x: string) => void
   className: string
@@ -13,7 +13,7 @@ interface IDropdown {
   selected?: string
 }
 
-const SortDropdown: React.FC<IDropdown> = ({
+const SortDropdown: React.FC<ISortDropdownProps> = ({
   options,
   handleChange,
   className,

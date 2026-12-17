@@ -6,7 +6,7 @@ import { useAppDispatch } from '../../app/hooks'
 import { addBooleanValue } from '../../redux/slices/advancedSearchSlice'
 import theme from '../../styles/theme'
 
-interface IInputType {
+interface IBooleanInputProps {
   label: string
   currentValue: number
   field: string
@@ -33,7 +33,7 @@ const StyledToggle = styled(ToggleButton)`
  * @param {string} stateId id for the current advanced search state object
  * @returns
  */
-const BooleanInput: React.FC<IInputType> = ({
+const BooleanInput: React.FC<IBooleanInputProps> = ({
   label,
   currentValue,
   field,

@@ -8,7 +8,7 @@ import theme from '../../styles/theme'
 
 export type Placement = 'top' | 'bottom' | 'left' | 'right'
 
-interface IProps {
+interface ITooltipProps {
   html: string
   children: JSX.Element
   placement?: Placement
@@ -40,7 +40,7 @@ const StyledTooltip = styled(ReactTooltip)<{ placement: Placement }>`
   }
 `
 
-const Tooltip: React.FC<IProps> = ({
+const Tooltip: React.FC<ITooltipProps> = ({
   html,
   children,
   placement = 'bottom',

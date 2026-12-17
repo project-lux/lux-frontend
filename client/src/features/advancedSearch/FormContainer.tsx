@@ -46,16 +46,18 @@ import HelpText from './HelpText'
 import SubmitButton from './SubmitButton'
 import ScopeSelectionRow from './ScopeSelectionRow'
 
-interface IProps {
+interface IFormContainerProps {
   formClassName: string
   helpTextClassName: string
 }
 
 /**
  * Container for holding the advanced search components.
- * @returns
+ * @param {string} formClassName the class name for the form container
+ * @param {string} helpTextClassName the class name for the help text container
+ * @returns {JSX.Element}
  */
-const FormContainer: React.FC<IProps> = ({
+const FormContainer: React.FC<IFormContainerProps> = ({
   formClassName,
   helpTextClassName,
 }) => {

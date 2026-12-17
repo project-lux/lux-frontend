@@ -2,13 +2,13 @@ import styled from 'styled-components'
 
 import theme from '../../theme'
 
-interface IProps {
+interface IStyledIconDivProps {
   width?: string
   height?: string
   margin?: string
 }
 
-const StyledIconDiv = styled.div<IProps>`
+const StyledIconDiv = styled.div<IStyledIconDivProps>`
   position: relative;
   text-align: center;
   border: 1px dotted #8095e8;

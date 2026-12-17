@@ -4,18 +4,18 @@ import StyledDataRow from '../../styles/shared/DataRow'
 
 import Identifier from './Identifier'
 
-interface IIdentifiers {
+interface IIdentifiersListProps {
   identifiers: Array<{
     label: string
     identifier: Array<string>
     carriedOutBy: Array<string>
   }>
-  expandIdentiferColumn?: boolean
+  expandIdentifierColumn?: boolean
 }
 
-const IdentifiersList: React.FC<IIdentifiers> = ({
+const IdentifiersList: React.FC<IIdentifiersListProps> = ({
   identifiers,
-  expandIdentiferColumn = false,
+  expandIdentifierColumn = false,
 }) => (
   <React.Fragment>
     {identifiers.map((identifier, ind) => (
@@ -28,7 +28,7 @@ const IdentifiersList: React.FC<IIdentifiers> = ({
           label={identifier.label}
           carriedOutBy={identifier.carriedOutBy}
           identifiers={identifier.identifier}
-          expandColumns={expandIdentiferColumn}
+          expandColumns={expandIdentifierColumn}
           index={ind}
         />
       </StyledDataRow>

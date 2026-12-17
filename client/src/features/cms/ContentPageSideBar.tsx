@@ -3,15 +3,15 @@ import { NavLink } from 'react-router'
 
 import StyledSideBar from '../../styles/features/cms/ContentPageSideBar'
 
-interface IProps {
+interface IContentPageSideBarProps {
   pages: Map<string, string>
 }
 
 /**
- * Menu to be displayed on FAQ page.
+ * Menu to be displayed on CMS content pages.
  * @returns {JSX.Element}
  */
-const ContentPageSideBar: React.FC<IProps> = ({ pages }) => (
+const ContentPageSideBar: React.FC<IContentPageSideBarProps> = ({ pages }) => (
   <StyledSideBar className="sidebar" data-testid="content-page-side-bar">
     {Array.from(pages.entries()).map(([key, value]) => (
       <NavLink

@@ -25,11 +25,11 @@ import { ErrorFallback } from '../error/ErrorFallback'
 import CollectionHierarchy from './CollectionHierarchy'
 import AboutCollection from './AboutCollection'
 
-interface IProps {
+interface ICollectionPageProps {
   data: IEntity
 }
 
-const CollectionPage: React.FC<IProps> = ({ data }) => {
+const CollectionPage: React.FC<ICollectionPageProps> = ({ data }) => {
   const collection = new WorkParser(data)
 
   return (

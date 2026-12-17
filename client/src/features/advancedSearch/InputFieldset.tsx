@@ -25,7 +25,7 @@ import OptionsButton, { INPUT_ROW_TYPE } from './OptionsButton'
 import RecordTypeInput from './RecordTypeInput'
 import DateInput from './DateInput'
 
-interface IFieldSelectRow {
+interface IInputFieldSetProps {
   stateId: string
   scope: string
   selectedKey: string
@@ -41,13 +41,13 @@ interface IFieldSelectRow {
  * @param {string} stateId id of the current object within the advanced search state
  * @param {string} scope scope of the input
  * @param {string} selectedKey current selected field
- * @param {string} state the current nested state within the advanced search state
- * @param {boolean} parentStateId id of the parent object within the advanced search state
+ * @param {Record<string, any>} state the current nested state within the advanced search state
+ * @param {string} parentStateId id of the parent object within the advanced search state
  * @param {number} nestedLevel level of depth within the advanced search state
  * @param {string} className optional; level of depth within the advanced search state
  * @returns {JSX.Element}
  */
-const InputFieldSet: React.FC<IFieldSelectRow> = ({
+const InputFieldSet: React.FC<IInputFieldSetProps> = ({
   stateId,
   scope,
   selectedKey,

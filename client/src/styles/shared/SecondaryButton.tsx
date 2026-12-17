@@ -3,12 +3,12 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface ISecondaryButtonProps {
   textColor?: string
   actionBgColor?: string
 }
 
-const SecondaryButton = styled(Button)<IProps>`
+const SecondaryButton = styled(Button)<ISecondaryButtonProps>`
   background-color: ${theme.color.white};
   color: ${(props) => props.textColor || theme.color.black};
   border-radius: ${theme.border.radius};

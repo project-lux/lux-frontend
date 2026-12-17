@@ -16,11 +16,11 @@ import { hasData } from '../../lib/parse/data/helper'
 import AboutSubsection from '../works/AboutSubsection'
 import StyledH2 from '../../styles/shared/H2'
 
-interface IObject {
+interface IAboutProps {
   data: IEntity
 }
 
-const About: React.FC<IObject> = ({ data }) => {
+const About: React.FC<IAboutProps> = ({ data }) => {
   const setParser = new SetParser(data)
   const aboutData = setParser.getAboutData()
 

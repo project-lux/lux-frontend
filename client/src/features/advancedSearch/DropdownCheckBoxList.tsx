@@ -18,13 +18,16 @@ import { conditionals } from '../../config/advancedSearch/conditionals'
 
 import DropdownCheckbox from './DropdownCheckbox'
 
-interface IProps {
+interface IDropdownCheckboxListProps {
   state: Record<string, any>
   stateId: string
   children?: React.ReactNode
 }
 
-const DropdownCheckboxList = ({ state, stateId }: IProps): JSX.Element => {
+const DropdownCheckboxList = ({
+  state,
+  stateId,
+}: IDropdownCheckboxListProps): JSX.Element => {
   const dispatch = useAppDispatch()
   const currentState = useAppSelector(
     (asState) => asState.advancedSearch as IAdvancedSearchState,

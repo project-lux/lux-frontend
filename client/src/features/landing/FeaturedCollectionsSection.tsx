@@ -11,12 +11,14 @@ import StyledFeaturedCollection from '../../styles/features/landing/FeaturedColl
 import StyledFeaturedCollectionsSection from '../../styles/features/landing/FeaturedCollectionsSection'
 import InternalLink from '../common/InternalLink'
 
-interface IProps {
+interface IFeaturedCollectionsSectionProps {
   data: ICmsResponse
   units: UnitCode[]
 }
 
-const FeaturedCollectionsSection: React.FC<IProps> = ({ data, units }) => {
+const FeaturedCollectionsSection: React.FC<
+  IFeaturedCollectionsSectionProps
+> = ({ data, units }) => {
   const featuredCollectionParser = new FeaturedCollectionParser(data)
   const collections = featuredCollectionParser.getCollections(units)
 

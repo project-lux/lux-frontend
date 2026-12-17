@@ -3,14 +3,14 @@ import { Link } from 'react-router'
 
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
-interface ILinkParams {
+interface IInternalLinkProps {
   uri: string
   linkCategory: string
   name?: string
   children?: JSX.Element
 }
 
-const InternalLink: React.FC<ILinkParams> = ({
+const InternalLink: React.FC<IInternalLinkProps> = ({
   uri,
   name,
   linkCategory,

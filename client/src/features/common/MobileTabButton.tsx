@@ -7,7 +7,7 @@ import SecondaryDropdown from '../../styles/shared/SecondaryDropdown'
 import { getIcon } from '../../lib/advancedSearch/searchHelper'
 import { searchScope } from '../../config/searchTypes'
 
-interface IProps {
+interface IMobileTabButtonProps {
   title: string
   index: number
   tab: string
@@ -17,7 +17,7 @@ interface IProps {
   showArrow?: boolean
 }
 
-const MobileTabButton: React.FC<IProps> = ({
+const MobileTabButton: React.FC<IMobileTabButtonProps> = ({
   title,
   index,
   tab,

@@ -4,7 +4,7 @@ import StyledHr from '../../styles/shared/Hr'
 
 import Dimensions from './Dimensions'
 
-interface IDimensions {
+interface IDimensionsContainerProps {
   dimensions: Array<{
     label: string
     value: number
@@ -12,7 +12,9 @@ interface IDimensions {
   }>
 }
 
-const DimensionsContainer: React.FC<IDimensions> = ({ dimensions }) => (
+const DimensionsContainer: React.FC<IDimensionsContainerProps> = ({
+  dimensions,
+}) => (
   <div className="row">
     {dimensions.map((dimension, ind) => (
       <React.Fragment key={`${dimension.label}_${ind}`}>

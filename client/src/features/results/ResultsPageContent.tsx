@@ -29,12 +29,15 @@ import PlaceSnippet from './PlaceSnippet'
 import ConceptSnippet from './ConceptSnippet'
 import EventSnippet from './EventSnippet'
 
-interface IProps {
+interface IResultsPageContentProps {
   searchResponse: ISearchResponse
   isMobile: boolean
 }
 
-const ResultsPageContent: React.FC<IProps> = ({ searchResponse, isMobile }) => {
+const ResultsPageContent: React.FC<IResultsPageContentProps> = ({
+  searchResponse,
+  isMobile,
+}) => {
   // Parse URL search params
   const { search } = useLocation()
   const urlParams = new URLSearchParams(search)

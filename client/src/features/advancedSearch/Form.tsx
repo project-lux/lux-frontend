@@ -13,7 +13,7 @@ import Group from './Group'
 import InputRow from './InputRow'
 import RelationshipRow from './RelationshipRow'
 
-interface IAdvancedSearchForm {
+interface IAdvancedSearchFormProps {
   state: Record<string, any>
   parentScope: string
   parentStateId: string
@@ -38,7 +38,7 @@ interface IAdvancedSearchForm {
  * @param {string} parentGroupName optional; the group name of the parent element (and, or, not)
  * @returns {JSX.Element}
  */
-const AdvancedSearchForm: React.FC<IAdvancedSearchForm> = ({
+const AdvancedSearchForm: React.FC<IAdvancedSearchFormProps> = ({
   state,
   parentScope,
   parentStateId,
@@ -125,4 +125,5 @@ const AdvancedSearchForm: React.FC<IAdvancedSearchForm> = ({
   }
   return null
 }
+
 export default AdvancedSearchForm

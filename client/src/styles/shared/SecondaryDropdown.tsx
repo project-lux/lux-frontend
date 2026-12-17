@@ -3,11 +3,11 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface ISecondaryDropdownProps {
   actionBgColor?: string
 }
 
-const SecondaryDropdown = styled(Button)<IProps>`
+const SecondaryDropdown = styled(Button)<ISecondaryDropdownProps>`
   background-color: ${theme.color.white};
   color: ${theme.color.trueBlack};
   border-top-left-radius: ${theme.border.radius};

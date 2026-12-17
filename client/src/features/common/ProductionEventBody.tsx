@@ -16,7 +16,20 @@ import LinkContainer from './LinkContainer'
 import RecordLinksList from './RecordLinkList'
 import ProductionLocation from './ProductionLocation'
 
-interface IProps {
+interface IAgentsRowProps {
+  label: string
+  uri: string
+  id: string
+  references: IEventReference[]
+  changeColumnWidths: boolean
+}
+
+interface IReferenceRowProps {
+  reference: IEventReference
+  showReferenceLabel: boolean
+}
+
+interface IProductionEventBodyProps {
   event: IEventInfo
   showReferenceLabel: boolean
   id: string
@@ -28,13 +41,13 @@ const { keyClass, valueClass } = theme.colWidths
 const rightPanelKeyClass = 'col-12 col-sm-4 col-md-12 col-lg-12 col-xl-12'
 const rightPanelValueClass = 'col-12 col-sm-8 col-md-12 col-lg-12 col-xl-12'
 
-const AgentsRow: React.FC<{
-  label: string
-  uri: string
-  id: string
-  references: IEventReference[]
-  changeColumnWidths: boolean
-}> = ({ label, uri, id, references, changeColumnWidths }) => {
+const AgentsRow: React.FC<IAgentsRowProps> = ({
+  label,
+  uri,
+  id,
+  references,
+  changeColumnWidths,
+}) => {
   const loc = useLocation()
   const { value: agentLabel, isReady: agentLabelIsReady } = useApiText({
     textOrUri: label,
@@ -103,10 +116,10 @@ const agentRow = (
   return agentViews
 }
 
-const ReferenceRow: React.FC<{
-  reference: IEventReference
-  showReferenceLabel: boolean
-}> = ({ reference, showReferenceLabel }) => {
+const ReferenceRow: React.FC<IReferenceRowProps> = ({
+  reference,
+  showReferenceLabel,
+}) => {
   const { type, content } = reference
   const loc = useLocation()
   const { value: typeLabel, isReady: typeLabelIsReady } = useApiText({
@@ -127,7 +140,7 @@ const ReferenceRow: React.FC<{
   )
 }
 
-const ProductionEventBody: React.FC<IProps> = ({
+const ProductionEventBody: React.FC<IProductionEventBodyProps> = ({
   event,
   showReferenceLabel,
   id,

@@ -14,7 +14,7 @@ import AgentInHeader from './AgentInHeader'
 import AgentData from './AgentData'
 import Tooltip from './Tooltip'
 
-interface IEntityHeader {
+interface IEntityHeaderProps {
   entity: IEntity
   primaryAgent?: string
   start?: string
@@ -40,7 +40,7 @@ const StyledImg = styled.img`
  * @param {any} children optional; child components to be rendering within the header
  * @returns {JSX.Element}
  */
-const EntityHeader: React.FC<IEntityHeader> = ({
+const EntityHeader: React.FC<IEntityHeaderProps> = ({
   entity,
   primaryAgent,
   start,

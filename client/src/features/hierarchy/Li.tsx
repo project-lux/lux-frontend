@@ -5,14 +5,14 @@ import useApiText from '../../lib/hooks/useApiText'
 import { stripYaleIdPrefix } from '../../lib/parse/data/helper'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
-interface IProps {
+interface ILiProps {
   id: string
   indexToFocus?: boolean
   ind?: string
   focusOnLiElement?: boolean
 }
 
-const Li: React.FC<IProps> = ({
+const Li: React.FC<ILiProps> = ({
   id,
   indexToFocus = false,
   ind,

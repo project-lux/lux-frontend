@@ -14,7 +14,7 @@ import TextLabel from './TextLabel'
 import TextNote from './TextNote'
 import TextValue from './TextValue'
 
-interface INotes {
+interface INotesContainerProps {
   notes: IContentWithLanguage
   id?: string
   showBreakline?: boolean
@@ -23,7 +23,7 @@ interface INotes {
   hrClassName?: string
 }
 
-const NotesContainer: React.FC<INotes> = ({
+const NotesContainer: React.FC<INotesContainerProps> = ({
   notes,
   id = 'notes-container',
   showBreakline,

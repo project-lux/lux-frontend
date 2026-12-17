@@ -8,7 +8,7 @@ import RelatedListAccordionItem from './RelatedListAccordionItem'
 import SearchResultsAccordionItem from './SearchResultsAccordionItem'
 import FacetedListAccordionItem from './FacetedListAccordionItem'
 
-interface IProps {
+interface IAccordionContainerProps {
   searchTags: IHalLinks
   providedHalLinks: any
 }
@@ -19,7 +19,7 @@ interface IProps {
  * @param {any} providedHalLinks the HAL links in the entity's data
  * @returns {JSX.Element}
  */
-const AccordionContainer: React.FC<IProps> = ({
+const AccordionContainer: React.FC<IAccordionContainerProps> = ({
   searchTags,
   providedHalLinks,
 }) => {

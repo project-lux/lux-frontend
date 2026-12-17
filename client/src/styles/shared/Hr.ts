@@ -2,14 +2,14 @@ import styled from 'styled-components'
 
 import theme from '../theme'
 
-interface IProps {
+interface IHrProps {
   borderWidth?: string
   color?: string
   width?: string
   $hiddenOnDesktop?: boolean
 }
 
-const Hr = styled.hr<IProps>`
+const Hr = styled.hr<IHrProps>`
   border: solid ${(props) => props.borderWidth || '0.5px'}
     ${(props) => props.color || theme.color.secondary.cornflowerBlue};
   opacity: 0.75;

@@ -14,11 +14,11 @@ import StyledH2 from '../../styles/shared/H2'
 import Dates from './Dates'
 import Activity from './Activity'
 
-interface IProps {
+interface IAboutProps {
   data: IEntity
 }
 
-const About: React.FC<IProps> = ({ data }) => {
+const About: React.FC<IAboutProps> = ({ data }) => {
   const agent = new PersonAndGroupParser(data)
   const aboutData = agent.getAboutData()
 

@@ -12,7 +12,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 
 import DetailedLink from './DetailedLink'
 
-interface ILinkData {
+interface IDetailedLinkContainerProps {
   content?: Array<string>
   label?: string
   expandColumns?: boolean
@@ -20,7 +20,7 @@ interface ILinkData {
 }
 
 // Show an expandable list of links with a label in the left column
-const DetailedLinkContainer: React.FC<ILinkData> = ({
+const DetailedLinkContainer: React.FC<IDetailedLinkContainerProps> = ({
   content,
   label,
   expandColumns = false,

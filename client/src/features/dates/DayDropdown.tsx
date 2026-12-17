@@ -5,7 +5,7 @@ import { useAppDispatch } from '../../app/hooks'
 import { addSelectedHelpText } from '../../redux/slices/helpTextSlice'
 import StyledDropdown from '../../styles/shared/Dropdown'
 
-interface IDropdown {
+interface IDayDropdownProps {
   options: Array<string>
   handleChange: (x: string) => void
   className: string
@@ -28,7 +28,7 @@ interface IDropdown {
  * @param {string} selected optional; current value to display as the default dropdown value
  * @returns {JSX.Element}
  */
-const DayDropdown: React.FC<IDropdown> = ({
+const DayDropdown: React.FC<IDayDropdownProps> = ({
   options,
   handleChange,
   className,

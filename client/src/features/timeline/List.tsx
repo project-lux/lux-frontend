@@ -25,7 +25,7 @@ import {
 
 import ListRow from './ListRow'
 
-interface IProps {
+interface IListProps {
   sortedKeys: Array<string>
   yearsArray: Array<string>
   transformedData: ITimelinesTransformed
@@ -51,7 +51,7 @@ const StyledDiv = styled.div`
   }
 `
 
-const List: React.FC<IProps> = ({
+const List: React.FC<IListProps> = ({
   sortedKeys,
   yearsArray,
   transformedData,

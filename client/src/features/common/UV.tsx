@@ -3,7 +3,7 @@ import Col from 'react-bootstrap/Col'
 
 import StyledUVContainer from '../../styles/features/common/UVContainer'
 
-type Params = {
+interface IUVProps {
   manifest: string
 }
 
@@ -12,7 +12,7 @@ type Params = {
  *
  * @param {manifest: string} - URI of IIIF manifest fed to Universal Viewer
  */
-const UV: React.FC<Params> = ({ manifest }) => {
+const UV: React.FC<IUVProps> = ({ manifest }) => {
   if (manifest === '') {
     return null
   }

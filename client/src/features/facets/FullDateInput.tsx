@@ -37,7 +37,7 @@ import { getSpecificFacetData } from '../../lib/facets/helper'
 
 import DateSlider from './DateSlider'
 
-interface IFacets {
+interface IFullDateInputProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   combinedQuery: any
   criteria: ICriteria
@@ -68,7 +68,7 @@ const StyledSubmit = styled.button`
   }
 `
 
-const FullDateInput: React.FC<IFacets> = ({
+const FullDateInput: React.FC<IFullDateInputProps> = ({
   combinedQuery,
   criteria,
   facetValues,

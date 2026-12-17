@@ -28,9 +28,11 @@ import IEntity from '../../types/data/IEntity'
 import Carries from './Carries'
 import About from './About'
 
-const ObjectsPage: React.FC<{ data: IObject | IDigitalObject }> = ({
-  data,
-}) => {
+interface IObjectsPageProps {
+  data: IObject | IDigitalObject
+}
+
+const ObjectsPage: React.FC<IObjectsPageProps> = ({ data }) => {
   const element = new ObjectParser(data)
   const personUri = element.getAgentFromProductionEvent() || undefined
   const memberOf = element.getMemberOf()

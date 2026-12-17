@@ -11,7 +11,11 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import theme from '../../styles/theme'
 import StyledHr from '../../styles/shared/Hr'
 
-const CarriedBy: React.FC<{ entity: IEntity }> = ({ entity }) => {
+interface ICarriedByProps {
+  entity: IEntity
+}
+
+const CarriedBy: React.FC<ICarriedByProps> = ({ entity }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )

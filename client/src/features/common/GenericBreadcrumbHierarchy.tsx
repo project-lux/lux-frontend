@@ -11,7 +11,7 @@ import StyledDd from '../../styles/shared/DescriptionDetail'
 
 import RecordLink from './RecordLink'
 
-interface IProps {
+interface IGenericBreadcrumbHierarchyProps {
   // the entity to display a hierarchy for (Object, Set, Concept, or Place)
   entity: IEntity
   id: string
@@ -29,7 +29,9 @@ interface IProps {
 }
 
 // This component is used to display breadcrumb hierarchies. Currently used in result snippets and entity headers for Objects (when part of archives), Sets (when an archive), Concepts, and Places
-const GenericBreadcrumbHierarchy: React.FC<IProps> = ({
+const GenericBreadcrumbHierarchy: React.FC<
+  IGenericBreadcrumbHierarchyProps
+> = ({
   entity,
   id,
   getNextEntityUri,

@@ -9,12 +9,16 @@ import config from '../../config/config'
 import IiifImageViewer from '../common/IiifImageViewer'
 import WikiDataImageViewer from '../common/WikiDataImageViewer'
 
+interface IImagesProps {
+  entity: IEntity
+}
+
 /**
  * If an IIIF manifest is available from the document, feed it to a IIIF viewer.
  * If a WikiMedia Commons image is available, show it using a IIIF viewer.
  * Otherwise, show nothing.
  */
-const Images: React.FC<{ entity: IEntity }> = ({ entity }) => {
+const Images: React.FC<IImagesProps> = ({ entity }) => {
   const element = new EntityParser(entity)
   const elementCarriedByQuery = element.getHalLink(carriedBy.halLinkName)
   const skip = elementCarriedByQuery === null

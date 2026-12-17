@@ -11,11 +11,11 @@ import { setEvent } from '../../config/collectionsSearchTags'
 import ApiAboutData from '../common/ApiAboutData'
 import StyledH2 from '../../styles/shared/H2'
 
-interface IObject {
+interface IAboutCollectionProps {
   data: IEntity
 }
 
-const AboutCollection: React.FC<IObject> = ({ data }) => {
+const AboutCollection: React.FC<IAboutCollectionProps> = ({ data }) => {
   const collection = new WorkParser(data)
   const aboutData = collection.getAboutCollectionData()
 

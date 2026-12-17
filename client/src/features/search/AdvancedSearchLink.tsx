@@ -9,9 +9,12 @@ import {
 } from '../../config/aiAssistedSearch/variables'
 import { ResultsTab } from '../../types/ResultsTab'
 
-const AdvancedSearchLink: React.FC<{
+interface IAdvancedSearchLinkProps {
   linkStyle: React.CSSProperties
-}> = ({ linkStyle }) => {
+}
+const AdvancedSearchLink: React.FC<IAdvancedSearchLinkProps> = ({
+  linkStyle,
+}) => {
   const { tab } = useParams<keyof ResultsTab>() as ResultsTab
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,

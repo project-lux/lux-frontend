@@ -20,7 +20,7 @@ import { useAppSelector } from '../../app/hooks'
 
 import ResultSnippet from './ResultSnippet'
 
-interface IObjectsBy {
+interface IObjectsContainerProps {
   uri: string // URI which is the argument of the search tag
   tab: string // scope - "objects", "works", etc
   title: string // the title of the current tab
@@ -46,7 +46,11 @@ export const resultsData = (
  * @param {string} tab the results tab to redirect to when a user selects Show all X results
  * @returns {JSX.Element}
  */
-const ObjectsContainer: React.FC<IObjectsBy> = ({ uri, tab, title }) => {
+const ObjectsContainer: React.FC<IObjectsContainerProps> = ({
+  uri,
+  tab,
+  title,
+}) => {
   const asSearchState = useAppSelector(
     (searchState) => searchState.currentSearch as ICurrentSearchState,
   )

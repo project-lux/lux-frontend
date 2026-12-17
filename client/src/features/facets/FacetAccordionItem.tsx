@@ -19,7 +19,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import Checklist from './Checklist'
 import FullDateInput from './FullDateInput'
 
-interface IProps {
+interface IFacetAccordionItemProps {
   criteria: ICriteria
   tab: string
   facetName: string
@@ -50,7 +50,7 @@ const filterFacetValues = (
   return values
 }
 
-const FacetAccordionItem: React.FC<IProps> = ({
+const FacetAccordionItem: React.FC<IFacetAccordionItemProps> = ({
   criteria,
   tab,
   facetName,

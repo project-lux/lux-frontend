@@ -24,7 +24,11 @@ import IAgent from '../../types/data/IAgent'
 
 import About from './About'
 
-const PersonAndGroupPage: React.FC<{ data: IAgent }> = ({ data }) => {
+interface IPersonAndGroupPageProps {
+  data: IAgent
+}
+
+const PersonAndGroupPage: React.FC<IPersonAndGroupPageProps> = ({ data }) => {
   const agent = new PersonAndGroupParser(data)
   const name = agent.getPrimaryName(config.aat.primaryName)
   let startDate = ''

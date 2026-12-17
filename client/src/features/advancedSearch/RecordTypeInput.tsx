@@ -6,7 +6,7 @@ import { recordTypes } from '../../config/advancedSearch/inputTypes'
 
 import AdvancedSearchDropdown from './Dropdown'
 
-interface IInputType {
+interface IRecordTypeInputProps {
   label: string
   scope: string
   currentValue: string
@@ -22,7 +22,7 @@ interface IInputType {
  * @param {string} stateId id for the current advanced search state object
  * @returns
  */
-const RecordTypeInput: React.FC<IInputType> = ({
+const RecordTypeInput: React.FC<IRecordTypeInputProps> = ({
   label,
   scope,
   currentValue,

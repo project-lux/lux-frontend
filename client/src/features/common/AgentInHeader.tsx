@@ -7,7 +7,7 @@ import { forceArray } from '../../lib/parse/data/helper'
 import theme from '../../styles/theme'
 import { IAgentSnippet } from '../../types/derived-data/IAgentSnippet'
 
-interface IAgents {
+interface IAgentInHeaderProps {
   data: IAgentSnippet
 }
 
@@ -24,7 +24,7 @@ const StyledSpan = styled.span`
  * @param {IAgentSnippet} data the agent's data from the AgentData component
  * @returns {JSX.Element}
  */
-const AgentInHeader: React.FC<IAgents> = ({ data }) => {
+const AgentInHeader: React.FC<IAgentInHeaderProps> = ({ data }) => {
   const { name, birthYear, deathYear, nationalities } = data
   const loc = useLocation()
   const nationalityStr = forceArray(nationalities)[0] || ''

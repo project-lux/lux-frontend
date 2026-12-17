@@ -3,7 +3,7 @@ import React from 'react'
 import StyledExternalLinkIcon from '../../styles/features/common/ExternalLinkIcon'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
-interface IExternalUrl {
+interface IExternalLinkProps {
   url: string
   name: string
   style?: Record<string, string>
@@ -17,7 +17,12 @@ interface IExternalUrl {
  * @param {any} style optional; React style object for customizing the link style
  * @returns {JSX.Element}
  */
-const ExternalLink: React.FC<IExternalUrl> = ({ url, name, style, id }) => (
+const ExternalLink: React.FC<IExternalLinkProps> = ({
+  url,
+  name,
+  style,
+  id,
+}) => (
   <a
     href={url}
     target="_blank"

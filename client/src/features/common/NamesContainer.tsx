@@ -18,7 +18,7 @@ import TextValue from './TextValue'
 import ExpandableList from './ExpandableList'
 import Name from './Name'
 
-interface INames {
+interface INamesContainerProps {
   names: IContentWithLanguage
   showBreakline?: boolean
   expandColumns?: boolean
@@ -27,7 +27,7 @@ interface INames {
   expandableListHrClassName?: string
 }
 
-const NamesContainer: React.FC<INames> = ({
+const NamesContainer: React.FC<INamesContainerProps> = ({
   names,
   showBreakline,
   expandColumns = false,

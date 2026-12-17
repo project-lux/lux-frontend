@@ -5,16 +5,16 @@ import { validateAdvancedSearch } from '../../lib/advancedSearch/advancedSearchP
 import { IAdvancedSearchState } from '../../redux/slices/advancedSearchSlice'
 import PrimaryButton from '../../styles/shared/PrimaryButton'
 
-interface ISubmitButton {
+interface ISubmitButtonProps {
   state: IAdvancedSearchState
 }
 
 /**
  * Button for submitting the advanced search.
- * @param {string} state the current nested state within the advanced search state
+ * @param {IAdvancedSearchState} state the current nested state within the advanced search state
  * @returns {JSX.Element}
  */
-const SubmitButton: React.FC<ISubmitButton> = ({ state }) => {
+const SubmitButton: React.FC<ISubmitButtonProps> = ({ state }) => {
   const validated = validateAdvancedSearch(state)
 
   return (

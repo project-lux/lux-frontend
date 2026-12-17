@@ -7,7 +7,7 @@ import RecordLink from './RecordLink'
 import TextLabel from './TextLabel'
 import TextValue from './TextValue'
 
-interface INames {
+interface IIdentifierProps {
   label: string
   identifiers: Array<string>
   carriedOutBy: Array<string>
@@ -16,7 +16,7 @@ interface INames {
   expandColumns?: boolean
 }
 
-const Identifier: React.FC<INames> = ({
+const Identifier: React.FC<IIdentifierProps> = ({
   label,
   identifiers,
   carriedOutBy,

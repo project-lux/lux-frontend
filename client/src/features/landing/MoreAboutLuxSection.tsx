@@ -5,11 +5,11 @@ import { ICmsResponse, CmsResponseParser } from '../../lib/parse/cms/Parser'
 import { LandingPageParser } from '../../lib/parse/cms/LandingPageParser'
 import StyledMoreAboutLuxSection from '../../styles/features/landing/MoreAboutLuxSection'
 
-interface IProps {
+interface IMoreAboutLuxProps {
   data: ICmsResponse
 }
 
-const MoreAboutLux: React.FC<IProps> = ({ data }) => {
+const MoreAboutLux: React.FC<IMoreAboutLuxProps> = ({ data }) => {
   const parser = new CmsResponseParser(data)
   const content = parser.getLandingPage()
   const landingPageParser = new LandingPageParser(content)

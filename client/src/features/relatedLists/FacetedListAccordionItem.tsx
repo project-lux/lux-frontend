@@ -12,7 +12,7 @@ import StyledAccordionButton from '../../styles/features/relatedLists/AccordionB
 
 import FacetsRelatedList from './FacetsRelatedList'
 
-interface IProps {
+interface IFacetedListAccordionItemProps {
   searchTermConfig: IHalLink
   halLinkFromData: string
   index: number
@@ -25,7 +25,7 @@ interface IProps {
  * @param {number} index the array index of the current HAL link
  * @returns {JSX.Element}
  */
-const FacetedListAccordionItem: React.FC<IProps> = ({
+const FacetedListAccordionItem: React.FC<IFacetedListAccordionItemProps> = ({
   searchTermConfig,
   halLinkFromData,
   index,

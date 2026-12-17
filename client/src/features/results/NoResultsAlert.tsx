@@ -1,11 +1,17 @@
 import React from 'react'
 import { Alert } from 'react-bootstrap'
 
-const NoResultsAlert: React.FC<{
+interface INoResultsAlertProps {
   message: string | null
   variant?: string
   className?: string
-}> = ({ message, variant, className }) => (
+}
+
+const NoResultsAlert: React.FC<INoResultsAlertProps> = ({
+  message,
+  variant,
+  className,
+}) => (
   <Alert
     variant={variant || 'danger'}
     className={className || 'mt-2'}

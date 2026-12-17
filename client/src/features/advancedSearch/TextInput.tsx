@@ -46,7 +46,7 @@ const stripLuxDataPrefix = (value: string): string => {
       : value
 }
 
-interface IInputType {
+interface ITextInputProps {
   label: string
   currentValue: string
   field: string
@@ -65,7 +65,7 @@ interface IInputType {
  * @param {boolean} autoFocus optional; move keyboard focus onto the input field when it was just added by the user
  * @returns {JSX.Element}
  */
-const TextInput: React.FC<IInputType> = ({
+const TextInput: React.FC<ITextInputProps> = ({
   label,
   currentValue,
   field,

@@ -10,11 +10,11 @@ import config from '../../config/config'
 import StyledHr from '../../styles/shared/Hr'
 import RecordLink from '../common/RecordLink'
 
-interface IApiText {
+interface INamedCollectionsProps {
   entity: IEntity
 }
 
-const NamedCollections: React.FC<IApiText> = ({ entity }) => {
+const NamedCollections: React.FC<INamedCollectionsProps> = ({ entity }) => {
   const { data, isSuccess } = useGetCollectionQuery(
     { entity, aatClassification: config.aat.namedCollection },
     {

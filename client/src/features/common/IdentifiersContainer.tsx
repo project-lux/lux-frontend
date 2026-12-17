@@ -6,7 +6,7 @@ import StyledHr from '../../styles/shared/Hr'
 
 import IdentifiersList from './IdentifiersList'
 
-interface IIdentifiers {
+interface IIdentifiersContainerProps {
   identifiers: Array<{
     label: string
     identifier: Array<string>
@@ -15,7 +15,10 @@ interface IIdentifiers {
   id: string
 }
 
-const IdentifiersContainer: React.FC<IIdentifiers> = ({ identifiers, id }) => (
+const IdentifiersContainer: React.FC<IIdentifiersContainerProps> = ({
+  identifiers,
+  id,
+}) => (
   <StyledDataRow className="row">
     <Col xs={12} sm={12} md={3}>
       <dt data-testid={`${id}-identifier-label`}>Identifiers</dt>

@@ -11,11 +11,13 @@ import Map from './Map'
 import RecordLink from './RecordLink'
 import GenericBreadcrumbHierarchy from './GenericBreadcrumbHierarchy'
 
-interface IProps {
+interface IProductionLocationProps {
   location: string
 }
 
-const ProductionLocation: React.FC<IProps> = ({ location }) => {
+const ProductionLocation: React.FC<IProductionLocationProps> = ({
+  location,
+}) => {
   const { data, isSuccess, isLoading } = useGetItemQuery({
     uri: stripYaleIdPrefix(location),
     profile: 'results',

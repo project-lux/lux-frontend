@@ -24,7 +24,11 @@ import TimelineContainer from '../timeline/TimelineContainer'
 
 import About from './About'
 
-const EventPage: React.FC<{ data: IEvent }> = ({ data }) => {
+interface IEventPageProps {
+  data: IEvent
+}
+
+const EventPage: React.FC<IEventPageProps> = ({ data }) => {
   const event = new EventParser(data)
   const images = event.getImages()
   const name = event.getPrimaryName(config.aat.primaryName)

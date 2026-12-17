@@ -8,7 +8,7 @@ import theme from '../../styles/theme'
 import SearchContainer from '../search/SearchContainer'
 import { pushClientEvent } from '../../lib/pushClientEvent'
 
-interface IProps {
+interface IErrorPageProps {
   code: number | undefined
 }
 
@@ -21,7 +21,7 @@ const getMessage = (code: number | undefined): string => {
   }
 }
 
-const ErrorPage: React.FC<IProps> = ({ code }) => {
+const ErrorPage: React.FC<IErrorPageProps> = ({ code }) => {
   useEffect(() => {
     pushClientEvent('Error', 'Triggered', 'Page Not Found 404')
   }, [])

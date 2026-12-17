@@ -4,7 +4,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 import { StyledTabButton } from '../../styles/features/common/TabButton'
 import { transformStringForTestId } from '../../lib/parse/data/helper'
 
-interface ITabButton {
+interface ITabButtonProps {
   title: string
   index: number
   setSelectedTab: (index: number) => void
@@ -15,7 +15,7 @@ interface ITabButton {
  * Tab button, only used for RelatedObjectsAndWorks container.
  * Button is used as a tab for a11y reason.
  */
-const TabButton: React.FC<ITabButton> = ({
+const TabButton: React.FC<ITabButtonProps> = ({
   title,
   setSelectedTab,
   index,

@@ -40,14 +40,14 @@ const StyledButton = styled.button`
   padding: 0px;
 `
 
-interface ISelected {
+interface ISelectedFacetProps {
   option: string
   searchTag: string
   facetQuery: ICriteria | null
   scope: string
 }
 
-const SelectedFacet: React.FC<ISelected> = ({
+const SelectedFacet: React.FC<ISelectedFacetProps> = ({
   option,
   searchTag,
   facetQuery,

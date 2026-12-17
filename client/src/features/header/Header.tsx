@@ -49,7 +49,11 @@ const StyledSpan = styled.span`
   }
 `
 
-const Header: React.FC<{ hideSearch?: boolean }> = ({ hideSearch }) => {
+interface IHeaderProps {
+  hideSearch?: boolean
+}
+
+const Header: React.FC<IHeaderProps> = ({ hideSearch }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const displaySearch = isSearchOpen && !hideSearch
 

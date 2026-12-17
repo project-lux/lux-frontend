@@ -3,7 +3,7 @@ import Dropdown from 'react-bootstrap/Dropdown'
 
 import StyledDropdown from '../../styles/shared/Dropdown'
 
-interface IDropdown {
+interface IMonthDropdownProps {
   options: Record<string, string>
   handleChange: (x: string) => void
   className: string
@@ -25,7 +25,7 @@ interface IDropdown {
  * @param {string} selected optional; current value to display as the default dropdown value
  * @returns {JSX.Element}
  */
-const MonthDropdown: React.FC<IDropdown> = ({
+const MonthDropdown: React.FC<IMonthDropdownProps> = ({
   options,
   handleChange,
   className,

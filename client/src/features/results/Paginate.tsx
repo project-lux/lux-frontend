@@ -14,7 +14,7 @@ import { changeFocusResultsHeader } from '../../redux/slices/currentSearchSlice'
 
 import { Paginator } from './Paginator'
 
-interface IPagination {
+interface IPaginateProps {
   estimate: number
   currentPage: number
   pageSize: number
@@ -75,7 +75,7 @@ const StyledInputGroupDiv = styled(InputGroup)`
  * @param {number} xxlGridSize optional; used to set the grid size of the pagination container at xxl viewports
  * @returns {JSX.Element}
  */
-const Paginate: React.FC<IPagination> = ({
+const Paginate: React.FC<IPaginateProps> = ({
   estimate,
   currentPage,
   pageSize,

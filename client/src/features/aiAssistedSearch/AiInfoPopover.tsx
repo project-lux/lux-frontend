@@ -6,14 +6,14 @@ import { StyledButton } from '../common/LuxOverlay'
 
 export type Placement = 'top' | 'bottom' | 'left' | 'right'
 
-interface IProps {
+interface IAiInfoPopoverProps {
   buttonColor: string
   popoverText: string
   id: string
   ariaLabel: string
 }
 
-const AiInfoPopover: React.FC<IProps> = ({
+const AiInfoPopover: React.FC<IAiInfoPopoverProps> = ({
   buttonColor,
   popoverText,
   id,

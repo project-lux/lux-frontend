@@ -85,7 +85,7 @@ const StyledDiv = styled.div`
   }
 `
 
-interface IProps {
+interface IDateSliderProps {
   min: number
   max: number
   earliestVal: string
@@ -94,7 +94,7 @@ interface IProps {
   onLatestChange: (x: number) => void
 }
 
-const DateSlider: React.FC<IProps> = ({
+const DateSlider: React.FC<IDateSliderProps> = ({
   min,
   max,
   earliestVal,

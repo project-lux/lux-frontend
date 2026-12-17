@@ -20,7 +20,7 @@ import StyledCheckbox from '../../styles/features/facets/Checkbox'
 import { ICriteria, IOrderedItems } from '../../types/ISearchResults'
 import { ResultsTab } from '../../types/ResultsTab'
 
-interface IProps {
+interface ICheckboxProps {
   criteria: ICriteria
   facet: IOrderedItems
   facetSection: string
@@ -29,7 +29,7 @@ interface IProps {
   scope: string
 }
 
-const Checkbox: React.FC<IProps> = ({
+const Checkbox: React.FC<ICheckboxProps> = ({
   criteria,
   facet,
   facetSection,

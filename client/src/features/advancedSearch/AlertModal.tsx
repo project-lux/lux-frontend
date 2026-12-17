@@ -5,7 +5,7 @@ import PrimaryButton from '../../styles/shared/PrimaryButton'
 import SecondaryButton from '../../styles/shared/SecondaryButton'
 import theme from '../../styles/theme'
 
-interface IAlertModal {
+interface IAlertModalProps {
   showModal: boolean
   onConfirm: () => void
   onClose: () => void
@@ -21,10 +21,18 @@ interface IAlertModal {
 /**
  * Modal used for alerting a user when they are switching from advanced search to simple search.
  * @param {boolean} showModal sets whether or not the modal is visible on the page
+ * @param {() => void} onConfirm function to confirm the action
  * @param {() => void} onClose function to close the modal
- * @returns
+ * @param {string} title title of the modal
+ * @param {string} text text content of the modal
+ * @param {string} confirmButtonText text for the confirm button
+ * @param {string} cancelButtonText text for the cancel button
+ * @param {string} confirmButtonDataTestId data-testid for the confirm button
+ * @param {string} cancelButtonDataTestId data-testid for the cancel button
+ * @param {string} modalDataTestId data-testid for the modal
+ * @returns {JSX.Element}
  */
-const AlertModal: React.FC<IAlertModal> = ({
+const AlertModal: React.FC<IAlertModalProps> = ({
   showModal,
   onConfirm,
   onClose,

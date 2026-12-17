@@ -34,13 +34,16 @@ const StyledDescriptiveText = styled.div`
     margin-bottom: 0px;
   }
 `
-interface IResultsHeader {
+interface IResultsHeaderProps {
   total: number
   resultsData?: ISearchResults
   headingRef?: React.Ref<HTMLHeadingElement>
 }
 
-const ResultsHeader: React.FC<IResultsHeader> = ({ total, headingRef }) => {
+const ResultsHeader: React.FC<IResultsHeaderProps> = ({
+  total,
+  headingRef,
+}) => {
   const navigate = useNavigate()
   const { pathname, search } = useLocation() as {
     pathname: string

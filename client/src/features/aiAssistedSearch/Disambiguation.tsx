@@ -47,13 +47,14 @@ const StyledDisambiguation = styled(Row)<{ $width?: number }>`
   }
 `
 
-const Disambiguation: React.FC<{
+interface IDisambiguationProps {
   aiDisambiguation: Array<IAiDisambiguation>
   className: string
   resetDisambiguation: () => void
-  // generateNewSuggestions: (event: any) => void
   width?: number
-}> = ({
+}
+
+const Disambiguation: React.FC<IDisambiguationProps> = ({
   aiDisambiguation,
   className,
   resetDisambiguation,

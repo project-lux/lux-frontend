@@ -34,14 +34,14 @@ const StyledModal = styled(Modal)`
   }
 `
 
-interface IProps {
+interface IMobileRefineProps {
   handleSelectionOfSortDirection: (x: string) => void
   handleSelectionOfSortTerm: (x: string) => void
   sortTermSelected?: string
   sortDirectionSelected?: string
 }
 
-const MobileRefine: React.FC<IProps> = ({
+const MobileRefine: React.FC<IMobileRefineProps> = ({
   handleSelectionOfSortDirection,
   handleSelectionOfSortTerm,
   sortTermSelected,

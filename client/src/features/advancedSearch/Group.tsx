@@ -30,13 +30,13 @@ import RemoveButton from './RemoveButton'
 import DescriptiveText from './DescriptiveText'
 // import Connector from './Connector'
 
-interface IProps {
+interface IStyledSpanProps {
   $display: string
   $transformX?: string
   $transformY?: string
 }
 
-const StyledSpan = styled.span<IProps>`
+const StyledSpan = styled.span<IStyledSpanProps>`
   margin: 0 auto;
   text-align: center;
   width: auto;
@@ -54,7 +54,7 @@ const StyledSpan = styled.span<IProps>`
   );
 `
 
-interface IGroup {
+interface IGroupProps {
   stateId: string
   selectedKey: string
   state: Array<Record<string, any>>
@@ -69,14 +69,15 @@ interface IGroup {
  * Contains the functionality and components of a group within the advanced search state.
  * @param {string} stateId id of the current object within the advanced search state
  * @param {string} selectedKey current selected field
- * @param {string} state the current nested state within the advanced search state
- * @param {number} parentScope the scope of the parent object
- * @param {boolean} parentStateId id of the parent object within the advanced search state
+ * @param {Array<Record<string, any>>} state the current nested state within the advanced search state
+ * @param {string} parentScope the scope of the parent object
+ * @param {string} parentStateId id of the parent object within the advanced search state
  * @param {number} nestedLevel level of depth within the advanced search state
- * @param {string} bgColor the background color of the child container
+ * @param {'bg-light' | 'bg-white'} bgColor the background color of the child container
+ * @param {string} rowBgColor the background color of the row within the group container
  * @returns {JSX.Element}
  */
-const Group: React.FC<IGroup> = ({
+const Group: React.FC<IGroupProps> = ({
   state,
   stateId,
   selectedKey,
@@ -191,8 +192,6 @@ const Group: React.FC<IGroup> = ({
                           ? 'none'
                           : 'block'
                       }
-                      // transformX={selectedKey === 'OR' ? '10px' : undefined}
-                      transformY={childObjHasGroupChild ? '300%' : undefined}
                     >
                       <div
                         className={`ms-3 me-1 nestedAdvancedSearchDivFromGroup ${isLastObj ? 'pb-3' : ''}`}

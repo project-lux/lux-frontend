@@ -3,7 +3,7 @@ import React, { type JSX } from 'react'
 import { StyledTextValue } from '../../styles/features/common/TextValue'
 import { getListItemKey } from '../../lib/util/ui'
 
-interface ITextValue {
+interface ITextValueProps {
   className?: string
   values: Array<string> | JSX.Element[]
   displayType?: string
@@ -11,7 +11,7 @@ interface ITextValue {
 }
 
 // Take a list of strings or React elements and wrap each item in <dd>.
-const TextValue: React.FC<ITextValue> = ({
+const TextValue: React.FC<ITextValueProps> = ({
   className = 'col-md-12',
   values,
   displayType = 'block',

@@ -20,11 +20,11 @@ import DimensionsContainer from './DimensionsContainer'
 import RelatedEvents from './RelatedEvents'
 import NamedCollections from './NamedCollections'
 
-interface IObject {
+interface IAboutProps {
   data: any
 }
 
-const About: React.FC<IObject> = ({ data }) => {
+const About: React.FC<IAboutProps> = ({ data }) => {
   const object = new ObjectParser(data)
 
   const aboutData = object.getAboutData()

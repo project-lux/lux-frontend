@@ -9,7 +9,7 @@ import RecordLink from '../common/RecordLink'
 import { useGetItemQuery } from '../../redux/api/ml_api'
 import { getPath } from '../../lib/util/uri'
 
-interface IProps {
+interface ICollectionHierarchyProps {
   entity: IEntity
 }
 
@@ -21,7 +21,9 @@ function getNextMemberOfUri(entity: IEntity): string | null {
   return null
 }
 
-const CollectionHierarchy: React.FC<IProps> = ({ entity }) => {
+const CollectionHierarchy: React.FC<ICollectionHierarchyProps> = ({
+  entity,
+}) => {
   const [done, setDone] = useState(false)
   const [members, setMembers] = useState([entity])
   const [prevEntity, setPrevEntity] = useState(entity)

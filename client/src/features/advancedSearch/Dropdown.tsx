@@ -13,7 +13,7 @@ import { dropdownGroupings, scopeToAriaLabel } from '../../config/searchTypes'
 import { capitalizeLabels } from '../../lib/parse/data/helper'
 import theme from '../../styles/theme'
 
-interface IDropdown {
+interface IAdvancedSearchDropdownProps {
   dropdownType:
     | 'multipleFieldSelection'
     | 'singleFieldSelection'
@@ -44,7 +44,7 @@ let timeout: NodeJS.Timeout
  * @param {string} selected optional; current value to display as the default dropdown value
  * @returns {JSX.Element}
  */
-const AdvancedSearchDropdown: React.FC<IDropdown> = ({
+const AdvancedSearchDropdown: React.FC<IAdvancedSearchDropdownProps> = ({
   dropdownType,
   options,
   handleChange,

@@ -18,9 +18,11 @@ import Images from './Images'
 import CarriedBy from './CarriedBy'
 import About from './About'
 
-const WorksPage: React.FC<{ data: ILinguisticObject | IVisualItem }> = ({
-  data,
-}) => {
+interface IWorksPageProps {
+  data: ILinguisticObject | IVisualItem
+}
+
+const WorksPage: React.FC<IWorksPageProps> = ({ data }) => {
   const entity = new WorkParser(data)
   const personUri =
     entity.getProductionAgent() || entity.getPublicationAgent() || undefined

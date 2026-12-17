@@ -15,7 +15,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 
 import InterpretationRow from './InterpretationRow'
 
-interface IProps {
+interface IInterpretationContainerProps {
   className: string
   showRefineButton: boolean
 }
@@ -38,7 +38,7 @@ const StyledAccordion = styled(Accordion)`
     padding: 16px 20px;
   }
 `
-const InterpretationContainer: React.FC<IProps> = ({
+const InterpretationContainer: React.FC<IInterpretationContainerProps> = ({
   className,
   showRefineButton,
 }) => {

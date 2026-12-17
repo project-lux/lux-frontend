@@ -14,7 +14,7 @@ const INPUT_ROW_TYPE = 'input'
 const GROUP_ROW_TYPE = 'group'
 export { RELATIONSHIP_ROW_TYPE, INPUT_ROW_TYPE, GROUP_ROW_TYPE }
 
-interface IFieldSelectRow {
+interface IOptionsButtonProps {
   state: Record<string, any>
   stateId: string
   ariaLabel: string
@@ -31,7 +31,7 @@ interface IFieldSelectRow {
  * @param {string} rowType type to determine if the dropdown options are rendered
  * @returns {JSX.Element}
  */
-const OptionsButton: React.FC<IFieldSelectRow> = ({
+const OptionsButton: React.FC<IOptionsButtonProps> = ({
   state,
   stateId,
   ariaLabel,

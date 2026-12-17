@@ -6,13 +6,13 @@ import TextValue from '../common/TextValue'
 import TextLabel from '../common/TextLabel'
 import ExpandableList from '../common/ExpandableList'
 
-interface IDimensions {
+interface IDimensionsProps {
   label: string
   value: number
   unit: string
 }
 
-const Dimensions: React.FC<IDimensions> = ({ label, value, unit }) => {
+const Dimensions: React.FC<IDimensionsProps> = ({ label, value, unit }) => {
   const loc = useLocation()
   const { value: unitName } = useApiText({
     textOrUri: unit,

@@ -15,11 +15,11 @@ import StyledInfographicsSection from '../../styles/features/landing/Infographic
 
 import InfographicsCard from './InfographicsCard'
 
-interface IProps {
+interface IInfographicsSectionProps {
   data: IStats
 }
 
-const InfographicsSection: React.FC<IProps> = ({ data }) => {
+const InfographicsSection: React.FC<IInfographicsSectionProps> = ({ data }) => {
   const stats = data.estimates.searchScopes
 
   return (

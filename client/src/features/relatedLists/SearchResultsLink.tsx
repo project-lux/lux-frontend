@@ -11,7 +11,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 import { ICurrentSearchState } from '../../redux/slices/currentSearchSlice'
 import { useAppSelector } from '../../app/hooks'
 
-interface IProps {
+interface ISearchResultsLinkProps {
   data: ISearchResults
   eventTitle: string
   url: string
@@ -20,7 +20,7 @@ interface IProps {
   className?: string
 }
 
-const SearchResultsLink: React.FC<IProps> = ({
+const SearchResultsLink: React.FC<ISearchResultsLinkProps> = ({
   data,
   url,
   eventTitle,

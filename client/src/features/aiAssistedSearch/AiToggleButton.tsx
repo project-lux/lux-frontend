@@ -6,7 +6,7 @@ import { pushClientEvent } from '../../lib/pushClientEvent'
 
 import AiInfoPopover from './AiInfoPopover'
 
-interface IToggleButtonProps {
+interface IAiToggleButtonProps {
   linkStyle: {
     color: string
     textDecoration: string
@@ -96,7 +96,7 @@ const StyledSwitchSlider = styled.span<{
   }
 `
 
-const AiToggleButton: React.FC<IToggleButtonProps> = ({
+const AiToggleButton: React.FC<IAiToggleButtonProps> = ({
   linkStyle,
   isStickyHeaderActive,
   isAiSearch,

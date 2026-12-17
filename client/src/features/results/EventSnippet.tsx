@@ -18,7 +18,7 @@ import { DEFAULT_PAGE_LENGTH } from '../../config/searchTypes'
 
 import SnippetHeader from './SnippetHeader'
 
-interface IProps {
+interface IEventSnippetProps {
   uri: string
   view: string
   totalResults?: number
@@ -27,7 +27,7 @@ interface IProps {
   titleOfTabbedContent?: string
 }
 
-const EventSnippet: React.FC<IProps> = ({
+const EventSnippet: React.FC<IEventSnippetProps> = ({
   uri,
   view,
   totalResults,

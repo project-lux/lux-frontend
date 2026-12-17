@@ -9,11 +9,11 @@ import theme from '../../styles/theme'
 
 import ExternalLink from './ExternalLink'
 
-interface IEntityPageBoolean {
+interface IFeedbackButtonProps {
   linkName?: string
 }
 
-const FeedbackButton: React.FC<IEntityPageBoolean> = ({ linkName }) => {
+const FeedbackButton: React.FC<IFeedbackButtonProps> = ({ linkName }) => {
   const [isMobile, setIsMobile] = useState<boolean>(
     window.innerWidth < theme.breakpoints.md,
   )

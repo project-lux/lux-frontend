@@ -6,11 +6,11 @@ import { useGetSearchRelationshipQuery } from '../../redux/api/ml_api'
 import IObject from '../../types/data/IObject'
 import LinkContainer from '../common/LinkContainer'
 
-interface IProps {
+interface IRelatedEventsProps {
   entity: IObject
 }
 
-const RelatedEvents: React.FC<IProps> = ({ entity }) => {
+const RelatedEvents: React.FC<IRelatedEventsProps> = ({ entity }) => {
   const parser = new ObjectParser(entity)
   const queryUrl = parser.getHalLink('lux:itemEvents')
 

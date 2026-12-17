@@ -2,11 +2,11 @@ import styled from 'styled-components'
 
 import theme from '../../theme'
 
-interface IProps {
+interface IStyledInputGroupDivProps {
   backgroundColor?: string
 }
 
-const StyledInputGroupDiv = styled.div<IProps>`
+const StyledInputGroupDiv = styled.div<IStyledInputGroupDivProps>`
   border: solid 1px ${theme.color.gray};
   border-radius: ${theme.border.radius};
   background-color: ${(props) => props.backgroundColor};

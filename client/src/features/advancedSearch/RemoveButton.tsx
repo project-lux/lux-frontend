@@ -38,7 +38,7 @@ const StyledInputGroupDivText = styled(InputGroup.Text)`
   border-bottom-left-radius: 0px;
 `
 
-interface IRemoveButton {
+interface IRemoveButtonProps {
   stateId: string
   parentStateId: string
   childInd?: number | undefined
@@ -52,7 +52,7 @@ let timeout: NodeJS.Timeout
  * @param {string} parentStateId id of the parent object within the advanced search state
  * @returns {JSX.Element}
  */
-const RemoveButton: React.FC<IRemoveButton> = ({
+const RemoveButton: React.FC<IRemoveButtonProps> = ({
   stateId,
   parentStateId,
   childInd = undefined,

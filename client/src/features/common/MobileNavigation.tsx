@@ -18,12 +18,18 @@ const StyledDiv = styled.div`
   border-bottom-right-radius: 0px;
 `
 
-const MobileNavigation: React.FC<{
+interface IMobileNavigationProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   config: any
   selectedTab: number
   setSelectedTab: (index: number) => void
-}> = ({ config, selectedTab, setSelectedTab }) => {
+}
+
+const MobileNavigation: React.FC<IMobileNavigationProps> = ({
+  config,
+  selectedTab,
+  setSelectedTab,
+}) => {
   const [show, setShow] = useState(false)
 
   const handleButtonClick = (i?: number): void => {

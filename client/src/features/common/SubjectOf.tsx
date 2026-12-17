@@ -7,12 +7,12 @@ import { useGetSearchRelationshipQuery } from '../../redux/api/ml_api'
 import DetailedLinkContainer from '../works/DetailedLinkContainer'
 import { IOrderedItems } from '../../types/ISearchResults'
 
-interface IProps {
+interface ISubjectOfProps {
   entity: IEntity
   halLinkConfig: IHalLink
 }
 
-const SubjectOf: React.FC<IProps> = ({ entity, halLinkConfig }) => {
+const SubjectOf: React.FC<ISubjectOfProps> = ({ entity, halLinkConfig }) => {
   const parser = new EntityParser(entity)
   const halLinkUrl = parser.getHalLink(halLinkConfig.halLinkName)
   const skip = halLinkUrl === null

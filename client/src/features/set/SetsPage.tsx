@@ -26,7 +26,11 @@ import IEntity from '../../types/data/IEntity'
 import About from './About'
 import CollectionPage from './CollectionPage'
 
-const SetsPage: React.FC<{ data: ISet }> = ({ data }) => {
+interface ISetsPageProps {
+  data: ISet
+}
+
+const SetsPage: React.FC<ISetsPageProps> = ({ data }) => {
   const setParser = new SetParser(data)
   const isCollectionPage =
     setParser.isClassifiedAs(config.aat.collection) ||

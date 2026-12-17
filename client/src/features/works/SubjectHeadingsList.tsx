@@ -11,7 +11,7 @@ import theme from '../../styles/theme'
 import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 import { scopeToTabTranslation } from '../../config/searchTypes'
 
-interface ILinkData {
+interface ISubjectHeadingsListProps {
   subjectHeadings: Array<string> | string
 }
 
@@ -26,7 +26,9 @@ const formatSubjectHeadingHalLink = (
 }
 
 // Show an expandable list of links with a label in the left column
-const SubjectHeadingsList: React.FC<ILinkData> = ({ subjectHeadings }) => {
+const SubjectHeadingsList: React.FC<ISubjectHeadingsListProps> = ({
+  subjectHeadings,
+}) => {
   const { pathname } = useLocation()
   let halLinkScope = 'work'
   Object.keys(scopeToTabTranslation).forEach((key) => {

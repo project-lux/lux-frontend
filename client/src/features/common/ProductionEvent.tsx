@@ -14,7 +14,7 @@ import useResizeableWindow from '../../lib/hooks/useResizeableWindow'
 
 import ProductionEventBody from './ProductionEventBody'
 
-interface IProps {
+interface IProductionEventProps {
   event: IEventInfo
   label: string
   id: string
@@ -22,7 +22,7 @@ interface IProps {
   stackKeyValuePairs?: boolean
 }
 
-const ProductionEvent: React.FC<IProps> = ({
+const ProductionEvent: React.FC<IProductionEventProps> = ({
   event,
   label,
   id,

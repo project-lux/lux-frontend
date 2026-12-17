@@ -6,13 +6,13 @@ import theme from '../../styles/theme'
 
 import RecordLink from './RecordLink'
 
-interface IProps {
+interface ILanguageSuperscriptProps {
   language: string
   id: string
   className?: string
 }
 
-const LanguageSuperscript: React.FC<IProps> = ({
+const LanguageSuperscript: React.FC<ILanguageSuperscriptProps> = ({
   language,
   id,
   className = '',

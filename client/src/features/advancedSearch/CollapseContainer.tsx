@@ -4,11 +4,11 @@ import styled from 'styled-components'
 
 import theme from '../../styles/theme'
 
-interface ICollapseContainer {
+interface ICollapseContainerProps {
   open: boolean
   id: string
   children: JSX.Element | JSX.Element[]
-  className: string
+  className?: string
 }
 
 const StyledCollapse = styled(Collapse)`
@@ -27,15 +27,19 @@ const StyledCollapse = styled(Collapse)`
  * @param {boolean} open open or close the container
  * @param {string} id id of the div
  * @param {JSX.Element | JSX.Element[]} children relationship or groups children
- * @returns
+ * @param {string} className optional class name for the container
+ * @returns {JSX.Element}
  */
-const CollapseContainer: React.FC<ICollapseContainer> = ({
+const CollapseContainer: React.FC<ICollapseContainerProps> = ({
   open,
   id,
   children,
   className,
 }) => (
-  <StyledCollapse in={open} className="collapseContainer float-left">
+  <StyledCollapse
+    in={open}
+    className={`collapseContainer float-left ${className ?? ''}`}
+  >
     <div
       id={`${id}-collapse-component`}
       className={`w-100 ${className}`}

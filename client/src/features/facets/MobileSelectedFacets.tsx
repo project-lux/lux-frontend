@@ -16,7 +16,7 @@ const StyledSelectionSpan = styled.span`
   white-space: nowrap;
 `
 
-interface IProps {
+interface IMobileSelectedFacetsProps {
   tab: string
   search: string
   scope: string
@@ -24,7 +24,7 @@ interface IProps {
   selectedSortDirection?: string
 }
 
-const MobileSelectedFacets: React.FC<IProps> = ({
+const MobileSelectedFacets: React.FC<IMobileSelectedFacetsProps> = ({
   tab,
   search,
   scope,

@@ -15,14 +15,14 @@ import { IHierarchy } from '../../redux/slices/hierarchySlice'
 
 import Li from './Li'
 
-interface IProps {
+interface IListContainerProps {
   parents: Array<string>
   descendents: ISearchResults
   currentEntity: IEntity
   children: JSX.Element | boolean
 }
 
-const ListContainer: React.FC<IProps> = ({
+const ListContainer: React.FC<IListContainerProps> = ({
   parents,
   descendents,
   currentEntity,
