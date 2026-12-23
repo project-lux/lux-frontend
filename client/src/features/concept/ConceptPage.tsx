@@ -6,8 +6,6 @@ import { ErrorBoundary } from 'react-error-boundary'
 import {
   relatedAccordions,
   timeline,
-  // relatedItems,
-  // locations,
   relatedObjectsAndWorks,
   hierarchyChildren,
 } from '../../config/conceptSearchTags'
@@ -19,8 +17,6 @@ import EntityHeader from '../common/EntityHeader'
 import FeedbackButton from '../common/FeedbackButton'
 import { ErrorFallback } from '../error/ErrorFallback'
 import RelatedObjectsWorksAndCollections from '../common/RelatedObjectsWorksAndCollections'
-// import Locations from '../common/Locations'
-// import WhatWeHave from '../common/WhatWeHave'
 import ConceptParser from '../../lib/parse/data/ConceptParser'
 import GenericBreadcrumbHierarchy from '../common/GenericBreadcrumbHierarchy'
 import {
@@ -62,53 +58,58 @@ const ConceptPage: React.FC<{ data: IConcept }> = ({ data }) => {
               relationships={relatedObjectsAndWorks}
               type="concept"
             />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
             <HierarchyContainer
               key={`${concept.json.id}-hierarchy`}
               entity={data}
               halLink={hierarchyChildren}
               getParentUris={getAllNextConceptUris}
             />
+          </ErrorBoundary>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
             <TimelineContainer
               key={`${concept.json.id}-timeline`}
               halLinkConfig={timeline}
               providedHalLinks={data._links}
             />
-            {/* {Object.keys(data._links).includes(locations.halLinkName) && (
-                  <Locations halLink={data._links[locations.halLinkName]} />
-                )} */}
-            <Row className="my-3">
-              <Col xs={12}>
+          </ErrorBoundary>
+          <Row className="my-3">
+            <Col xs={12}>
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <AccordionContainer
                   searchTags={relatedAccordions}
                   providedHalLinks={data._links}
                 />
-              </Col>
-            </Row>
-          </ErrorBoundary>
+              </ErrorBoundary>
+            </Col>
+          </Row>
         </Col>
         <Col lg={4}>
-          <ErrorBoundary FallbackComponent={ErrorFallback}>
-            <StyledEntityPageSection className="row">
-              <Col xs={12}>
+          <StyledEntityPageSection className="row">
+            <Col xs={12}>
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 {images.length > 0 && (
                   <div style={{ height: '20rem' }}>
                     <ImageThumbnail imageInfo={images[0]} name={name} />
                   </div>
                 )}
                 <About entity={data} />
-              </Col>
-            </StyledEntityPageSection>
-            <Row>
-              <Col xs={12}>
-                <FeedbackButton />
-              </Col>
-            </Row>
-            <StyledEntityPageSection className="row">
-              <Col xs={12} className="my-2">
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
+          <Row>
+            <Col xs={12}>
+              <FeedbackButton />
+            </Col>
+          </Row>
+          <StyledEntityPageSection className="row">
+            <Col xs={12} className="my-2">
+              <ErrorBoundary FallbackComponent={ErrorFallback}>
                 <DataSources entity={data} />
-              </Col>
-            </StyledEntityPageSection>
-          </ErrorBoundary>
+              </ErrorBoundary>
+            </Col>
+          </StyledEntityPageSection>
         </Col>
       </StyledEntityBody>
     </React.Fragment>
